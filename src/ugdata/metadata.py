@@ -2,7 +2,7 @@
 
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from urllib.parse import urlsplit
 
 from .errors import MetadataError
@@ -40,6 +40,27 @@ class Retrieval:
 
 
 @dataclass(frozen=True)
+class Snapshot:
+    """Evidence associated with one independently acquired artifact."""
+
+    retrieved_at: datetime
+    upstream_updated: date | None
+    schema_version: str
+    providers: tuple[str, ...]
+    attribution: str
+    terms_url: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.retrieved_at, datetime) or self.retrieved_at.utcoffset() is None:
+            raise MetadataError("retrieved_at requires a timezone-aware timestamp")
+        _require_text(
+            schema_version=self.schema_version,
+            attribution=self.attribution,
+            terms_url=self.terms_url,
+        )
+
+
+@dataclass(frozen=True)
 class DatasetMetadata:
     """Publisher provenance, rights statement, schema, and retrieval instructions."""
 
@@ -48,11 +69,13 @@ class DatasetMetadata:
     description: str
     publisher: str
     source_url: str
-    publication_date: date
+    publication_date: date | None
     version: str
     license: str
     schema: tuple[Field, ...]
     retrieval: Retrieval
+    snapshot: Snapshot | None = None
+    format: str | None = None
 
     def __post_init__(self) -> None:
         _require_text(
@@ -64,7 +87,7 @@ class DatasetMetadata:
             version=self.version,
             license=self.license,
         )
-        if not re.fullmatch(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", self.id):
+        if not re.fullmatch(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*", self.id):
             raise MetadataError(f"Invalid dataset identifier: {self.id!r}")
         try:
             url = urlsplit(self.source_url)
@@ -73,7 +96,9 @@ class DatasetMetadata:
             raise MetadataError("Malformed source URL") from exc
         if not valid_url:
             raise MetadataError("source_url must be an absolute HTTP(S) URL")
-        if not isinstance(self.publication_date, date):
+        if self.publication_date is None and not isinstance(self.snapshot, Snapshot):
+            raise MetadataError("Records without a publication date require snapshot provenance")
+        if self.publication_date is not None and not isinstance(self.publication_date, date):
             raise MetadataError("publication_date must be a date")
         if not isinstance(self.retrieval, Retrieval):
             raise MetadataError("retrieval must be a Retrieval record")

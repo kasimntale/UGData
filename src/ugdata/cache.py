@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 from typing import BinaryIO
 
 from .adapters import SourceAdapter
-from .errors import CacheError, ChecksumError, SourceError
+from .errors import CacheError, ChecksumError, OfflineError, SourceError
 from .metadata import Retrieval
 
 _CHUNK = 1024 * 1024
@@ -56,16 +56,24 @@ def _verify(path: Path, expected: str) -> None:
         raise ChecksumError(f"Artifact at {path} differs from expected SHA-256 {expected}")
 
 
-def materialize(retrieval: Retrieval, adapters: Mapping[str, SourceAdapter], root: Path) -> Path:
+def materialize(
+    retrieval: Retrieval,
+    adapters: Mapping[str, SourceAdapter],
+    root: Path,
+    *,
+    offline: bool = False,
+) -> Path:
     """Verify an existing artifact or atomically install a verified replacement on a miss."""
     expected = retrieval.sha256
     path = root / expected
     temporary = None
     try:
-        root.mkdir(parents=True, exist_ok=True)
         if path.exists():
             _verify(path, expected)
             return path
+        if offline:
+            raise OfflineError(f"Verified artifact {expected} is unavailable offline at {root}")
+        root.mkdir(parents=True, exist_ok=True)
         try:
             adapter = adapters[retrieval.adapter]
         except KeyError:

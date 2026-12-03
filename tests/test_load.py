@@ -10,7 +10,7 @@ from typing import BinaryIO
 
 import pytest
 
-from ugdata import DatasetMetadata, DatasetRegistry, Retrieval, load
+from ugdata import DatasetMetadata, DatasetRegistry, Retrieval, download
 from ugdata.errors import CacheError, ChecksumError, SourceError
 
 
@@ -19,7 +19,7 @@ def test_concurrent_loads(synthetic: DatasetMetadata, tmp_path: Path) -> None:
     cache = tmp_path / "cache"
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures = [
-            executor.submit(load, synthetic.id, registry=registry, cache_dir=cache)
+            executor.submit(download, synthetic.id, registry=registry, cache_dir=cache)
             for _ in range(12)
         ]
         paths = {future.result() for future in futures}
@@ -35,14 +35,14 @@ def test_verified_offline_cache(
     registry = DatasetRegistry([synthetic])
     source = Path(synthetic.retrieval.locator)
     payload = source.read_bytes()
-    path = load(synthetic.id, registry=registry)
+    path = download(synthetic.id, registry=registry)
     assert path == root / synthetic.retrieval.sha256
     assert path.read_bytes() == payload
     source.unlink()
-    assert load(synthetic.id, registry=registry) == path
+    assert download(synthetic.id, registry=registry) == path
     path.write_bytes(b"corrupt synthetic bytes")
     with pytest.raises(ChecksumError):
-        load(synthetic.id, registry=registry)
+        download(synthetic.id, registry=registry)
 
 
 def test_failed_fetch_and_retry(synthetic: DatasetMetadata, tmp_path: Path) -> None:
@@ -52,20 +52,20 @@ def test_failed_fetch_and_retry(synthetic: DatasetMetadata, tmp_path: Path) -> N
     original = source.read_bytes()
     source.write_bytes(b"changed synthetic release")
     with pytest.raises(ChecksumError):
-        load(synthetic.id, registry=registry, cache_dir=root)
+        download(synthetic.id, registry=registry, cache_dir=root)
     assert list(root.iterdir()) == []
     source.unlink()
     with pytest.raises(SourceError) as failure:
-        load(synthetic.id, registry=registry, cache_dir=root)
+        download(synthetic.id, registry=registry, cache_dir=root)
     assert isinstance(failure.value.__cause__, FileNotFoundError)
     assert list(root.iterdir()) == []
     source.write_bytes(original)
-    assert load(synthetic.id, registry=registry, cache_dir=root).read_bytes() == original
+    assert download(synthetic.id, registry=registry, cache_dir=root).read_bytes() == original
 
 
 def test_cache_io_failure(synthetic: DatasetMetadata) -> None:
     with pytest.raises(CacheError) as failure:
-        load(
+        download(
             synthetic.id,
             registry=DatasetRegistry([synthetic]),
             cache_dir=synthetic.retrieval.locator,
@@ -87,8 +87,8 @@ def test_adapter_extension(synthetic: DatasetMetadata, tmp_path: Path) -> None:
                 yield stream
 
     with pytest.raises(SourceError, match="No adapter"):
-        load(synthetic.id, registry=registry, cache_dir=cache)
-    path = load(
+        download(synthetic.id, registry=registry, cache_dir=cache)
+    path = download(
         synthetic.id,
         registry=registry,
         adapters={retrieval.adapter: MemoryAdapter()},
@@ -110,7 +110,7 @@ def test_partial_stream_failure(synthetic: DatasetMetadata, tmp_path: Path) -> N
 
     root = tmp_path / "cache"
     with pytest.raises(SourceError):
-        load(
+        download(
             synthetic.id,
             registry=DatasetRegistry([synthetic]),
             adapters={"local": BrokenAdapter()},

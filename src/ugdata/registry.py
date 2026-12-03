@@ -11,6 +11,7 @@ class DatasetRegistry:
 
     def __init__(self, datasets: Iterable[DatasetMetadata] = ()) -> None:
         self._records: dict[str, DatasetMetadata] = {}
+        self._versions: dict[tuple[str, str], DatasetMetadata] = {}
         for dataset in datasets:
             self.register(dataset)
 
@@ -19,6 +20,19 @@ class DatasetRegistry:
         if dataset.id in self._records:
             raise DuplicateDatasetError(dataset.id)
         self._records[dataset.id] = dataset
+        self._versions[dataset.id, dataset.version] = dataset
+
+    def register_version(self, dataset: DatasetMetadata, *, make_default: bool = False) -> None:
+        """Retain an additional version, optionally selecting it for unversioned lookups."""
+        if dataset.id not in self._records:
+            self.register(dataset)
+            return
+        key = (dataset.id, dataset.version)
+        if key in self._versions:
+            raise DuplicateDatasetError(key)
+        self._versions[key] = dataset
+        if make_default:
+            self._records[dataset.id] = dataset
 
     def list_datasets(self) -> tuple[DatasetMetadata, ...]:
         """Return an immutable snapshot of the catalog."""
@@ -36,9 +50,13 @@ class DatasetRegistry:
             )
         )
 
-    def info(self, dataset_id: str) -> DatasetMetadata:
+    def info(self, dataset_id: str, version: str | None = None) -> DatasetMetadata:
         """Return the record for an exact, case-sensitive identifier."""
         try:
+            if version is not None:
+                return self._versions[dataset_id, version]
             return self._records[dataset_id]
         except KeyError:
-            raise DatasetNotFoundError(dataset_id) from None
+            raise DatasetNotFoundError(
+                dataset_id if version is None else (dataset_id, version)
+            ) from None

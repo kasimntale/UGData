@@ -13,6 +13,8 @@ Develop library modules in `src/ugdata/`. Add offline regression tests in `tests
 
 ## Dataset proposals
 
-Identify the original publisher and canonical source page. Supply the publication date, release version, documented license terms, schema, retrieval method and artifact SHA-256. Record where each claim can be verified. Describe whether the proposal downloads directly, caches locally or redistributes a copy, and document the rights for that use. Keep proposals with unresolved provenance or rights out of the production registry.
+Run `python -m pytest integration` separately to compare a fresh download with the parsed table. This check requires the live publisher. Build distributions locally with `python -m build`.
+
+Identify the original publisher and canonical source page. Record a documented publication date when available. For mutable APIs record the retrieval timestamp, any upstream update date, snapshot version, documented license terms, schema, retrieval method and artifact SHA-256. Record where each claim can be verified. Describe whether the proposal downloads directly, caches locally or redistributes a copy, and document the rights for that use. Keep proposals with unresolved provenance or rights out of the production registry.
 
 Mark all invented records and payloads as synthetic, keep them under the test suite, and use reserved domains such as `.invalid` for fixture URLs. Tests must run offline.

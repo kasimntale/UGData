@@ -8,9 +8,9 @@ from ugdata import DatasetMetadata, DatasetRegistry, Field, info, list_datasets,
 from ugdata.errors import DatasetNotFoundError, DuplicateDatasetError, MetadataError
 
 
-def test_empty_production_catalog(synthetic: DatasetMetadata) -> None:
+def test_production_catalog_excludes_fixtures(synthetic: DatasetMetadata) -> None:
     DatasetRegistry([synthetic])
-    assert list_datasets() == search("") == ()
+    assert list_datasets() == search("") == (info("population.national"),)
     for lookup in (info, load):
         with pytest.raises(DatasetNotFoundError):
             lookup(synthetic.id)

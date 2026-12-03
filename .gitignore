@@ -9,5 +9,10 @@ dist/
 .coverage
 htmlcov/
 .env
+.env.*
+.aws/
+*.pem
+*.key
+.work/
 .DS_Store
 Thumbs.db

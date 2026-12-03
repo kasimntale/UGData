@@ -4,17 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ugdata"
-version = "0.1.0.dev0"
+version = "0.1.0.dev1"
 description = "A Python interface for discovering and accessing Ugandan datasets"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "UGData contributors"}]
-dependencies = []
+dependencies = ["pandas>=2.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.11"]
+dev = ["pytest>=8", "ruff>=0.11", "build>=1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -24,9 +24,11 @@ ugdata = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["live: explicitly requested real network integration"]
 addopts = "--import-mode=importlib --strict-markers"
 
 [tool.ruff]
+extend-exclude = [".work"]
 target-version = "py310"
 line-length = 100
 

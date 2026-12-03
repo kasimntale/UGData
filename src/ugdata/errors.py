@@ -27,3 +27,11 @@ class CacheError(UGDataError):
 
 class ChecksumError(CacheError):
     """Retrieved or cached bytes differ from the registered SHA-256 digest."""
+
+
+class OfflineError(SourceError):
+    """Requested artifact is absent from the local cache in offline mode."""
+
+
+class DataFormatError(UGDataError, ValueError):
+    """The source artifact violates the registered dataset format."""

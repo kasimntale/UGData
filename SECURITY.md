@@ -8,4 +8,4 @@ Use the project's private vulnerability reporting channel when the public reposi
 
 ## Trust assumptions
 
-Catalog records, registered adapters and the user's cache directory are trusted inputs. A checksum detects differences from the reviewed artifact. Publisher identity and permission to access data require separate review. Investigate any mismatch against the publisher's release before updating a registered digest.
+Catalog records, registered adapters and the user's cache directory are trusted inputs. HTTPS requests validate certificates and target a configured publisher host. A SHA-256 mismatch stops loading. Investigate upstream revisions separately and register a new snapshot with its own digest after review. Preserve the original manifest.
