@@ -1,0 +1,87 @@
+"""Immutable descriptions of a single dataset release and its artifact."""
+
+import re
+from dataclasses import dataclass
+from datetime import date
+from urllib.parse import urlsplit
+
+from .errors import MetadataError
+
+
+def _require_text(**values: str) -> None:
+    for field, value in values.items():
+        if not isinstance(value, str) or not value.strip():
+            raise MetadataError(f"{field} must be non-empty text")
+
+
+@dataclass(frozen=True)
+class Field:
+    """One named column with its publisher-defined logical type."""
+
+    name: str
+    data_type: str
+
+    def __post_init__(self) -> None:
+        _require_text(name=self.name, data_type=self.data_type)
+
+
+@dataclass(frozen=True)
+class Retrieval:
+    """Adapter name, adapter-specific locator, and expected artifact digest."""
+
+    adapter: str
+    locator: str
+    sha256: str
+
+    def __post_init__(self) -> None:
+        _require_text(adapter=self.adapter, locator=self.locator, sha256=self.sha256)
+        if not re.fullmatch(r"[0-9a-f]{64}", self.sha256):
+            raise MetadataError("sha256 must be 64 lowercase hexadecimal characters")
+
+
+@dataclass(frozen=True)
+class DatasetMetadata:
+    """Publisher provenance, rights statement, schema, and retrieval instructions."""
+
+    id: str
+    title: str
+    description: str
+    publisher: str
+    source_url: str
+    publication_date: date
+    version: str
+    license: str
+    schema: tuple[Field, ...]
+    retrieval: Retrieval
+
+    def __post_init__(self) -> None:
+        _require_text(
+            id=self.id,
+            title=self.title,
+            description=self.description,
+            publisher=self.publisher,
+            source_url=self.source_url,
+            version=self.version,
+            license=self.license,
+        )
+        if not re.fullmatch(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", self.id):
+            raise MetadataError(f"Invalid dataset identifier: {self.id!r}")
+        try:
+            url = urlsplit(self.source_url)
+            valid_url = url.scheme in {"https", "http"} and bool(url.hostname)
+        except ValueError as exc:
+            raise MetadataError("Malformed source URL") from exc
+        if not valid_url:
+            raise MetadataError("source_url must be an absolute HTTP(S) URL")
+        if not isinstance(self.publication_date, date):
+            raise MetadataError("publication_date must be a date")
+        if not isinstance(self.retrieval, Retrieval):
+            raise MetadataError("retrieval must be a Retrieval record")
+        if (
+            not isinstance(self.schema, tuple)
+            or not self.schema
+            or not all(isinstance(field, Field) for field in self.schema)
+        ):
+            raise MetadataError("schema must be a non-empty tuple of Field records")
+        if len({field.name for field in self.schema}) != len(self.schema):
+            raise MetadataError("schema field names must be unique")

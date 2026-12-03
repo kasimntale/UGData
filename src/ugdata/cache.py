@@ -1,0 +1,89 @@
+"""Content-addressed storage of byte-for-byte verified artifacts."""
+
+import hashlib
+import os
+import sys
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import BinaryIO
+
+from .adapters import SourceAdapter
+from .errors import CacheError, ChecksumError, SourceError
+from .metadata import Retrieval
+
+_CHUNK = 1024 * 1024
+
+
+def default_cache_dir() -> Path:
+    """Resolve the cache root, honoring UGDATA_CACHE_DIR first."""
+    override = os.getenv("UGDATA_CACHE_DIR")
+    if override:
+        return Path(override).expanduser()
+    if os.name == "nt":
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+        return base / "ugdata" / "Cache"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Caches" / "ugdata"
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "ugdata"
+
+
+@contextmanager
+def _source_errors(retrieval: Retrieval) -> Iterator[None]:
+    try:
+        yield
+    except (CacheError, SourceError):
+        raise
+    except Exception as exc:
+        raise SourceError(f"Retrieval failed using {retrieval.adapter!r}") from exc
+
+
+def _copy(source: BinaryIO, target: BinaryIO) -> None:
+    while chunk := source.read(_CHUNK):
+        try:
+            target.write(chunk)
+        except OSError as exc:
+            raise CacheError("Could not write temporary artifact") from exc
+
+
+def _verify(path: Path, expected: str) -> None:
+    digest = hashlib.sha256()
+    with path.open("rb") as artifact:
+        while chunk := artifact.read(_CHUNK):
+            digest.update(chunk)
+    if digest.hexdigest() != expected:
+        raise ChecksumError(f"Artifact at {path} differs from expected SHA-256 {expected}")
+
+
+def materialize(retrieval: Retrieval, adapters: Mapping[str, SourceAdapter], root: Path) -> Path:
+    """Verify an existing artifact or atomically install a verified replacement on a miss."""
+    expected = retrieval.sha256
+    path = root / expected
+    temporary = None
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        if path.exists():
+            _verify(path, expected)
+            return path
+        try:
+            adapter = adapters[retrieval.adapter]
+        except KeyError:
+            raise SourceError(f"No adapter registered for {retrieval.adapter!r}") from None
+        try:
+            with NamedTemporaryFile(dir=root, delete=False) as target:
+                temporary = Path(target.name)
+                with _source_errors(retrieval), adapter.open(retrieval) as source:
+                    _copy(source, target)
+            _verify(temporary, expected)
+            try:
+                temporary.rename(path)
+            except FileExistsError:
+                # Windows rename leaves a concurrent writer's completed file in place.
+                _verify(path, expected)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+    except OSError as exc:
+        raise CacheError(f"Cannot access cache at {root}") from exc
+    return path
