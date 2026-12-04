@@ -1,39 +1,30 @@
-# Catalog, transport and snapshot contract
+# Acquisition, snapshots and recovery
 
-## Release selection
+## Four separate objects
 
-`DatasetRegistry` accepts one default record per ID and indexes snapshots by (ID, version). `register_version()` adds another immutable record. Selecting it as default requires `make_default=True`. Duplicate versions are rejected. Complete registrations before sharing a registry between threads. The module-level catalog ships one reviewed manifest. All public functions accept isolated registries.
-
-## Retained population snapshot
-
-| Manifest field | Value |
+| Object | Identity and lifetime |
 | --- | --- |
-| ID / version / schema | `population.national` / `2026-12-03.e08eca29` / `1` |
-| Provider | The World Bank, World Development Indicators (API source 2) |
-| Country and indicator | UGA (UG), SP.POP.TOTL |
-| Retrieved (UTC) | 2026-12-03 10:24:14.051070 |
-| WDI upstream update | 2026-11-11, from the response header |
-| Indicator publication date | Unknown |
-| Artifact | 12,953 bytes, one original JSON response |
-| SHA-256 | `e08eca293bd4d7653b3dbef74744affb6b9f84e78fe3569a019a1e4913434f16` |
-| Coverage | 66 unique years, 1960–2025 inclusive, no missing values in this snapshot |
+| Live source | An official HTTPS query or CSV link. Successive requests can return different bytes. |
+| Candidate | A local acquisition with a timestamp, publisher evidence, validated observations, actual digest and quality report. The observed digest fingerprints this acquisition. TLS and source review establish the provenance evidence available to UGData. |
+| Reviewed version | A manifest binding a dataset ID and version to one full SHA-256 and a versioned table schema. Numeric coverage, units, definitions and provider attribution are specific to that release. |
+| Local bytes | A disposable working cache and an independently backed-up, private digest-addressed archive. Either can hold the original bytes. |
 
-The request selects one country, one indicator and 100 rows per page. The adapter reads pagination counts, checks the response length on each page and requires stable source, update date and totals across pages. A single-page artifact preserves the exact HTTP body. Multiple pages form a JSON array containing the original page bodies in order, joined by ASCII commas with no extra whitespace. The SHA-256 always covers the complete artifact. [Source endpoint](https://api.worldbank.org/v2/country/UGA/indicator/SP.POP.TOTL?format=json&per_page=100) · [API documentation](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation)
+The source checkout contains acquisition scripts. The installed wheel reads only reviewed manifests. Appending an approved version retains historical records. The last reviewed entry per ID becomes the default. `versions(id)` enumerates choices and `info(id, version)` returns provenance. Original Phase 1 population version selection and integer semantics are preserved.
 
-## Interpretation and rights
+## Load path
 
-World Bank WDI reports midyear population estimates for all residents. These annual estimates can incorporate census and demographic inputs and can change between vintages. The global metadata lists UN Population Division (World Population Prospects), national statistical offices (databases and publications), Eurostat (demographic statistics) and UN Statistics Division (Population and Vital Statistics Report). The response supplies no per-year provider attribution. [Indicator methods and sources](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL)
+Resolve the selected manifest, verify the working cache, then try the local archive. Offline misses raise before any network access. For online misses, download from the allow-listed publisher using verified TLS, bounded socket reads, rate-limit handling and limited retries. Each response is limited to 8 MiB by default. A WDI snapshot is additionally limited to 100 pages and 8 MiB in total. Multiple original JSON pages are framed in an array; single-page snapshots and CSV snapshots preserve the original response bytes. Stage in the cache directory, verify the full digest, then atomically rename. Concurrent cache misses may repeat retrieval. A corrupt cache entry raises for inspection.
 
-The indicator page identifies CC BY 4.0. World Bank terms require attribution to the Bank and data providers, passing on acknowledgment requirements and avoiding implied endorsement. The terms provide for mediation and arbitration and identify possible third-party exceptions in dataset metadata. Refer users to the terms when sharing data. Keep the original attribution, identify any modifications and link the license. The package supplies the reviewed manifest and downloads directly from the Bank. [Indicator licensing](https://data.worldbank.org/indicator/SP.POP.TOTL) · [World Bank terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) · [License](https://creativecommons.org/licenses/by/4.0/)
+Read the selected format only after integrity verification. WDI validation checks source 2, country UG/UGA, indicator, annual dates, pagination, unique keys and numeric domain. Fractional and negative growth rates are preserved. Gross enrolment and subscriptions can exceed 100. Shares constrained by definition have separate bounds. UBOS CSV validation checks exact headers, the underlying report, unit, area types, June 30 dates, unique area/year/sex keys, integer range and component totals. The source supplies geographic labels. There is no administrative-code crosswalk.
 
-## Retrieval and parsing
+## Retention decision
 
-1. `download()` resolves a manifest and verifies any existing digest-named cache file. An offline miss raises before creating a cache or opening a source.
-2. On a miss the adapter opens a local file or performs HTTPS GETs to allow-listed hosts. It rejects redirects, credentials in URLs, unexpected ports and traversal paths. Default OS/Python TLS verification applies. The 20-second socket timeout covers connection and individual reads. The transport spools chunks, limits size to 8 MiB and retries transient failures up to three total attempts. A valid Retry-After extends backoff. Delays above 30 seconds terminate the request. The WDI adapter also bounds total snapshot size and page count.
-3. The Phase 0 cache copies the stream into a temporary file, verifies SHA-256, then renames it into place. Concurrent misses may fetch twice. Failed verification cannot publish the new bytes. A corrupt cache hit raises and leaves the file for inspection. A verified backup can be restored under the same digest filename.
-4. `load()` uses the same verified path, validates the WDI source, country, indicator, counts, years, integer ranges and uniqueness, and constructs the table documented in the README. Raw fields remain available via `download()`. The manifest and response header travel with the in-memory frame in `attrs`.
-5. Cache locations are per user by default (LocalAppData on Windows, Library/Caches on macOS, XDG cache on Linux). Cache files persist until removed. Access assumes a user-controlled directory.
+Local archives have no hosting or credential requirement and permit private historical recovery. Copy the archive and reviewed manifests to a second user-controlled location. Restore the archive via `UGDATA_SNAPSHOT_DIR`, select an empty cache and call `load(id, version, offline=True)`. A digest collision or reused version with different bytes must be rejected during review. Raw artifacts are excluded from Git, wheels and source distributions.
 
-## Historical retention
+Small WDI objects could fit in wheels, but bundling would redistribute provider data with every code release. Downloadable immutable release assets could decouple code and data, with attribution and terms attached to each asset. Both require explicit publication authorization and renewed indicator-specific review. Official external links are useful fallback sources only while their bytes match. UBOS applies separate commercial reproduction conditions. No public mirror exists for these snapshots.
 
-An API query identifies mutable content. Keep old manifests, software versions and verified cache backups. For a new vintage, retrieve into staging, record the UTC timestamp and upstream update, compare all observations, review rights, compute the digest and add a separate version. Never update a digest in place. A future independently hosted archive would require an authorized publisher, retained attribution and license notices, access consistent with provider terms and content-addressed objects. This phase creates no public archive.
+## Update checks
+
+The maintainer tool fetches live data separately, validates each complete table against its source observations, records the observed SHA-256 and writes a candidate and difference report. Stable series codes bind WDI identity. Some publisher display labels differ between metadata and the observations endpoint. Both labels are captured. A matching digest allows a byte-identical comparison even in a fresh environment. When the upstream bytes differ and a prior backup is absent, observation-level comparison is reported as unavailable.
+
+A metadata change can matter even if every value is unchanged. Reports compare provider, license, rights notes, units, schema and upstream update date. For UBOS they also compare the usage-guidelines section fingerprint. Reviewers must read the current source terms and evaluate changes that automated checks cannot interpret. See [review instructions](../CONTRIBUTING.md).

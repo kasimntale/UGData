@@ -10,7 +10,9 @@ from ugdata.errors import DatasetNotFoundError, DuplicateDatasetError, MetadataE
 
 def test_production_catalog_excludes_fixtures(synthetic: DatasetMetadata) -> None:
     DatasetRegistry([synthetic])
-    assert list_datasets() == search("") == (info("population.national"),)
+    assert list_datasets() == search("")
+    assert info("population.national") in list_datasets()
+    assert synthetic.id not in {record.id for record in list_datasets()}
     for lookup in (info, load):
         with pytest.raises(DatasetNotFoundError):
             lookup(synthetic.id)

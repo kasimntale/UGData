@@ -2,9 +2,10 @@
 
 import io
 import json
+import math
 import re
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
 from typing import BinaryIO
 
@@ -56,9 +57,12 @@ class WorldBankAdapter:
     def __init__(self, transport: HTTPSAdapter) -> None:
         self.transport = transport
 
+    def open(self, retrieval: Retrieval) -> AbstractContextManager[BinaryIO]:
+        return self.fetch(retrieval.locator)
+
     @contextmanager
-    def open(self, retrieval: Retrieval) -> Iterator[BinaryIO]:
-        url = retrieval.locator
+    def fetch(self, url: str) -> Iterator[BinaryIO]:
+        """Collect live pages without assigning an expected digest."""
         with self.transport.fetch(url) as response:
             raw = response.read()
         first, _ = _page(_decode(raw), 1)
@@ -83,20 +87,29 @@ class WorldBankAdapter:
 
 def parse_population(path: Path, record: DatasetMetadata) -> pd.DataFrame:
     """Validate and normalize all source rows, preserving integers and explicit nulls."""
-    value = _decode(path.read_bytes())
+    frame = parse_series(path.read_bytes(), record.indicator or "SP.POP.TOTL", record.value_rule)
+    if (
+        record.snapshot
+        and record.snapshot.upstream_updated
+        and frame.attrs["source_metadata"].get("lastupdated")
+        != str(record.snapshot.upstream_updated)
+    ):
+        raise DataFormatError("Upstream update date differs from the manifest")
+    frame.attrs["dataset"] = record
+    return frame
+
+
+def parse_series(raw: bytes, indicator: str, rule: str) -> pd.DataFrame:
+    """Validate a complete Uganda WDI series using its reviewed numeric domain."""
+    value = _decode(raw)
     if not isinstance(value, list) or not value:
         raise DataFormatError("Expected at least one response page")
     pages = [value] if isinstance(value[0], dict) else value
     first, _ = _page(pages[0], 1)
     if len(pages) != first["pages"] or first.get("sourceid") != "2":
         raise DataFormatError("Incomplete snapshot or unexpected WDI source")
-    snapshot = record.snapshot
-    if (
-        snapshot
-        and snapshot.upstream_updated
-        and first.get("lastupdated") != str(snapshot.upstream_updated)
-    ):
-        raise DataFormatError("Upstream update date differs from the manifest")
+    if rule not in {"count", "share", "positive", "signed"}:
+        raise DataFormatError("Unknown numeric domain")
     observations = []
     years = set()
     for number, page in enumerate(pages, 1):
@@ -109,7 +122,7 @@ def parse_population(path: Path, record: DatasetMetadata) -> pd.DataFrame:
                     code != "UGA"
                     or row["country"]["id"] != "UG"
                     or name != "Uganda"
-                    or row["indicator"]["id"] != "SP.POP.TOTL"
+                    or row["indicator"]["id"] != indicator
                 ):
                     raise DataFormatError("Unexpected country or indicator")
                 if not isinstance(row["date"], str) or not re.fullmatch(
@@ -117,8 +130,17 @@ def parse_population(path: Path, record: DatasetMetadata) -> pd.DataFrame:
                 ):
                     raise DataFormatError("Invalid annual date")
                 year, population = int(row["date"]), row["value"]
-                if population is not None and (
-                    type(population) is not int or not 0 <= population < 2**63
+                if rule != "count" and population is not None:
+                    if type(population) not in (int, float) or not math.isfinite(population):
+                        raise DataFormatError("Expected a finite numeric observation")
+                    if rule in {"share", "positive"} and population < 0:
+                        raise DataFormatError("Unexpected negative observation")
+                    if rule == "share" and population > 100:
+                        raise DataFormatError("Share exceeds 100 percent")
+                if (
+                    rule == "count"
+                    and population is not None
+                    and (type(population) is not int or not 0 <= population < 2**63)
                 ):
                     raise DataFormatError("Population must be a non-negative Int64 or null")
             except (KeyError, TypeError) as exc:
@@ -128,11 +150,17 @@ def parse_population(path: Path, record: DatasetMetadata) -> pd.DataFrame:
             years.add(year)
             observations.append((code, name, year, population))
     # Object dtype keeps large integers exact even when another observation is missing.
+    column = "population" if rule == "count" else "value"
     frame = pd.DataFrame(
-        observations, columns=["country_code", "country_name", "year", "population"], dtype=object
+        observations, columns=["country_code", "country_name", "year", column], dtype=object
     ).astype(
-        {"country_code": "string", "country_name": "string", "year": "int64", "population": "Int64"}
+        {
+            "country_code": "string",
+            "country_name": "string",
+            "year": "int64",
+            column: "Int64" if rule == "count" else "Float64",
+        }
     )
     frame = frame.sort_values("year", ignore_index=True)
-    frame.attrs.update(dataset=record, source_metadata=first, indicator="SP.POP.TOTL")
+    frame.attrs.update(source_metadata=first, indicator=indicator)
     return frame

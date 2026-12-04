@@ -29,6 +29,12 @@ def default_cache_dir() -> Path:
     return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "ugdata"
 
 
+def snapshot_dir() -> Path:
+    """Resolve the retained-object archive independently of disposable caches."""
+    override = os.getenv("UGDATA_SNAPSHOT_DIR")
+    return Path(override).expanduser() if override else Path.home() / ".ugdata" / "snapshots"
+
+
 @contextmanager
 def _source_errors(retrieval: Retrieval) -> Iterator[None]:
     try:

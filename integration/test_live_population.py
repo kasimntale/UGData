@@ -10,7 +10,8 @@ import ugdata as ug
 
 
 @pytest.mark.live
-def test_live_population(tmp_path: Path) -> None:
+def test_live_population(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("UGDATA_SNAPSHOT_DIR", str(tmp_path / "empty-archive"))
     record = ug.info("population.national")
     raw = ug.download(record.id, record.version, cache_dir=tmp_path)
     meta, rows = json.loads(raw.read_bytes())

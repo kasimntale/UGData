@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0.dev2 (unreleased)
+
+- Expanded to 26 national WDI series and one official UBOS projections table.
+- Added category and publisher filters, searchable units and tags, version discovery, and
+  recovery from a private digest-addressed archive into a fresh offline cache.
+- Added schema-aware numeric and CSV validation and a source-checkout acquisition command
+  with per-release evidence, quality statistics and candidate update comparisons.
+- Documented dataset-specific rights, source geography, coverage and deferred census tables.
+
 ## 0.1.0.dev1 (unreleased)
 
 - Added `population.national`, a pinned WDI snapshot with recorded provenance and attribution.

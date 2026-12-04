@@ -76,6 +76,21 @@ class DatasetMetadata:
     retrieval: Retrieval
     snapshot: Snapshot | None = None
     format: str | None = None
+    indicator: str = ""
+    unit: str = ""
+    value_rule: str = "count"
+    tags: tuple[str, ...] = ()
+    geographic_level: str = ""
+    coverage: tuple[int, int] | None = None
+    license_evidence: str = ""
+    limitations: str = ""
+    methodology_url: str = ""
+    transformations: tuple[str, ...] = ()
+
+    @property
+    def category(self) -> str:
+        """Subject prefix of the catalog identifier."""
+        return self.id.partition(".")[0]
 
     def __post_init__(self) -> None:
         _require_text(
@@ -87,6 +102,18 @@ class DatasetMetadata:
             version=self.version,
             license=self.license,
         )
+        if self.value_rule not in {"count", "signed", "share", "positive"}:
+            raise MetadataError("Unknown numeric validation rule")
+        if self.coverage is not None and (
+            len(self.coverage) != 2
+            or not all(type(y) is int for y in self.coverage)
+            or self.coverage[0] > self.coverage[1]
+        ):
+            raise MetadataError("Invalid temporal coverage")
+        if self.format == "wdi-series-v1":
+            _require_text(
+                indicator=self.indicator, unit=self.unit, license_evidence=self.license_evidence
+            )
         if not re.fullmatch(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*", self.id):
             raise MetadataError(f"Invalid dataset identifier: {self.id!r}")
         try:

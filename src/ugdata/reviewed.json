@@ -1,0 +1,1308 @@
+[
+  {
+    "id": "population.national",
+    "code": "SP.POP.TOTL",
+    "rule": "count",
+    "title": "Population, total",
+    "response_label": "Population, total",
+    "description": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+    "providers": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division",
+    "unit": "Unit",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Relevance to gender indicator: disaggregating the population composition by gender will help a country in projecting its demand for social services on a gender basis.",
+    "limitations": "Current population estimates for developing countries that lack (i) reliable recent census data, and (ii) pre- and post-census estimates for countries with census data, are provided by the United Nations Population Division and other agencies. \n\n\n\nThe cohort component method - a standard method for estimating and projecting population - requires fertility, mortality, and net migration data, often collected from sample surveys, which can be small or limited in coverage. Population estimates are from demographic modeling and so are susceptible to biases and errors from shortcomings in both the model and the data.\n\n\n\nBecause future trends cannot be known with certainty, population projections have a wide range of uncertainty.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.POP.TOTL/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.POP.TOTL?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Population",
+      "Structure"
+    ],
+    "retrieved_at": "2026-12-03T10:48:15.047773+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.e08eca29",
+    "sha256": "e08eca293bd4d7653b3dbef74744affb6b9f84e78fe3569a019a1e4913434f16",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 12953,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "93d18f5ea7635b142f81fce80f9dec210fea196a674d5b44e3daefd955aba347"
+  },
+  {
+    "id": "population.growth",
+    "code": "SP.POP.GROW",
+    "rule": "signed",
+    "title": "Population growth (annual %)",
+    "response_label": "Population growth (annual %)",
+    "description": "Annual population growth rate for year t is the exponential rate of growth of midyear population from year t-1 to t, expressed as a percentage. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+    "providers": "World Population Prospects, United Nations (UN), note: Derived from total population, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from total population;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from total population;\nPopulation and Vital Statistics Report (various years), United Nations (UN), note: Derived from total population, publisher: UN Statistical Division",
+    "unit": "Percentage",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.POP.GROW/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.POP.GROW?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Population",
+      "Dynamics"
+    ],
+    "retrieved_at": "2026-12-03T10:48:16.157221+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.4d1719f6",
+    "sha256": "4d1719f614d16d38fcd47e296c6c5fab4fcf5f6283c128f410a9a5915ff508c1",
+    "coverage": [
+      1961,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 65,
+    "missing": 1,
+    "bytes": 14197,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "4250fdf73edf48b118c192b8f22b75c7b4f7c3035cca8968920680a8a5d55015"
+  },
+  {
+    "id": "population.urban",
+    "code": "SP.URB.TOTL.IN.ZS",
+    "rule": "share",
+    "title": "Urban population (% of total population)",
+    "response_label": "Urban population (% of total population)",
+    "description": "Urban population refers to people living in urban areas as defined by national statistical offices. The data are collected and smoothed by United Nations Population Division.",
+    "providers": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
+    "unit": "Percentage",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Aggregation of urban and rural population may not add up to total population because of different country coverage.\n\nMost countries use an urban classification related to the size or characteristics of settlements. Some define urban areas based on the presence of certain infrastructure and services. And other countries designate urban areas based on administrative arrangements. Because of national differences in the characteristics that distinguish urban from rural areas, the distinction between urban and rural population is not amenable to a single definition that would be applicable to all countries.\n\nEstimates of the world's urban population would change significantly if China, India, and a few other populous nations were to change their definition of urban centers.\n\nBecause the estimates of city and metropolitan area are based on national definitions of what constitutes a city or metropolitan area, cross-country comparisons should be made with caution.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.URB.TOTL.IN.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=100",
+    "tags": [
+      "Environment",
+      "Density & urbanization"
+    ],
+    "retrieved_at": "2026-12-03T10:48:17.515641+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.e1f42ec5",
+    "sha256": "e1f42ec533071745b938983ca89b1518ff35f2b47af4b15f86908da9cd23573c",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 15399,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "3134038af37f3cb00a971092f297ec8473dec00add6b8de434f70cef79dfe5a9"
+  },
+  {
+    "id": "population.rural",
+    "code": "SP.RUR.TOTL.ZS",
+    "rule": "share",
+    "title": "Rural population (% of total population)",
+    "response_label": "Rural population (% of total population)",
+    "description": "Rural population refers to people living in rural areas as defined by national statistical offices. It is calculated as the difference between total population and urban population.",
+    "providers": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: World Bank staff estimates based on the United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division;\nStaff estimates, World Bank (WB), note: World Bank staff estimates based on the United Nations Population Division's World Urbanization Prospects, National definitions",
+    "unit": "Percentage",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Aggregation of urban and rural population may not add up to total population because of different country coverage.\n\nEstimates of the world's urban population would change significantly if China, India, and a few other populous nations were to change their definition of urban centers.\n\nBecause the estimates of city and metropolitan area are based on national definitions of what constitutes a city or metropolitan area, cross-country comparisons should be made with caution. To estimate urban populations, UN ratios of urban to total population were applied to the World Bank's estimates of total population.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.RUR.TOTL.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.RUR.TOTL.ZS?format=json&per_page=100",
+    "tags": [
+      "Environment",
+      "Density & urbanization"
+    ],
+    "retrieved_at": "2026-12-03T10:48:22.519892+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.c481111e",
+    "sha256": "c481111e4762385a53a37c66ca5ab2b5f7450356407a73673712d7ac258a6df1",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 15203,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "6451b5bd4d7ed38fcb4f4169c2f5baa97a83387964959c48423ff74c96134b25"
+  },
+  {
+    "id": "population.female",
+    "code": "SP.POP.TOTL.FE.ZS",
+    "rule": "share",
+    "title": "Population, female (% of total population)",
+    "response_label": "Population, female (% of total population)",
+    "description": "Female population is the percentage of the population that is female. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+    "providers": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStaff estimates, World Bank (WB), note: World Bank staff estimates based on age/sex distributions of United Nations Population Division's World Population Prospects: 2022 Revision",
+    "unit": "Percentage",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.POP.TOTL.FE.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.POP.TOTL.FE.ZS?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Population",
+      "Structure"
+    ],
+    "retrieved_at": "2026-12-03T10:48:31.945449+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.b65a68de",
+    "sha256": "b65a68dec08c8ce2c5648b4034c5fdba7f20b48abf4d3b1835dc99a3a9fb82aa",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 15529,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "e317648fb33e6918bf9039e1384c3c0f20ae09f1c84367f1dc9a4a5ec8ebfb19"
+  },
+  {
+    "id": "population.fertility",
+    "code": "SP.DYN.TFRT.IN",
+    "rule": "positive",
+    "title": "Fertility rate, total (births per woman)",
+    "response_label": "Fertility rate, total (births per woman)",
+    "description": "Total fertility rate represents the number of children that would be born to a woman if she were to live to the end of her childbearing years and bear children in accordance with age-specific fertility rates of the specified year.",
+    "providers": "World Population Prospects, United Nations (UN), publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs);\nDemographic Statistics, Eurostat (ESTAT)",
+    "unit": "Births per woman",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Relevance to gender indicator: it can indicate the status of women within households and a woman’s decision about the number and spacing of children.",
+    "limitations": "Annual data series from United Nations Population Division's World Population Prospects are interpolated data from 5-year period data. Therefore they may not reflect real events as much as observed data.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.DYN.TFRT.IN/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.DYN.TFRT.IN?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Reproductive health"
+    ],
+    "retrieved_at": "2026-12-03T10:48:37.445869+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.7ace6f00",
+    "sha256": "7ace6f0056fceeaa6ab358c5be580ab0aa74b13516818cf1d9fa2c97cf6b0b36",
+    "coverage": [
+      1960,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 65,
+    "missing": 1,
+    "bytes": 14475,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "195022c2489888a124be720e7ec3d1889b502b9d427881ff42d96ea2afe1e4dd"
+  },
+  {
+    "id": "economy.gdp",
+    "code": "NY.GDP.MKTP.CD",
+    "rule": "positive",
+    "title": "GDP (current US$)",
+    "response_label": "GDP (current US$)",
+    "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+    "providers": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "unit": "current US$",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Gross domestic product (GDP), though widely tracked, may not always be the most relevant summary of aggregated economic performance for all economies, especially when production occurs at the expense of consuming capital stock.\n\n\n\n\n\n\n\n\n\nWhile GDP estimates based on the production approach are generally more reliable than estimates compiled from the income or expenditure side, different countries use different definitions, methods, and reporting standards. World Bank staff review the quality of national accounts data and sometimes make adjustments to improve consistency with international guidelines. Nevertheless, significant discrepancies remain between international standards and actual practice. Many statistical offices, especially those in developing countries, face severe limitations in the resources, time, training, and budgets required to produce reliable and comprehensive series of national accounts statistics.\n\n\n\n\n\n\n\n\n\nAmong the difficulties faced by compilers of national accounts is the extent of unreported economic activity in the informal or secondary economy. In developing countries a large share of agricultural output is either not exchanged (because it is consumed within the household) or not exchanged for money.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/NY.GDP.MKTP.CD/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/NY.GDP.MKTP.CD?format=json&per_page=100",
+    "tags": [
+      "Economic Policy & Debt",
+      "National accounts",
+      "US$ at current prices",
+      "Aggregate indicators"
+    ],
+    "retrieved_at": "2026-12-03T10:48:38.271288+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.5b41f5ff",
+    "sha256": "5b41f5ffb3b8de2a147c18f1038158a6652c91dea345f323b5f0afd8570e4c41",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 13654,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101"
+  },
+  {
+    "id": "economy.gdp_per_capita",
+    "code": "NY.GDP.PCAP.CD",
+    "rule": "positive",
+    "title": "GDP per capita (current US$)",
+    "response_label": "GDP per capita (current US$)",
+    "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate.This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+    "providers": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "unit": "current US$",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/NY.GDP.PCAP.CD/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/NY.GDP.PCAP.CD?format=json&per_page=100",
+    "tags": [
+      "Economic Policy & Debt",
+      "National accounts",
+      "US$ at current prices",
+      "Aggregate indicators"
+    ],
+    "retrieved_at": "2026-12-03T10:48:39.257497+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.064f71ac",
+    "sha256": "064f71ac093be03c85137a0e05736b3c7060ea3a2eab6a37b2dd874aff78240f",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 14405,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "4f46656c2fcbad7539ca1788bb2873db8b4299cec33c120c2ef3fdc3f325c280"
+  },
+  {
+    "id": "economy.gdp_growth",
+    "code": "NY.GDP.MKTP.KD.ZG",
+    "rule": "signed",
+    "title": "GDP (annual % growth)",
+    "response_label": "GDP growth (annual %)",
+    "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+    "providers": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "unit": "%",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Each industry's contribution to growth in the economy's output is measured by growth in the industry's value added. In principle, value added in constant prices can be estimated by measuring the quantity of goods and services produced in a period, valuing them at an agreed set of base year prices, and subtracting the cost of intermediate inputs, also in constant prices. This double-deflation method requires detailed information on the structure of prices of inputs and outputs.\n\n\n\n\n\n\n\n\n\nIn many industries, however, value added is extrapolated from the base year using single volume indexes of outputs or, less commonly, inputs. Particularly in the services industries, including most of government, value added in constant prices is often imputed from labor inputs, such as real wages or number of employees. In the absence of well defined measures of output, measuring the growth of services remains difficult.\n\n\n\n\n\n\n\n\n\nMoreover, technical progress can lead to improvements in production processes and in the quality of goods and services that, if not properly accounted for, can distort measures of value added and thus of growth. When inputs are used to estimate output, as for nonmarket services, unmeasured technical progress leads to underestimates of the volume of output. Similarly, unmeasured improvements in quality lead to underestimates of the value of output and value added. The result can be underestimates of growth and productivity improvement and overestimates of inflation.\n\n\n\n\n\n\n\n\n\nInformal economic activities pose a particular measurement problem, especially in developing countries, where much economic activity is unrecorded. A complete picture of the economy requires estimating household outputs produced for home use, sales in informal markets, barter exchanges, and illicit or deliberately unreported activities. The consistency and completeness of such estimates depend on the skill and methods of the compiling statisticians.\n\n\n\n\n\n\n\n\n\nRebasing of national accounts can alter the measured growth rate of an economy and lead to breaks in series that affect the consistency of data over time. When countries rebase their national accounts, they update the weights assigned to various components to better reflect current patterns of production or uses of output. The new base year should represent normal operation of the economy - it should be a year without major shocks or distortions. Some developing countries have not rebased their national accounts for many years. Using an old base year can be misleading because implicit price and volume weights become progressively less relevant and useful.\n\n\n\n\n\n\n\n\n\nTo obtain comparable series of constant price data for computing aggregates, the World Bank rescales GDP and value added by industrial origin to a common reference year. Because rescaling changes the implicit weights used in forming regional and income group aggregates, aggregate growth rates are not comparable with those from earlier editions with different base years. Rescaling may result in a discrepancy between the rescaled GDP and the sum of the rescaled components. To avoid distortions in the growth rates, the discrepancy is left unallocated. As a result, the weighted average of the growth rates of the components generally does not equal the GDP growth rate.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/NY.GDP.MKTP.KD.ZG/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=100",
+    "tags": [
+      "Economic Policy & Debt",
+      "National accounts",
+      "Growth rates"
+    ],
+    "retrieved_at": "2026-12-03T10:48:43.006469+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.0de3adef",
+    "sha256": "0de3adef1f7fa00a67a56ab9bc5f7ce874d6c073163ddd8449a71e2852fe8785",
+    "coverage": [
+      1983,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 43,
+    "missing": 23,
+    "bytes": 13875,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101"
+  },
+  {
+    "id": "economy.inflation",
+    "code": "FP.CPI.TOTL.ZG",
+    "rule": "signed",
+    "title": "Inflation, consumer prices (annual % growth)",
+    "response_label": "Inflation, consumer prices (annual %)",
+    "description": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+    "providers": "International Financial Statistics database, International Monetary Fund (IMF)",
+    "unit": "%",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/FP.CPI.TOTL.ZG/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/FP.CPI.TOTL.ZG?format=json&per_page=100",
+    "tags": [
+      "Financial Sector",
+      "Exchange rates & prices"
+    ],
+    "retrieved_at": "2026-12-03T10:48:46.589248+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.cdc2b666",
+    "sha256": "cdc2b66652d8e9b57e24ea39b34cd54ecdad3c03f9fa0cbf8d79bea026471172",
+    "coverage": [
+      1994,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 32,
+    "missing": 34,
+    "bytes": 14602,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "88670e443b56401625ae971401efd529056312f937a5387092482c11575c6288"
+  },
+  {
+    "id": "economy.unemployment",
+    "code": "SL.UEM.TOTL.ZS",
+    "rule": "share",
+    "title": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+    "response_label": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+    "description": "Unemployment refers to the share of the labor force that is without work but available for and seeking employment.",
+    "providers": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+    "unit": "% of total labor force",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "National estimates are also available in the WDI database. Caution should be used when comparing ILO estimates with national estimates.",
+    "limitations": "While the unemployment rate may be considered the most informative labour market indicator, reflecting the general performance of the labour market and the economy as a whole, it should not be interpreted as a measure of economic hardship or of well-being. When based on the internationally-recommended standards, the unemployment rate simply reflects the proportion of the labour force that does not have a job but is available and actively looking for work. It says nothing about the economic resources of unemployed workers or their family members. Its use should, therefore, be limited to serving as a measurement of the utilization of labour and an indication of the failure to find work. Other measures, including income-related indicators, would be needed to evaluate economic hardship. An additional criticism of the aggregate unemployment measure is that it masks information on the composition of the jobless population and therefore misses out on the particularities of the education level, ethnic origin, socio-economic background, work experience, etc. of the unemployed. Moreover, the unemployment rate says nothing about the type of unemployment – whether it is cyclical and short-term or structural and long-term – which is a critical issue for policy makers in the development of their policy responses, especially given that structural unemployment cannot be addressed by boosting market demand only.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SL.UEM.TOTL.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100",
+    "tags": [
+      "Social Protection & Labor",
+      "Unemployment"
+    ],
+    "retrieved_at": "2026-12-03T10:48:48.563686+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.10278afc",
+    "sha256": "10278afc4df55b7464694a04030f9a2110d636429496c274b86e695f1d9080e5",
+    "coverage": [
+      1991,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 35,
+    "missing": 31,
+    "bytes": 16220,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "6260ce4ae4992d0d58a89e8d99fb734111d904b5ab82face804f072f72e60b0b"
+  },
+  {
+    "id": "economy.agriculture_share",
+    "code": "NV.AGR.TOTL.ZS",
+    "rule": "share",
+    "title": "Agriculture, forestry, and fishing, value added (% of GDP)",
+    "response_label": "Agriculture, forestry, and fishing, value added (% of GDP)",
+    "description": "Agriculture, forestry, and fishing corresponds to ISIC (Rev. 4) divisions 01-03 and includes the exploitation of vegetal and animal natural resources, comprising the activities of growing of crops, raising and breeding of animals, harvesting of timber and other plants, animals or animal products from a farm or their natural habitats.Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period. Note: For VAB countries, gross value added at factor cost is used as the denominator.",
+    "providers": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+    "unit": "%",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Note: Data for OECD countries are based on ISIC, revision 4.",
+    "limitations": "Among the difficulties faced by compilers of national accounts is the extent of unreported economic activity in the informal or secondary economy. In developing countries a large share of agricultural output is either not exchanged (because it is consumed within the household) or not exchanged for money. Agricultural production often must be estimated indirectly, using a combination of methods involving estimates of inputs, yields, and area under cultivation. This approach sometimes leads to crude approximations that can differ from the true values over time and across crops for reasons other than climate conditions or farming techniques. Similarly, agricultural inputs that cannot easily be allocated to specific outputs are frequently \"netted out\" using equally crude and ad hoc approximations.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/NV.AGR.TOTL.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/NV.AGR.TOTL.ZS?format=json&per_page=100",
+    "tags": [
+      "Economic Policy & Debt",
+      "National accounts",
+      "Shares of GDP & other"
+    ],
+    "retrieved_at": "2026-12-03T10:48:51.706645+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.eedf4311",
+    "sha256": "eedf43113f6ceb43176a7f0dd1415ba5830fc1fa1a15650e66efa75f3ad4d591",
+    "coverage": [
+      1960,
+      2025
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 66,
+    "missing": 0,
+    "bytes": 16387,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101"
+  },
+  {
+    "id": "education.literacy",
+    "code": "SE.ADT.LITR.ZS",
+    "rule": "share",
+    "title": "Literacy rate, adult total (% of people ages 15 and above)",
+    "response_label": "Literacy rate, adult total (% of people ages 15 and above)",
+    "description": "Adult literacy rate is the percentage of people ages 15 and above who can both read and write with understanding a short simple statement about their everyday life.",
+    "providers": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Excel (bulk file), date accessed: 2026-03-19, date published: 2026-02",
+    "unit": "% of people ages 15 and above",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "In practice, literacy is difficult to measure. Estimating literacy rates requires census or survey measurements under controlled conditions. Many countries report the number of literate people from self-reported data. Some use educational attainment data as a proxy but apply different lengths of school attendance or levels of completion. And there is a trend among recent national and international surveys toward using a direct reading test of literacy skills. Because definitions and methods of data collection differ across countries, data should be used cautiously.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SE.ADT.LITR.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SE.ADT.LITR.ZS?format=json&per_page=100",
+    "tags": [
+      "Education",
+      "Outcomes"
+    ],
+    "retrieved_at": "2026-12-03T10:48:52.849065+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.b1d86d43",
+    "sha256": "b1d86d4319ff7f3e82a0793c28ca1fc8b41421ca512c927882c72a954f7ed185",
+    "coverage": [
+      1991,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 10,
+    "missing": 56,
+    "bytes": 15721,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "9fa032698dd58fe35b266499ef4dfa4ce0cf9b3d4688be985168011048c4d7ff"
+  },
+  {
+    "id": "education.primary_enrolment",
+    "code": "SE.PRM.ENRR",
+    "rule": "positive",
+    "title": "School enrollment, primary (% gross)",
+    "response_label": "School enrollment, primary (% gross)",
+    "description": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Primary education provides children with basic reading, writing, and mathematics skills along with an elementary understanding of such subjects as history, geography, natural science, social science, art, and music.",
+    "providers": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "unit": "% of population in the 5-year age group immediately following preprimary education",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Enrollment indicators are based on annual school surveys, but do not necessarily reflect actual attendance or dropout rates during the year. Also, the length of education differs across countries and can influence enrollment rates, although the International Standard Classification of Education (ISCED) tries to minimize the difference. For example, a shorter duration for primary education tends to increase the rate; a longer one to decrease it (in part because older children are more at risk of dropping out). Moreover, age at enrollment may be inaccurately estimated or misstated, especially in communities where registration of births is not strictly enforced.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SE.PRM.ENRR/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SE.PRM.ENRR?format=json&per_page=100",
+    "tags": [
+      "Education",
+      "Participation"
+    ],
+    "retrieved_at": "2026-12-03T10:48:59.556984+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.9a67035a",
+    "sha256": "9a67035a3f96e1c4ed961685f847815faa1dda339d9118d3fb0a13fc96500427",
+    "coverage": [
+      1970,
+      2017
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 47,
+    "missing": 19,
+    "bytes": 14508,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "fe11e30ff6db0bff2a95d415df9a0075d34dcb918f6889d4f00f41374492f702"
+  },
+  {
+    "id": "education.secondary_enrolment",
+    "code": "SE.SEC.ENRR",
+    "rule": "positive",
+    "title": "School enrollment, secondary (% gross)",
+    "response_label": "School enrollment, secondary (% gross)",
+    "description": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Secondary education completes the provision of basic education that began at the primary level, and aims at laying the foundations for lifelong learning and human development, by offering more subject- or skill-oriented instruction using more specialized teachers.",
+    "providers": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+    "unit": "% of population in the 5-year age group immediately following primary education",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Enrollment indicators are based on annual school surveys, but do not necessarily reflect actual attendance or dropout rates during the year. Also, the length of education differs across countries and can influence enrollment rates, although the International Standard Classification of Education (ISCED) tries to minimize the difference. For example, a shorter duration for primary education tends to increase the rate; a longer one to decrease it (in part because older children are more at risk of dropping out). Moreover, age at enrollment may be inaccurately estimated or misstated, especially in communities where registration of births is not strictly enforced.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SE.SEC.ENRR/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SE.SEC.ENRR?format=json&per_page=100",
+    "tags": [
+      "Education",
+      "Participation"
+    ],
+    "retrieved_at": "2026-12-03T10:49:01.402342+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.e0db3cfe",
+    "sha256": "e0db3cfe4aae6881188711b937e38e14f168b03e1842414743a524a18562a8c6",
+    "coverage": [
+      1970,
+      2007
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 26,
+    "missing": 40,
+    "bytes": 14393,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "98fb1a8c38df97e6e9258e5f88f5375a5b02e44a45140d56c0d730c9df2c5182"
+  },
+  {
+    "id": "education.expenditure",
+    "code": "SE.XPD.TOTL.GD.ZS",
+    "rule": "positive",
+    "title": "Government expenditure on education, total (% of GDP)",
+    "response_label": "Government expenditure on education, total (% of GDP)",
+    "description": "General government expenditure on education (current, capital, and transfers) is expressed as a percentage of GDP. It includes expenditure funded by transfers from international sources to government. General government usually refers to local, regional and central governments.",
+    "providers": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2026-03-19, date published: 2026-02",
+    "unit": "% of GDP",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Data may refer to spending by the ministry of education only (excluding spending on educational activities by other ministries).",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SE.XPD.TOTL.GD.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SE.XPD.TOTL.GD.ZS?format=json&per_page=100",
+    "tags": [
+      "Education",
+      "Inputs"
+    ],
+    "retrieved_at": "2026-12-03T10:49:02.777638+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.490b5978",
+    "sha256": "490b59787da03ab81dcd998cfafec16c9d12282d03d8bc95b2530842969637fc",
+    "coverage": [
+      1971,
+      2022
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 25,
+    "missing": 41,
+    "bytes": 15765,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "1a90b15282377ef976f0c85e9b03c7d1d43da1db2a235530f7a3cbceccb232a5"
+  },
+  {
+    "id": "health.life_expectancy",
+    "code": "SP.DYN.LE00.IN",
+    "rule": "positive",
+    "title": "Life expectancy at birth, total (years)",
+    "response_label": "Life expectancy at birth, total (years)",
+    "description": "Life expectancy at birth indicates the number of years a newborn infant would live if prevailing patterns of mortality at the time of its birth were to stay the same throughout its life.",
+    "providers": "World Population Prospects, United Nations (UN), uri: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), note: Derived from male and female life expectancy at birth from sources such as statistical databases and publications from national statistical offices.;\nDemographic Statistics, Eurostat (ESTAT), note: Derived from male and female life expectancy at birth from sources such as Eurostat: Demographic Statistics.",
+    "unit": "Years",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "Annual data series from United Nations Population Division's World Population Prospects are interpolated data from 5-year period data. Therefore they may not reflect real events as much as observed data.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.DYN.LE00.IN/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.DYN.LE00.IN?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Mortality"
+    ],
+    "retrieved_at": "2026-12-03T10:49:06.129088+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.6efd92c0",
+    "sha256": "6efd92c066f1a1274aa52f534b5631437087fffcbfd5b1a40f5850d186383074",
+    "coverage": [
+      1960,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 65,
+    "missing": 1,
+    "bytes": 14473,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "40df6e1479bd35c1a3c213edcdfcf5929e7e8b90d3237056bf61e331150796b9"
+  },
+  {
+    "id": "health.infant_mortality",
+    "code": "SP.DYN.IMRT.IN",
+    "rule": "positive",
+    "title": "Mortality rate, infant (per 1,000 live births)",
+    "response_label": "Mortality rate, infant (per 1,000 live births)",
+    "description": "Infant mortality rate is the number of infants dying before reaching one year of age, per 1,000 live births in a given year.",
+    "providers": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nUnited Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher: UN Population Division",
+    "unit": "Per 1000 live births",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Given that data on the incidence and prevalence of diseases are frequently unavailable, mortality rates are often used to identify vulnerable populations. Moreover, they are among the indicators most frequently used to compare socioeconomic development across countries. Under-five mortality rates are higher for boys than for girls in countries in which parental gender preferences are insignificant. Under-five mortality captures the effect of gender discrimination better than infant mortality does, as malnutrition and medical interventions have more significant impacts to this age group. Where female under-five mortality is higher, girls are likely to have less access to resources than boys.\n\nAggregate data for LIC, UMC, LMC, HIC are computed based on the groupings for the World Bank fiscal year in which the data was released by the UN Inter-agency Group for Child Mortality Estimation.",
+    "limitations": "Complete vital registration systems are fairly uncommon in developing countries. Thus estimates must be obtained from sample surveys or derived by applying indirect estimation techniques to registration, census, or survey data. Survey data are subject to recall error, and surveys estimating infant/child deaths require large samples because households in which a birth has occurred during a given year cannot ordinarily be preselected for sampling. Indirect estimates rely on model life tables that may be inappropriate for the population concerned. Extrapolations based on outdated surveys may not be reliable for monitoring changes in health status or for comparative analytical work.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SP.DYN.IMRT.IN/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SP.DYN.IMRT.IN?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Mortality"
+    ],
+    "retrieved_at": "2026-12-03T10:49:10.280374+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.a3ef1fc0",
+    "sha256": "a3ef1fc001b9f11fd61dc663be269ed4ec8088875f84bf211b2e459696f309d4",
+    "coverage": [
+      1960,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 65,
+    "missing": 1,
+    "bytes": 14838,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "5f871738d963182b93f8736a2c99f809ae525a8fb39644c9f8f8e6e3ae9b5fec"
+  },
+  {
+    "id": "health.under_five_mortality",
+    "code": "SH.DYN.MORT",
+    "rule": "positive",
+    "title": "Mortality rate, under-5 (per 1,000 live births)",
+    "response_label": "Mortality rate, under-5 (per 1,000 live births)",
+    "description": "Under-five mortality rate is the probability per 1,000 that a newborn baby will die before reaching age five, if subject to age-specific mortality rates of the specified year.",
+    "providers": "UN Inter-agency Group for Child Mortality Estimation, UN Children's Fund (UNICEF), uri: www.childmortality.org, publisher: UNICEF, WHO, World Bank, United Nations Population Division;\nWorld Health Organization (WHO), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nWorld Bank (WB), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation;\nUnited Nations (UN), uri: www.childmortality.org, note: UN Inter-agency Group for Child Mortality Estimation, publisher: UN Population Division",
+    "unit": "Per 1000 live births",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Given that data on the incidence and prevalence of diseases are frequently unavailable, mortality rates are often used to identify vulnerable populations. Moreover, they are among the indicators most frequently used to compare socioeconomic development across countries. Under-five mortality rates are higher for boys than for girls in countries in which parental gender preferences are insignificant. Under-five mortality captures the effect of gender discrimination better than infant mortality does, as malnutrition and medical interventions have more significant impacts to this age group. Where female under-five mortality is higher, girls are likely to have less access to resources than boys.\n\nAggregate data for LIC, UMC, LMC, HIC are computed based on the groupings for the World Bank fiscal year in which the data was released by the UN Inter-agency Group for Child Mortality Estimation.\n\nThis is the Sustainable Development Goal indicator 3.2.1[https://unstats.un.org/sdgs/metadata/].",
+    "limitations": "Complete vital registration systems are fairly uncommon in developing countries. Thus estimates must be obtained from sample surveys or derived by applying indirect estimation techniques to registration, census, or survey data. Survey data are subject to recall error, and surveys estimating infant/child deaths require large samples because households in which a birth has occurred during a given year cannot ordinarily be preselected for sampling. Indirect estimates rely on model life tables that may be inappropriate for the population concerned. Extrapolations based on outdated surveys may not be reliable for monitoring changes in health status or for comparative analytical work.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SH.DYN.MORT/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SH.DYN.MORT?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Mortality"
+    ],
+    "retrieved_at": "2026-12-03T10:49:15.816601+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.61415e0a",
+    "sha256": "61415e0ac9c8aaf4d81dc34affbb2e7baf16c9a36a6d328fd552782628678d24",
+    "coverage": [
+      1960,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 65,
+    "missing": 1,
+    "bytes": 14708,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "5f871738d963182b93f8736a2c99f809ae525a8fb39644c9f8f8e6e3ae9b5fec"
+  },
+  {
+    "id": "health.expenditure",
+    "code": "SH.XPD.CHEX.GD.ZS",
+    "rule": "positive",
+    "title": "Current health expenditure (% of GDP)",
+    "response_label": "Current health expenditure (% of GDP)",
+    "description": "Level of current health expenditure expressed as a percentage of GDP.  Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.",
+    "providers": "Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database",
+    "unit": "Percentage",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SH.XPD.CHEX.GD.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Health systems"
+    ],
+    "retrieved_at": "2026-12-03T10:49:26.345849+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.8e861885",
+    "sha256": "8e861885fe40d8a333ae94b99aacb9ae4e9a3fa1978b0851e65daa9385b73910",
+    "coverage": [
+      2000,
+      2023
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 24,
+    "missing": 42,
+    "bytes": 14553,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "e157faf1831fbdee58bdace7912c36caef93b6d56d4fed6212583b9b7c82d88a"
+  },
+  {
+    "id": "infrastructure.electricity_access",
+    "code": "EG.ELC.ACCS.ZS",
+    "rule": "share",
+    "title": "Access to electricity (% of population)",
+    "response_label": "Access to electricity (% of population)",
+    "description": "Access to electricity is the percentage of population with access to electricity. Electrification data are collected from industry, national surveys and international sources.",
+    "providers": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023",
+    "unit": "% (share) of population",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/EG.ELC.ACCS.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100",
+    "tags": [
+      "Environment",
+      "Energy production & use"
+    ],
+    "retrieved_at": "2026-12-03T10:52:24.759481+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.2a925217",
+    "sha256": "2a9252172e531b9b89978ac9e0f83d6a4904253b309c8532e6fff11389f8df01",
+    "coverage": [
+      1991,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 32,
+    "missing": 34,
+    "bytes": 14398,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "942b9646a2732b4d518146550d1d634ecdcfb06eb26998c9a36117d3b44d2eef"
+  },
+  {
+    "id": "technology.internet_usage",
+    "code": "IT.NET.USER.ZS",
+    "rule": "share",
+    "title": "Individuals using the Internet (% of population)",
+    "response_label": "Individuals using the Internet (% of population)",
+    "description": "Internet users are individuals who have used the Internet (from any location) in the last 3 months. The Internet can be used via a computer, mobile phone, personal digital assistant, games machine, digital TV etc.",
+    "providers": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
+    "unit": "% of population",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Please cite the International Telecommunication Union for third-party use of these data.",
+    "limitations": "Operators have traditionally been the main source of telecommunications data, so information on subscriptions has been widely available for most countries. This gives a general idea of access, but a more precise measure is the penetration rate - the share of households with access to telecommunications. During the past few years more information on information and communication technology use has become available from household and business surveys. Also important are data on actual use of telecommunications services. Ideally, statistics on telecommunications (and other information and communications technologies) should be compiled for all three measures: subscriptions, access, and use. The quality of data varies among reporting countries as a result of differences in regulations covering data provision and availability.\n\nDiscrepancies may also arise in cases where the end of a fiscal year differs from that used by ITU, which is the end of December of every year. A number of countries have fiscal years that end in March or June of every year.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/IT.NET.USER.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/IT.NET.USER.ZS?format=json&per_page=100",
+    "tags": [
+      "Infrastructure",
+      "Communications"
+    ],
+    "retrieved_at": "2026-12-03T10:50:29.310947+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.2fe19c0e",
+    "sha256": "2fe19c0e1abb852ee99398541ad65090bcfc9b5e750bae80aa88159002924058",
+    "coverage": [
+      1990,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 31,
+    "missing": 35,
+    "bytes": 15134,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "7d0ac1d0f8991d749b72a8c9bb1605f1cbd65b6060806a8da9303598ba7d9a8e"
+  },
+  {
+    "id": "infrastructure.drinking_water",
+    "code": "SH.H2O.BASW.ZS",
+    "rule": "share",
+    "title": "People using at least basic drinking water services (% of population)",
+    "response_label": "People using at least basic drinking water services (% of population)",
+    "description": "The percentage of people using at least basic water services.  This indicator encompasses both people using basic water services as well as those using safely managed water services.  Basic drinking water services is defined as drinking water from an improved source, provided collection time is not more than 30 minutes for a round trip.  Improved water sources include piped water, boreholes or tubewells, protected dug wells, protected springs, and packaged or delivered water.",
+    "providers": "WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene, World Health Organization (WHO), uri: washdata.org, publisher: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene (washdata.org), date accessed: 2025-09-30, date published: 2025-08-25;\nUN Children's Fund (UNICEF), uri: washdata.org, note: WHO/UNICEF Joint Monitoring Programme (JMP) for Water Supply, Sanitation and Hygiene",
+    "unit": "% of population",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "",
+    "limitations": "National, regional and income group estimates are made when data are available for at least 50 percent of the population.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/SH.H2O.BASW.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/SH.H2O.BASW.ZS?format=json&per_page=100",
+    "tags": [
+      "Health",
+      "Disease prevention"
+    ],
+    "retrieved_at": "2026-12-03T10:50:48.886944+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.9b520d4a",
+    "sha256": "9b520d4a59e4426243456114894f48f149cabb45761aa4717aa2caa3dc0907bf",
+    "coverage": [
+      2000,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 25,
+    "missing": 41,
+    "bytes": 16625,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "eaa3068443de2dedaabefd6179e0eb29a973c1579282ae93b86b6d0fc368c2bb"
+  },
+  {
+    "id": "technology.mobile_subscriptions",
+    "code": "IT.CEL.SETS.P2",
+    "rule": "positive",
+    "title": "Mobile cellular subscriptions (per 100 people)",
+    "response_label": "Mobile cellular subscriptions (per 100 people)",
+    "description": "Mobile cellular telephone subscriptions are subscriptions to a public mobile telephone service that provide access to the PSTN using cellular technology. The indicator includes (and is split into) the number of postpaid subscriptions, and the number of active prepaid accounts (i.e. that have been used during the last three months). The indicator applies to all mobile cellular subscriptions that offer voice communications. It excludes subscriptions via data cards or USB modems, subscriptions to public mobile data services, private trunked mobile radio, telepoint, radio paging and telemetry services.",
+    "providers": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
+    "unit": "number of subscriptions*100/population",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Please cite the International Telecommunication Union for third-party use of these data.",
+    "limitations": "Operators have traditionally been the main source of telecommunications data, so information on subscriptions has been widely available for most countries. This gives a general idea of access, but a more precise measure is the penetration rate - the share of households with access to telecommunications. During the past few years more information on information and communication technology use has become available from household and business surveys. Also important are data on actual use of telecommunications services. Ideally, statistics on telecommunications (and other information and communications technologies) should be compiled for all three measures: subscriptions, access, and use. The quality of data varies among reporting countries as a result of differences in regulations covering data provision and availability.\n\nDiscrepancies between global and national figures may arise when countries use a different definition than the one used by ITU. For example, some countries do not include the number of ISDN channels when calculating the number of fixed telephone lines. Discrepancies may also arise in cases where the end of a fiscal year differs from that used by ITU, which is the end of December of every year. A number of countries have fiscal years that end in March or June of every year. Data are usually not adjusted but discrepancies in the definition, reference year or the break in comparability in between years are noted in a data note. For this reason, data are not always strictly comparable. Missing values are estimated by ITU.\n\nMobile subscriptions include both analogue and digital cellular systems (IMT-2000 (Third Generation, 3G) and 4G subscriptions, but excludes mobile broadband subscriptions via data cards or USB modems. Subscriptions to public mobile data services, private trunked mobile radio, telepoint or radio paging, and telemetry services are also excluded, but all mobile cellular subscriptions that offer voice communications are included. Both postpaid and prepaid subscriptions are included.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/IT.CEL.SETS.P2/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/IT.CEL.SETS.P2?format=json&per_page=100",
+    "tags": [
+      "Infrastructure",
+      "Communications"
+    ],
+    "retrieved_at": "2026-12-03T10:51:22.762145+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.d3776952",
+    "sha256": "d377695248a7301f75ef44495a69caa09b5f94cc22cd3dfd384d73d48f4f4d15",
+    "coverage": [
+      1960,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 53,
+    "missing": 13,
+    "bytes": 15074,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "284d1c37a34f8ecb5d865fe49b78201d45cf369c53e7da996820286ae8dacb20"
+  },
+  {
+    "id": "agriculture.land",
+    "code": "AG.LND.AGRI.ZS",
+    "rule": "share",
+    "title": "Agricultural land (% of land area)",
+    "response_label": "Agricultural land (% of land area)",
+    "description": "Agricultural land refers to the share of land area that is arable, under permanent crops, and under permanent pastures. Arable land includes land defined by the FAO as land under temporary crops (double-cropped areas are counted once), temporary meadows for mowing or for pasture, land under market or kitchen gardens, and land temporarily fallow. Land abandoned as a result of shifting cultivation is excluded. Land under permanent crops is land cultivated with crops that occupy the land for long periods and need not be replanted after each harvest, such as cocoa, coffee, and rubber. This category includes land under flowering shrubs, fruit trees, nut trees, and vines, but excludes land under trees grown for wood or timber. Permanent pasture is land used for five or more years for forage, including natural and cultivated crops.",
+    "providers": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "unit": "% (share) of land area",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "Areas of former states are included in the successor states.",
+    "limitations": "The data are collected by the Food and Agriculture Organization of the United Nations (FAO) from official national sources through annual questionnaires and are supplemented with information from official secondary data sources. The secondary sources cover official country data from websites of national ministries, national publications and related country data reported by various international organizations.. The FAO tries to impose standard definitions and reporting methods, but complete consistency across countries and over time is not possible. Thus, data on agricultural land in different climates may not be comparable. For example, permanent pastures are quite different in nature and intensity in African countries and dry Middle Eastern countries. Data on agricultural employment, in particular, should be used with caution. In many countries much agricultural employment is informal and unrecorded, including substantial work performed by women and children. To address some of these concerns, this indicator is heavily footnoted in the database in sources, definition, and coverage.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/AG.LND.AGRI.ZS/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/AG.LND.AGRI.ZS?format=json&per_page=100",
+    "tags": [
+      "Environment",
+      "Land use"
+    ],
+    "retrieved_at": "2026-12-03T10:51:29.876860+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.3297541d",
+    "sha256": "3297541dffcda7322e6a1067472d06ed3318a034edffae961ac978ea90e6210c",
+    "coverage": [
+      1961,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 64,
+    "missing": 2,
+    "bytes": 14778,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "81714b1d371268406bc31f76edafa5772264937d6dee759c5b9038ae3073ff50"
+  },
+  {
+    "id": "agriculture.cereal_yield",
+    "code": "AG.YLD.CREL.KG",
+    "rule": "positive",
+    "title": "Cereal yield (kg per hectare)",
+    "response_label": "Cereal yield (kg per hectare)",
+    "description": "Cereal yield, measured as kilograms per hectare of harvested land, includes wheat, rice, maize, barley, oats, rye, millet, sorghum, buckwheat, and mixed grains. Production data on cereals relate to crops harvested for dry grain only. Cereal crops harvested for hay or harvested green for food, feed, or silage and those used for grazing are excluded. The FAO allocates production data to the calendar year in which the bulk of the harvest took place. Most of a crop harvested near the end of a year will be used in the following year.",
+    "providers": "FAO electronic files and web site, Food and Agriculture Organization of the United Nations (FAO), uri: https://www.fao.org/faostat/en/#data/QCL, publisher: Food and Agriculture Organization of the United Nations (FAO)",
+    "unit": "kg per hectare",
+    "license": "CC BY-4.0",
+    "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+    "notes": "The world and regional aggregate series do not include data from countries that no longer exist.",
+    "limitations": "Cereals production data relate to crops harvested for dry grain only. Cereal crops harvested for hay or harvested green for food, feed, or silage and those used for grazing are excluded. The FAO allocates production data to the calendar year in which the bulk of the harvest took place. Most of a crop harvested near the end of a year will be used in the following year.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe data are collected by the Food and Agriculture Organization of the United Nations (FAO) through annual questionnaires. The FAO tries to impose standard definitions and reporting methods, but complete consistency across countries and over time is not possible. Thus, data on agricultural land in different climates may not be comparable. For example, permanent pastures are quite different in nature and intensity in African countries and dry Middle Eastern countries.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nData on cereal yield may be affected by a variety of reporting and timing differences. Millet and sorghum, which are grown as feed for livestock and poultry in Europe and North America, are used as food in Africa, Asia, and countries of the former Soviet Union. So some cereal crops are excluded from the data for some countries and included elsewhere, depending on their use.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe data collected from official national sources through the questionnaire are supplemented with information from official secondary data sources. The secondary sources cover official country data from websites of national ministries, national publications and related country data reported by various international organizations.",
+    "evidence": "https://api.worldbank.org/v2/sources/2/series/AG.YLD.CREL.KG/metadata?format=json",
+    "endpoint": "https://api.worldbank.org/v2/country/UGA/indicator/AG.YLD.CREL.KG?format=json&per_page=100",
+    "tags": [
+      "Environment",
+      "Agricultural production"
+    ],
+    "retrieved_at": "2026-12-03T10:51:42.221331+00:00",
+    "updated": "2026-11-11",
+    "version": "2026-12-03.cb13a546",
+    "sha256": "cb13a546511e22d20af46fcdb3eb0741f90fb9bf6fbd41562c679b3588a256e0",
+    "coverage": [
+      1961,
+      2024
+    ],
+    "returned": [
+      1960,
+      2025
+    ],
+    "rows": 66,
+    "usable": 64,
+    "missing": 2,
+    "bytes": 13793,
+    "source_fields": [
+      "country",
+      "countryiso3code",
+      "date",
+      "decimal",
+      "indicator",
+      "obs_status",
+      "unit",
+      "value"
+    ],
+    "schema_version": "1",
+    "methodology_sha256": "61a9e45dcfb3d7a1162db91159b20f4f7ef52b742ddfa4df78bee9f8af890137"
+  },
+  {
+    "id": "population.projections",
+    "code": "population_projection",
+    "rule": "count",
+    "title": "Midyear population projections by area and sex",
+    "description": "UBOS midyear projections for districts, cities and subregions on the 2024 census baseline.",
+    "providers": "Uganda Bureau of Statistics",
+    "unit": "persons",
+    "license": "UBOS usage and reproduction guidelines",
+    "license_url": "https://www.ubos.org/about-us/guidelines-on-usage-and-reproduction-of-data/",
+    "notes": "Credit Uganda Bureau of Statistics, link to the source in context, and identify processing. Commercial onward supply of a full publication requires written permission.",
+    "limitations": "Projections. Totals overlap with sex components and subregions overlap with districts. Use one geographic level and sex dimension at a time. Source names are not administrative codes.",
+    "evidence": "https://www.ubos.org/about-us/guidelines-on-usage-and-reproduction-of-data/",
+    "endpoint": "https://www.ubos.org/?ubos_data=population-districts&format=csv",
+    "tags": [
+      "population",
+      "projections",
+      "district",
+      "city",
+      "subregion"
+    ],
+    "retrieved_at": "2026-12-03T14:10:55.962554+00:00",
+    "updated": null,
+    "version": "2026-12-03.9b116b92",
+    "sha256": "9b116b92f622090bddfc97a41c65db7cf6aba8fabf305e240387af230599c4eb",
+    "coverage": [
+      2025,
+      2050
+    ],
+    "rows": 12636,
+    "usable": 12636,
+    "missing": 0,
+    "bytes": 2419054,
+    "source_fields": [
+      "indicator",
+      "indicator_label",
+      "area",
+      "area_type",
+      "parent",
+      "period",
+      "dim",
+      "value",
+      "unit",
+      "source_url"
+    ],
+    "schema_version": "1",
+    "rights_hash": "70b33d6c2caeec5e55919a40e3936a7ca8b42371854a559d31e58d0aea758503",
+    "methodology_url": "https://www.ubos.org/wp-content/uploads/publications/Population-Projections-2025_2050.pdf"
+  }
+]

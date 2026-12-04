@@ -139,5 +139,5 @@ def test_pagination_drift(synthetic):
 
 
 def test_public_search():
-    assert ug.search("population") == (ug.info("population.national"),)
+    assert ug.info("population.national") in ug.search("population")
     assert ug.info("population.national").publication_date is None

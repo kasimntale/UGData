@@ -1,9 +1,7 @@
 # Development roadmap
 
-## Completed foundations
-
-Phase 0 established the catalog, adapter protocol, integrity checks and cross-platform CI configuration. Phase 1 added one reviewed WDI population snapshot, HTTPS retrieval, release selection, offline access and a pandas loader.
+Phase 0 established the package and cache. Phase 1 added the World Bank population release and the pandas API. Phase 2 expanded the reviewed catalog, implemented local snapshot recovery and added a maintainer acquisition and update workflow.
 
 ## Next review
 
-Decide who will retain historical artifacts and under what terms before adding more vintages. Exercise the Windows, Linux and macOS CI matrix and review the population API with downstream users. A subsequent phase can evaluate a second dataset with independent provenance and an explicit rights review. Public release requires separate maintainer authorization.
+Review the 27 release manifests, test private archive restoration on another machine and execute the configured OS matrix when authorized. Resolve the 2024 UBOS boundary crosswalk and APAA treatment before implementing census profile ingestion. Decide whether any public historical archive is appropriate after provider-specific rights review. Publication and external service activation require separate authorization.

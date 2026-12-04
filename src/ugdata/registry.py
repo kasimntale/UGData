@@ -34,9 +34,21 @@ class DatasetRegistry:
         if make_default:
             self._records[dataset.id] = dataset
 
-    def list_datasets(self) -> tuple[DatasetMetadata, ...]:
+    def versions(self, dataset_id: str) -> tuple[str, ...]:
+        """List available versions for the given identifier."""
+        self.info(dataset_id)
+        return tuple(version for key, version in self._versions if key == dataset_id)
+
+    def list_datasets(
+        self, *, category: str | None = None, publisher: str | None = None
+    ) -> tuple[DatasetMetadata, ...]:
         """Return an immutable snapshot of the catalog."""
-        return tuple(self._records[key] for key in sorted(self._records))
+        return tuple(
+            r
+            for _, r in sorted(self._records.items())
+            if (category is None or r.category.casefold() == category.casefold())
+            and (publisher is None or r.publisher.casefold() == publisher.casefold())
+        )
 
     def search(self, query: str) -> tuple[DatasetMetadata, ...]:
         """Match a case-insensitive substring in ID, title, description or publisher."""
@@ -46,7 +58,16 @@ class DatasetRegistry:
             for record in self.list_datasets()
             if any(
                 needle in text.casefold()
-                for text in (record.id, record.title, record.description, record.publisher)
+                for text in (
+                    record.id,
+                    record.title,
+                    record.description,
+                    record.publisher,
+                    record.indicator,
+                    record.unit,
+                    record.geographic_level,
+                    *record.tags,
+                )
             )
         )
 

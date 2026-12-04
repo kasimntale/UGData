@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ugdata"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "A Python interface for discovering and accessing Ugandan datasets"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,10 +20,11 @@ dev = ["pytest>=8", "ruff>=0.11", "build>=1"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-ugdata = ["py.typed"]
+ugdata = ["py.typed","reviewed.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["live: explicitly requested real network integration"]
 addopts = "--import-mode=importlib --strict-markers"
 

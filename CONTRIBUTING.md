@@ -1,20 +1,14 @@
-# Contributing to UGData
+# Contributing
 
-Start in a checkout with Python 3.10 or newer. Create a virtual environment with `python -m venv .venv`. Activate it using `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in a POSIX shell.
+Use Python 3.10+ in a virtual environment. From the project root install `python -m pip install -e ".[dev]"`. Run `python -m pytest`, `python -m ruff check .` and `python -m ruff format --check .`. Live checks are separate and require internet access (`python -m pytest integration`). Build locally with `python -m build`.
 
-```sh
-python -m pip install -e ".[dev]"
-python -m pytest
-python -m ruff check .
-python -m ruff format --check .
-```
+## Propose and review a release
 
-Develop library modules in `src/ugdata/`. Add offline regression tests in `tests/` and record user-visible changes in the changelog. Describe the behavior change and actual checks run in a pull request.
+1. For a WDI proposal add a row to `maintainer/candidates.tsv` with a unique subject.measure identifier, official series code and appropriate numeric rule. Choose a signed measure, nonnegative measure, bounded share or integer population count from the definition. For a new publisher, supply the official link, terms, table definition, geographic reference and parser contract.
+2. Run `python -m maintainer.acquire --id economy.gdp` for one source or omit `--id` for the discovery list. This verifies metadata and complete Uganda-specific responses. `--resume` reuses completed WDI captures and validates them again. Remove an invalid staged capture pointer to refetch or run without resume. UBOS discovery and rights checks run afresh.
+3. Inspect `.work/acquisition/<id>/candidate.json` and `report.json`. The candidate contains counts, missing values, first/last valid years, actual bytes, digest, source and licensing evidence. WDI captures also contain the official methods and limitations. Check the definition against the unit and bounds, geographic scope, sample values and missingness. Check the indicator license, source-provider terms and additional notes. Confirm legal uses for retrieval, retention and any proposed distribution separately.
+4. Run `python -m maintainer.acquire --check` for fresh comparisons against all registered defaults. A successful candidate can contain revisions. Inspect added/removed keys, historical value pairs, dates, schema/rights changes and the prior/new digest. A nonzero exit indicates acquisition or validation failures. Failed candidates are excluded from promotion. An optional GitHub Actions workflow supports manual dispatch and has read-only repository permissions.
+5. Promotion is a separate code review. Add only explicitly reviewed metadata from the chosen candidate to `src/ugdata/reviewed.json`. Append new versions, preserve prior manifests, reject a reused version with changed bytes, and keep the original acquisition time for an unchanged release. Recheck license or schema changes even for identical bytes. Update the quality catalog, register regression tests with synthetic fixtures and run the live test for each admitted dataset.
+6. Back up digest-named files from the private archive independently of the working cache. Build and inspect both distributions. Raw datasets, credentials, caches and research files belong outside the source tree or under ignored `.work/`. Dataset publishing requires explicit authorization.
 
-## Dataset proposals
-
-Run `python -m pytest integration` separately to compare a fresh download with the parsed table. This check requires the live publisher. Build distributions locally with `python -m build`.
-
-Identify the original publisher and canonical source page. Record a documented publication date when available. For mutable APIs record the retrieval timestamp, any upstream update date, snapshot version, documented license terms, schema, retrieval method and artifact SHA-256. Record where each claim can be verified. Describe whether the proposal downloads directly, caches locally or redistributes a copy, and document the rights for that use. Keep proposals with unresolved provenance or rights out of the production registry.
-
-Mark all invented records and payloads as synthetic, keep them under the test suite, and use reserved domains such as `.invalid` for fixture URLs. Tests must run offline.
+Unit tests use synthetic payloads. Regional or national statistics must never be invented to fill gaps.
