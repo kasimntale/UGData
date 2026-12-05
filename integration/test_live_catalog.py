@@ -11,7 +11,9 @@ import ugdata as ug
 
 @pytest.mark.live
 @pytest.mark.parametrize(
-    "record", [r for r in ug.list_datasets() if r.id != "population.national"], ids=lambda r: r.id
+    "record",
+    [r for r in ug.list_datasets() if r.id != "population.national" and r.spatial is None],
+    ids=lambda r: r.id,
 )
 def test_live_snapshot(record, tmp_path, monkeypatch):
     monkeypatch.setenv("UGDATA_SNAPSHOT_DIR", str(tmp_path / "empty-archive"))

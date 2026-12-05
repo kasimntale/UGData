@@ -4,6 +4,7 @@ import argparse
 import ctypes
 import json
 import os
+import re
 import sys
 import tarfile
 import time
@@ -48,34 +49,64 @@ def peak_mib():
 
 
 def inspect_packages():
+    def inspect_content(name, content):
+        checkout = str(Path.cwd().resolve())
+        for spelling in {checkout, checkout.replace("\\", "/"), checkout.replace("/", "\\")}:
+            assert spelling.encode() not in content, f"Local checkout path in {name}"
+        assert not re.search(
+            rb"(?:ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)",
+            content,
+        ), f"Potential credential in {name}"
+
     for extension in ("tar.gz", "whl"):
         (path,) = Path("dist").glob(f"ugdata-{ug.__version__}*.{extension}")
         if extension == "whl":
             with zipfile.ZipFile(path) as wheel:
                 names = wheel.namelist()
+                for name in names:
+                    inspect_content(name, wheel.read(name))
         else:
             with tarfile.open(path) as sdist:
                 names = [m.name for m in sdist if m.isfile()]
+                for name in names:
+                    with sdist.extractfile(name) as member:
+                        inspect_content(name, member.read())
         for name in names:
             parts = set(Path(name).parts)
             assert not parts.intersection({".git", ".work", ".venv", ".aws", "__pycache__"})
             assert not any(p.startswith(".env") for p in parts)
-            assert not name.endswith((".xlsx", ".pdf", ".pyc", ".key", ".pem", ".zip"))
+            assert not name.endswith(
+                (
+                    ".xlsx",
+                    ".pdf",
+                    ".pyc",
+                    ".key",
+                    ".pem",
+                    ".zip",
+                    ".geojson",
+                    ".gpkg",
+                    ".shp",
+                    ".pbf",
+                    ".dll",
+                    ".so",
+                )
+            )
             assert not any(len(p) == 64 and all(c in "0123456789abcdef" for c in p) for p in parts)
         assert any(name.endswith("ugdata/reviewed.json") for name in names)
+        assert any(name.endswith("ugdata/spatial-reviewed.json") for name in names)
         print(path.name, path.stat().st_size, "bytes", len(names), "files")
 
 
 def verify(save_backup=None, from_backup=None):
     assert Path(ug.__file__).is_relative_to(sys.prefix), "Run using a clean wheel installation"
-    records = ug.list_datasets()
+    records = [r for r in ug.list_datasets() if r.spatial is None]
     print(ug.__version__, sys.version, ug.__file__)
     with TemporaryDirectory() as directory:
         root = Path(directory)
         bundle = from_backup or save_backup or root / "private.zip"
         start = time.perf_counter()
         if from_backup is None:
-            backup(bundle)
+            backup(bundle, dataset_ids=[r.id for r in records])
         restore(bundle, target_dir=root / "restored")
         print(
             "restore seconds" if from_backup else "backup + restore seconds",

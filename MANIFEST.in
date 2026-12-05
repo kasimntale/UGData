@@ -1,6 +1,8 @@
 include CHANGELOG.md CONTRIBUTING.md SECURITY.md
 recursive-include docs *.md
 include docs/quality-reports.json
+include docs/spatial-quality.json
+recursive-include examples *.py
 recursive-include tests *.py
 recursive-include integration *.py
 recursive-include maintainer *.py *.tsv

@@ -1,5 +1,14 @@
 # Dataset catalog and validation results
 
+## Spatial releases reviewed 5 December 2026
+
+| ID | Source geography | Features | Raw bytes | Pinned version |
+| --- | --- | ---: | ---: | --- |
+| geography.national | gbOpen Uganda ADM0, 2017 | 1 | 1,612,421 | 2026-12-05.94553b65 |
+| geography.regions | gbOpen Uganda ADM1, 2017 | 4 | 1,765,473 | 2026-12-05.fb52293d |
+
+Original GeoJSON, polygon coordinates in OGC:CRS84, OpenStreetMap via Wambacher and geoBoundaries. Each release carries ODbL terms. The two layers share a historical coverage limitation. The following 27 statistical datasets retain their pinned releases and observations. [Spatial manifests](../src/ugdata/spatial-reviewed.json) · [Coverage and sources](boundary-sources.md) · [Spatial audits](spatial-quality.json)
+
 The Phase 3 audit covers the same 27 pinned releases. Use `ug.info(id)` for original providers, measurement basis, year coverage, row counts, terms and attribution. Use `ug.validate(id, offline=True)` to check a locally available release. [Quality checks and release results](quality.md) · [Filtering, comparison and aggregation](analysis.md)
 
 Reviewed locally on December 3, 2026. All 14,352 rows were checked against the respective source artifacts. There are 13,934 populated observations and 418 retained nulls. Exact snapshot versions, byte sizes, source metadata, checksums and per-series quality totals are in the [reviewed manifests](../src/ugdata/reviewed.json).

@@ -61,6 +61,44 @@ class Snapshot:
 
 
 @dataclass(frozen=True)
+class SpatialMetadata:
+    """Release-specific provider geometry contract. Bounding boxes use x/y order."""
+
+    crs: str
+    geometry_types: tuple[str, ...]
+    admin_level: str
+    vintage: str
+    bbox: tuple[float, float, float, float]
+    feature_count: int
+    id_field: str
+    name_field: str
+    parent_field: str | None
+    geometry_source: str
+    redistribution: str
+    coverage_note: str | None = None
+
+    def __post_init__(self):
+        _require_text(
+            crs=self.crs,
+            admin_level=self.admin_level,
+            vintage=self.vintage,
+            id_field=self.id_field,
+            name_field=self.name_field,
+            geometry_source=self.geometry_source,
+            redistribution=self.redistribution,
+        )
+        if type(self.feature_count) is not int or self.feature_count < 1:
+            raise MetadataError("Spatial feature_count must be a positive integer")
+        if not self.geometry_types or set(self.geometry_types) - {"Polygon", "MultiPolygon"}:
+            raise MetadataError("Expected polygonal geometry types")
+        if len(self.bbox) != 4 or not all(type(n) in (int, float) for n in self.bbox):
+            raise MetadataError("Expected a four-coordinate spatial bounding box")
+        west, south, east, north = self.bbox
+        if not (-180 <= west < east <= 180 and -90 <= south < north <= 90):
+            raise MetadataError("Invalid geographic bounding box")
+
+
+@dataclass(frozen=True)
 class DatasetMetadata:
     """Publisher provenance, rights statement, schema, and retrieval instructions."""
 
@@ -100,6 +138,7 @@ class DatasetMetadata:
     methodology: str | None = None
     source_fields: tuple[str, ...] = ()
     source_row_unit: str | None = None
+    spatial: SpatialMetadata | None = None
 
     @property
     def category(self) -> str:

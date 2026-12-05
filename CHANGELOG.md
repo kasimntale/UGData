@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0.dev4 (local review)
+
+- Admitted two pinned geoBoundaries releases representing 2017. Both carry source attribution, ODbL terms, CRS, feature identifiers and a coverage warning.
+- Added optional GeoDataFrame loading, spatial audits, ellipsoidal measurement, point lookup, explicit geographic alignment, density and export with provenance.
+- Confirmed private recovery of the five spatial features and preserved authentication of the original Phase 3 statistical archive. [Geospatial guide](docs/geospatial.md)
+
 ## 0.1.0.dev3 (local review)
 
 - Added release quality reports, standardised metadata and full-source versus populated coverage.

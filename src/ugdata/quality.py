@@ -6,7 +6,10 @@ import json
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
+
+if TYPE_CHECKING:
+    from .spatial import SpatialReport
 
 import pandas as pd
 
@@ -282,8 +285,8 @@ def quality_report(
     cache_dir: Path | str | None = None,
     adapters: Mapping[str, SourceAdapter] | None = None,
     offline: bool = False,
-) -> QualityReport:
-    """Verify the artifact, parse its full table and compare with the pinned manifest."""
+) -> "QualityReport | SpatialReport":
+    """Audit the full pinned release. Spatial releases return a SpatialReport."""
     from dataclasses import replace
 
     from . import download, info
@@ -300,6 +303,10 @@ def quality_report(
             **options,
         )
         raw = path.read_bytes()
+        if record.spatial is not None:
+            from .spatial import audit_geo_bytes
+
+            return audit_geo_bytes(raw, record)[1]
         if record.format == "ubos-projections-v1":
             frame = parse_projections(raw)
         elif record.format in {"wdi-population-v1", "wdi-series-v1"}:
@@ -315,6 +322,12 @@ def quality_report(
             1,
             str(exc),
         )
+        if record.spatial is not None:
+            from .spatial import SpatialReport
+
+            return SpatialReport(
+                record.id, record.version, record.retrieval.sha256, None, None, (finding,)
+            )
         return QualityReport(
             record.id,
             record.version,

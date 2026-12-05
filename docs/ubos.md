@@ -26,6 +26,10 @@ The census profile groups subcounties, divisions and town councils at one report
 
 The same profile records 112 districts and one city in 2014, and 135 districts and 11 cities in 2024. No stable identity, split fraction or historical boundary correspondence follows from a matching name. Outstanding evidence includes an official release-matched code list, the treatment of the additional styled rows, effective dates for boundaries, any lower-level allocation for APAA, and permission for the intended form of onward supply. Census statistics remain deferred.
 
+## Boundary alignment
+
+Phase 4 examined the 2017 geoBoundaries regional and national outlines and the 2020 humanitarian COD-AB. Neither provides a release-paired mapping for the 2024 census workbook or the projections. The OCHA/HDX source credits UBOS with WHO support, but its humanitarian identifiers and 2020 unit definitions require a dated correspondence. Published four-region geometry cannot stand in for the 16 projection subregions or place APAA. [Boundary source register](boundary-sources.md)
+
 ## Admitted projections
 
 The UBOS homepage advertises a public CSV of population projections by district. The file includes the source report URL and gives each observation an area, type, parent, midyear date, sex dimension, value and unit. The projection dashboard identifies Volume I, July 2025, Table 5 (pages 74–118) and the 2024 census baseline. The CSV itself supplies no dated release stamp. The manifest records its retrieval timestamp and leaves that update date unknown. [Public CSV](https://www.ubos.org/?ubos_data=population-districts&format=csv) · [Projection methodology and source table](https://statistics.ubos.org/nphc/projections)

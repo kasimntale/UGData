@@ -1,0 +1,44 @@
+[
+  {
+    "dataset_id": "geography.national",
+    "version": "2026-12-05.94553b65",
+    "sha256": "94553b6593e1235246b75bf4a72c214a1413aac11fd8c986e5f3fc54942fd9f3",
+    "feature_count": 1,
+    "bbox": [
+      29.573433,
+      -1.482317899999969,
+      35.000308,
+      4.234076600000042
+    ],
+    "findings": [
+      {
+        "code": "coverage_comparison",
+        "severity": "warning",
+        "count": 1,
+        "message": "The 2017 national polygon covers 209,005.97 km\u00b2. The independently inspected 2020 OCHA COD-AB national polygon covers 241,512.37 km\u00b2 by the same geodesic method. The sources do not establish the cause of the difference."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "geography.regions",
+    "version": "2026-12-05.fb52293d",
+    "sha256": "fb52293d9cd0b09d61c142fdc7466510008daf92b5ed525e116e8d6e35fb5145",
+    "feature_count": 4,
+    "bbox": [
+      29.573433,
+      -1.4823179,
+      35.000308,
+      4.2340766
+    ],
+    "findings": [
+      {
+        "code": "coverage_comparison",
+        "severity": "warning",
+        "count": 1,
+        "message": "The four 2017 regions jointly cover the geoBoundaries national outline. That outline has materially different coverage from the 2020 OCHA COD-AB national polygon."
+      }
+    ],
+    "ok": true
+  }
+]

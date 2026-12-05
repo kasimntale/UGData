@@ -25,6 +25,12 @@ Local archives have no hosting or credential requirement and permit private hist
 
 Small WDI objects could fit in wheels, but bundling would redistribute provider data with every code release. Downloadable immutable release assets could decouple code and data, with attribution and terms attached to each asset. Both require explicit publication authorization and renewed indicator-specific review. Official external links are useful fallback sources only while their bytes match. UBOS applies separate commercial reproduction conditions. No public mirror exists for these snapshots.
 
+## Spatial releases
+
+The same registry stores optional frozen spatial metadata and consults a separate reviewed boundary manifest. Hash verification precedes geometry parsing. A source-specific HTTPS adapter restricts boundary downloads to the reviewed host. GIS imports occur at operation time. The polygon parser reads local bounded GeoJSON, uses its reviewed properties and named CRS, and validates the complete layer before any filter. Pyogrio writes local GeoPackages. The loader never opens remote datasets through GDAL. Original geometry stays in the content-addressed cache.
+
+Geographic joins use evidence connecting the exact release pair and checksum on both sides. The generic join retains unmatched features or observations on partial eligible crosswalks. Projection measures and source geography remain attached. A fully matched persons measure is required for density. [Geospatial API](geospatial.md)
+
 ## Update checks
 
 The maintainer tool fetches live data separately, validates each complete table against its source observations, records the observed SHA-256 and writes a candidate and difference report. Stable series codes bind WDI identity. Some publisher display labels differ between metadata and the observations endpoint. Both labels are captured. A matching digest allows a byte-identical comparison even in a fresh environment. When the upstream bytes differ and a prior backup is absent, observation-level comparison is reported as unavailable.

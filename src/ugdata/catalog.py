@@ -4,7 +4,7 @@ import json
 from datetime import date, datetime
 from importlib.resources import files
 
-from .metadata import DatasetMetadata, Field, Retrieval, Snapshot
+from .metadata import DatasetMetadata, Field, Retrieval, Snapshot, SpatialMetadata
 from .registry import DatasetRegistry
 
 ENDPOINT = "https://api.worldbank.org/v2/country/UGA/indicator/SP.POP.TOTL?format=json&per_page=100"
@@ -152,4 +152,40 @@ def build_catalog() -> DatasetRegistry:
             ),
         )
         registry.register_version(record, make_default=True)
+    for r in json.loads(files("ugdata").joinpath("spatial-reviewed.json").read_bytes()):
+        geometry = dict(r["spatial"])
+        geometry["geometry_types"] = tuple(geometry["geometry_types"])
+        geometry["bbox"] = tuple(geometry["bbox"])
+        spatial = SpatialMetadata(**geometry)
+        registry.register_version(
+            DatasetMetadata(
+                id=r["id"],
+                title=r["title"],
+                description=r["description"],
+                publisher=r["publisher"],
+                source_url=r["source_url"],
+                publication_date=date.fromisoformat(r["published"]) if r.get("published") else None,
+                version=r["version"],
+                license=r["license"],
+                format="geojson-v1",
+                retrieval=Retrieval("boundary-https", r["endpoint"], r["sha256"]),
+                snapshot=Snapshot(
+                    datetime.fromisoformat(r["retrieved_at"]),
+                    None,
+                    "1",
+                    tuple(r["providers"]),
+                    r["attribution"],
+                    r["terms_url"],
+                ),
+                schema=tuple(Field(p, "string") for p in r["properties"])
+                + (Field("geometry", "geometry"),),
+                spatial=spatial,
+                geographic_level=spatial.admin_level,
+                geographic_reference_period=spatial.vintage,
+                limitations=r["limitations"],
+                license_evidence=r["terms_url"],
+                tags=("boundary", "geography", spatial.admin_level),
+            ),
+            make_default=True,
+        )
     return registry

@@ -1,5 +1,7 @@
 # UGData
 
+Version 0.1.0.dev4 also includes a historical national outline and four regional polygons for Uganda. Install `python -m pip install ".[geo]"` from this checkout, then use `ug.load_geo("geography.regions")`. The 2017 outlines have materially different coverage from the 2020 humanitarian boundary. A population-density map requires a verified geographic correspondence. [Geospatial guide and examples](docs/geospatial.md)
+
 UGData provides reproducible access to public Ugandan aggregate statistics. The catalog includes 26 national World Development Indicators (WDI) and one Uganda Bureau of Statistics (UBOS) population projections table. Discover releases offline, download their verified source bytes or load typed pandas DataFrames.
 
 ## Install and explore

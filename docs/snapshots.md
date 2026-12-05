@@ -9,10 +9,10 @@ from pathlib import Path
 from ugdata.snapshots import backup, restore
 
 # On the source computer, with a complete private snapshot directory
-archive = backup(Path("private-backups") / "ugdata-dev3.zip")
+archive = backup(Path("private-backups") / "ugdata-dev4.zip")
 
 # On the destination computer, after copying the archive privately
-objects = restore(Path("private-backups") / "ugdata-dev3.zip")
+objects = restore(Path("private-backups") / "ugdata-dev4.zip")
 print(len(objects))
 
 import ugdata as ug
@@ -30,13 +30,20 @@ The uncompressed ZIP contains `manifest.json` with integer `archive_format` and 
 
 The importer only opens the exact member names derived from trusted registry digests. It implements no general-purpose extraction. It rejects duplicate entries, unrecognized names or versions, revised metadata, encrypted or compressed entries, links, duplicate JSON fields, truncated data and digest mismatches. Format limits are 64 MiB per archive, 8 MiB per object, 2 MiB for the manifest, 512 objects and a 128 KiB central directory. Split large inventories into separate backups by ID.
 
+## Restoring spatial and historical releases
+
+Both geospatial sources fit within format 1 as individual GeoJSON files. Use `backup(path, dataset_ids=["geography.national", "geography.regions"], source_dir=cache)` after downloading both releases there. Restore into an empty user-controlled directory and pass that directory as `cache_dir` with `offline=True`. The Phase 4 catalog can authenticate the original Phase 3 statistical manifests. Newly available spatial fields are omitted when serializing older tabular records. Any historical release whose reviewed manifest is absent still needs the corresponding trusted catalog or wheel. [Worked example](geospatial.md)
+
+The 8 MiB object ceiling remains in force. The larger HDX archive is a research input with multiple members. Introducing its layers would require a reviewed acquisition and derivation contract. Geometry bundles and shapefile sidecars are outside the current loading format.
+
 ## Dataset rights
 
 | Reviewed releases | Distribution treatment | Conditions |
 | --- | --- | --- |
 | All 26 individually listed WDI indicators | Eligible for an attributed snapshot release under their recorded CC BY 4.0 indicator license and World Bank Dataset Terms | Carry the specific indicator's source, original provider(s), attribution, license/terms links, release digest and record of processing. For both `technology.internet_usage` and `technology.mobile_subscriptions`, explicitly cite the International Telecommunication Union. Recheck indicator-specific third-party exceptions when reviewing each new release. |
 | `population.projections` | Direct UBOS acquisition and private backup for this release | Cite UBOS, link to the figures in context, and identify processing. UBOS requires written permission for commercial onward supply of full publication or newsletter contents. Obtain explicit clearance covering the proposed full CSV mirror, intended audience and onward commercial use before including this artifact in a public UGData archive. |
-| Deferred census workbook | Outside the reviewed catalog | Review permitted use and geographic evidence before any release. |
+| `geography.national` and `geography.regions` | Direct geoBoundaries download and private recovery in UGData | ODbL permits conditional redistribution. Credit OpenStreetMap contributors, Wambacher and geoBoundaries. Review attribution, accompanying license, share-alike and database-access obligations for the proposed public use. Both are outside the approved WDI asset. |
+| Deferred census workbook and other GIS candidates | Outside the reviewed catalog | Review permitted use and geographic evidence before any release. |
 
 The MIT license covers UGData software. The catalog links each WDI series to its own licensing evidence. World Bank terms contain specific attribution and third-party provisions. [Dataset catalog](catalog.md) · [World Bank Dataset Terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [UBOS reproduction guidelines](https://www.ubos.org/about-us/guidelines-on-usage-and-reproduction-of-data/) · [UBOS copyright policy](https://www.ubos.org/about-us/copyright-disclaimer-and-privacy-policy/)
 
@@ -50,4 +57,4 @@ The MIT license covers UGData software. The catalog links each WDI series to its
 | Authorized immutable publisher file | Prefer a version-specific official URL when the publisher commits to retention. Pin the digest and preserve attribution. The two registered source types currently expose mutable responses. |
 | Live publisher retrieval | Lightweight initial install, requires publisher availability and exact pinned bytes. A changed response is a candidate for a newly reviewed version. To reproduce a historical release after revision, recover a verified local or authorized archived copy. |
 
-Use the WDI-only asset as the first distribution route when publication is authorized. Choose the approved IDs explicitly when calling `backup`. Users can already restore a locally supplied versioned asset using the same verification path. The UBOS raw object is 2,419,054 bytes and follows the direct-source policy above. A reviewed future mirror can be downloaded separately before running restore. Existing transport settings accept the two official publisher hosts.
+Use the WDI-only asset as the first distribution route when publication is authorized. Choose the individually approved WDI IDs explicitly when calling `backup`. The UBOS raw object is 2,419,054 bytes and follows the direct-source policy above. Spatial acquisition uses a separate allow-listed geoBoundaries snapshot endpoint. Its content-addressed URL and verified digest support local retention. Long-term publisher availability remains outside UGData's control.

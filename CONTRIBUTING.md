@@ -1,5 +1,9 @@
 # Contributing
 
+Use `python -m pip install -e ".[dev,geo]"` for spatial changes. The base suite must still pass with GIS libraries absent. Keep offline fixtures synthetic. Run `python -m pytest integration/test_live_geo.py` separately to compare every raw feature and its coordinates with the pinned GeoDataFrame.
+
+Before admitting a boundary file, record original provider, release URL, download timestamp, digest, license evidence, CRS, source identifiers, geographic vintage, feature counts and a coverage comparison. Inspect the publisher's full-resolution source. Register reviewed metadata in `src/ugdata/spatial-reviewed.json` and preserve the raw object privately. A change in geometry, attribution or schema requires review. Geographic joins require independent release-paired correspondence and a clear disposition for every unmatched or disputed area. [Boundary research](docs/boundary-sources.md)
+
 Use Python 3.10+ in a virtual environment. From the project root install `python -m pip install -e ".[dev]"`. Run `python -m pytest`, `python -m ruff check .` and `python -m ruff format --check .`. Live checks are separate and require internet access (`python -m pytest integration`). Build locally with `python -m build`.
 
 ## Propose and review a release

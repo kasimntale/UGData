@@ -1,6 +1,7 @@
 """Offline integration and failure tests for synthetic artifacts."""
 
 import io
+import os
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -12,6 +13,25 @@ import pytest
 
 from ugdata import DatasetMetadata, DatasetRegistry, Retrieval, download
 from ugdata.errors import CacheError, ChecksumError, SourceError
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows file sharing semantics")
+def test_transient_sharing_denial(synthetic, monkeypatch):
+    from ugdata.cache import verify_file
+
+    record = synthetic.retrieval
+    original = Path.open
+    attempts = []
+
+    def shared_open(path, *args, **kwargs):
+        attempts.append(path)
+        if len(attempts) == 1:
+            raise PermissionError("synthetic transient sharing denial")
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", shared_open)
+    verify_file(Path(record.locator), record.sha256)
+    assert len(attempts) == 2
 
 
 def test_concurrent_loads(synthetic: DatasetMetadata, tmp_path: Path) -> None:

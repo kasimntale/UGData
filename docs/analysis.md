@@ -1,5 +1,7 @@
 # Using the reviewed observations
 
+For polygon measurement, explicit geographic joins, missing population in density calculations and a runnable synthetic map, see the [geospatial guide](geospatial.md).
+
 ## Select a place and period
 
 ```python

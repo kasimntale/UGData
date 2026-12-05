@@ -3,6 +3,7 @@
 import hashlib
 import os
 import sys
+import time
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
@@ -57,10 +58,23 @@ def _copy(source: BinaryIO, target: BinaryIO, max_bytes: int | None) -> None:
             raise CacheError("Could not write temporary artifact") from exc
 
 
+def _open_for_verification(path: Path) -> BinaryIO:
+    # On Windows a racing rename can briefly deny a reader access even after
+    # the destination exists. Persistent access errors still reach the caller.
+    for delay in (0.005, 0.015, 0.035):
+        try:
+            return path.open("rb")
+        except PermissionError:
+            if os.name != "nt":
+                raise
+            time.sleep(delay)
+    return path.open("rb")
+
+
 def verify_file(path: Path, expected: str, *, max_bytes: int | None = None) -> None:
     """Check a local object's byte limit and content address."""
     digest = hashlib.sha256()
-    with path.open("rb") as artifact:
+    with _open_for_verification(path) as artifact:
         if max_bytes is not None and os.fstat(artifact.fileno()).st_size > max_bytes:
             raise ChecksumError("Cached artifact exceeds size limit")
         while chunk := artifact.read(_CHUNK):
@@ -102,6 +116,10 @@ def materialize(
                 temporary.rename(path)
             except FileExistsError:
                 # Windows rename leaves a concurrent writer's completed file in place.
+                verify_file(path, expected, max_bytes=max_bytes)
+            except PermissionError:
+                if os.name != "nt" or not path.exists():
+                    raise
                 verify_file(path, expected, max_bytes=max_bytes)
         finally:
             if temporary is not None:

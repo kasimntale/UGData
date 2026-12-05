@@ -37,6 +37,9 @@ def _member(name: str) -> ZipInfo:
 
 def _manifest(record: DatasetMetadata) -> dict:
     data = asdict(record)
+    if record.spatial is None:
+        # Keep the exact authenticated statistical manifest layout used by dev3.
+        del data["spatial"]
     if record.retrieval.adapter == "local":
         data["retrieval"]["locator"] = None
     return json.loads(json.dumps(data, default=lambda obj: obj.isoformat()))

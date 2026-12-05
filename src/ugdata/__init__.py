@@ -11,12 +11,23 @@ from .cache import default_cache_dir, materialize, snapshot_dir
 from .catalog import build_catalog
 from .comparison import combine
 from .errors import ChecksumError, DataFormatError, OfflineError, SourceError
+from .exports import export
 from .geography import aggregate_projections
 from .https import DEFAULT_MAX_BYTES, HTTPSAdapter
-from .metadata import DatasetMetadata, Field, Retrieval
+from .metadata import DatasetMetadata, Field, Retrieval, SpatialMetadata
 from .quality import QualityReport, quality_report, validate
 from .registry import DatasetRegistry
 from .selection import check_filters, select_rows
+from .spatial import (
+    SpatialReport,
+    area_km2,
+    distance_km,
+    locate_point,
+    representative_points,
+    transform_crs,
+    validate_geo_frame,
+)
+from .spatial_join import GeoCrosswalk, GeoJoinError, join_geo, population_density
 from .ubos import parse_projections
 from .worldbank import WorldBankAdapter, parse_population
 
@@ -29,13 +40,27 @@ __all__ = [
     "QualityReport",
     "Retrieval",
     "SourceAdapter",
+    "SpatialMetadata",
+    "SpatialReport",
     "__version__",
     "aggregate_projections",
+    "area_km2",
+    "distance_km",
+    "export",
+    "GeoCrosswalk",
+    "GeoJoinError",
+    "join_geo",
+    "locate_point",
+    "population_density",
+    "representative_points",
+    "transform_crs",
+    "validate_geo_frame",
     "combine",
     "download",
     "info",
     "list_datasets",
     "load",
+    "load_geo",
     "quality_report",
     "search",
     "validate",
@@ -85,7 +110,7 @@ def download(
     record = registry.info(dataset_id, version)
     root = default_cache_dir() if cache_dir is None else Path(cache_dir)
     retained = snapshot_dir() / record.retrieval.sha256
-    publisher_source = record.retrieval.adapter in {"wdi", "https"}
+    publisher_source = record.retrieval.adapter in {"wdi", "https", "boundary-https"}
     overridden = adapters is not None and record.retrieval.adapter in adapters
     limit = DEFAULT_MAX_BYTES if publisher_source and not overridden else None
     try:
@@ -99,7 +124,12 @@ def download(
                 raise
         sources: dict[str, SourceAdapter] = {"local": LocalFileAdapter(), **(adapters or {})}
         if publisher_source and not overridden:
-            https = HTTPSAdapter(("api.worldbank.org", "www.ubos.org"))
+            hosts = (
+                ("www.geoboundaries.org",)
+                if record.retrieval.adapter == "boundary-https"
+                else ("api.worldbank.org", "www.ubos.org")
+            )
+            https = HTTPSAdapter(hosts)
             sources[record.retrieval.adapter] = (
                 WorldBankAdapter(https) if record.retrieval.adapter == "wdi" else https
             )
@@ -133,6 +163,8 @@ def load(
 ) -> pd.DataFrame:
     """Load a pinned release, optionally selecting inclusive years and UBOS labels."""
     record = registry.info(dataset_id, version)
+    if record.spatial is not None:
+        raise DataFormatError("Use load_geo() for spatial datasets, or download() for raw bytes")
     if record.format not in {"wdi-population-v1", "wdi-series-v1", "ubos-projections-v1"}:
         raise DataFormatError("Unsupported table format. Use download() for the raw artifact.")
     filters = dict(
@@ -163,3 +195,59 @@ def load(
     frame.attrs["unit"] = record.unit
     frame.attrs["standardized_unit"] = record.standardized_unit or record.unit
     return select_rows(frame, filters)
+
+
+def load_geo(
+    dataset_id: str,
+    version: str | None = None,
+    *,
+    feature_id: str | None = None,
+    area: str | None = None,
+    admin_level: str | None = None,
+    registry: DatasetRegistry = _catalog,
+    cache_dir: Path | str | None = None,
+    adapters: Mapping[str, SourceAdapter] | None = None,
+    offline: bool = False,
+):
+    """Load pinned polygons and select an exact provider identifier or unambiguous name."""
+    from .spatial import parse_geo
+
+    record = registry.info(dataset_id, version)
+    spatial = record.spatial
+    if spatial is None:
+        raise ValueError(f"{record.id} is tabular. Use load().")
+    filters = {
+        k: v
+        for k, v in dict(feature_id=feature_id, area=area, admin_level=admin_level).items()
+        if v is not None
+    }
+    if any(not isinstance(v, str) or not v.strip() for v in filters.values()):
+        raise ValueError("Spatial filters require non-empty strings")
+    if admin_level is not None and admin_level != spatial.admin_level:
+        raise ValueError(f"Release level is {spatial.admin_level!r}")
+    try:
+        import geopandas  # noqa: F401
+    except ImportError as exc:
+        raise ImportError(
+            'Install the spatial dependencies with pip install "ugdata[geo]"'
+        ) from exc
+    path = download(
+        dataset_id,
+        record.version,
+        registry=registry,
+        cache_dir=cache_dir,
+        adapters=adapters,
+        offline=offline,
+    )
+    frame = parse_geo(path.read_bytes(), record)
+    if feature_id is not None:
+        frame = frame.loc[frame[spatial.id_field].eq(feature_id)]
+        if frame.empty:
+            raise ValueError(f"Unknown provider identifier {feature_id!r}")
+    if area is not None:
+        frame = frame.loc[frame[spatial.name_field].str.casefold().eq(area.strip().casefold())]
+        if len(frame) != 1:
+            raise ValueError(f"Unknown or ambiguous area {area!r}. Select by feature_id.")
+    frame = frame.reset_index(drop=True)
+    frame.attrs.update(dataset=record, filters=filters)
+    return frame

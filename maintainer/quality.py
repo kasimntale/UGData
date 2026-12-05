@@ -18,6 +18,7 @@ def main():
     reports = [
         quality_report(r.id, r.version, offline=True, cache_dir=args.cache_dir).to_dict()
         for r in list_datasets()
+        if r.spatial is None
     ]
     atomic(args.output, (json.dumps(reports, indent=2, allow_nan=False) + "\n").encode())
     return int(any(not r["ok"] for r in reports))
