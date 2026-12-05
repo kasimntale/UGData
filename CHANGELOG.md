@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0.dev3 (local review)
+
+- Added release quality reports, standardised metadata and full-source versus populated coverage.
+- Added inclusive selection by year and verified geographic labels, compatible indicator comparison and single-level, single-sex aggregation of population projections.
+- Added portable snapshot backup and validated local restoration, with dataset-specific distribution guidance.
+- Traced the 2024 workbook's 9,456-person difference to its standalone APAA row. Census tables remain deferred pending an official workbook crosswalk and boundary evidence.
+
 ## 0.1.0.dev2 (unreleased)
 
 - Expanded to 26 national WDI series and one official UBOS projections table.

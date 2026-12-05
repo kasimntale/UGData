@@ -19,6 +19,8 @@ Read the selected format only after integrity verification. WDI validation check
 
 ## Retention decision
 
+The load API verifies and parses the full source before applying a selection. Filters act on the release schema. Comparison uses an explicit one-to-one merge on the annual national country/year keys and retains a manifest per indicator. The quality API uses the same pinned retrieval path. The projections aggregation accepts a single release, geographic level and demographic category. [Research workflow and examples](analysis.md)
+
 Local archives have no hosting or credential requirement and permit private historical recovery. Copy the archive and reviewed manifests to a second user-controlled location. Restore the archive via `UGDATA_SNAPSHOT_DIR`, select an empty cache and call `load(id, version, offline=True)`. A digest collision or reused version with different bytes must be rejected during review. Raw artifacts are excluded from Git, wheels and source distributions.
 
 Small WDI objects could fit in wheels, but bundling would redistribute provider data with every code release. Downloadable immutable release assets could decouple code and data, with attribution and terms attached to each asset. Both require explicit publication authorization and renewed indicator-specific review. Official external links are useful fallback sources only while their bytes match. UBOS applies separate commercial reproduction conditions. No public mirror exists for these snapshots.

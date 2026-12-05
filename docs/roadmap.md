@@ -4,4 +4,4 @@ Phase 0 established the package and cache. Phase 1 added the World Bank populati
 
 ## Next review
 
-Review the 27 release manifests, test private archive restoration on another machine and execute the configured OS matrix when authorized. Resolve the 2024 UBOS boundary crosswalk and APAA treatment before implementing census profile ingestion. Decide whether any public historical archive is appropriate after provider-specific rights review. Publication and external service activation require separate authorization.
+Phase 3 adds release-level quality reports, typed selection, compatible national indicator comparisons, geographic safeguards and portable private recovery. The next review should prioritise a second-machine restoration, hosted execution of the configured OS matrix when authorised, and a UBOS workbook-to-code crosswalk with documented boundary dates. Assess one explicitly authorised World Bank release asset with complete provider notices before extending distribution. Census ingestion and publication remain separate review decisions.

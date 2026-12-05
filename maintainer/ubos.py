@@ -81,6 +81,8 @@ def projections_capture() -> tuple[dict, bytes]:
         version=f"{retrieved.date()}.{sha[:8]}",
         sha256=sha,
         coverage=[int(frame.year.min()), int(frame.year.max())],
+        returned=[int(frame.year.min()), int(frame.year.max())],
+        source_row_unit="persons",
         rows=len(frame),
         usable=len(frame),
         missing=0,

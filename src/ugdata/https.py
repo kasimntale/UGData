@@ -17,6 +17,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from .errors import SourceError
 from .metadata import Retrieval
 
+DEFAULT_MAX_BYTES = 8 * 1024 * 1024
+
 
 class _RejectRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -32,7 +34,7 @@ class HTTPSAdapter:
         hosts: tuple[str, ...],
         *,
         timeout: float = 20,
-        max_bytes: int = 8 * 1024 * 1024,
+        max_bytes: int = DEFAULT_MAX_BYTES,
         attempts: int = 3,
     ) -> None:
         if not math.isfinite(timeout) or timeout <= 0 or max_bytes <= 0 or not 1 <= attempts <= 5:
@@ -50,6 +52,8 @@ class HTTPSAdapter:
     @contextmanager
     def fetch(self, url: str) -> Iterator[BinaryIO]:
         """Download in chunks. Retry transport failures before exposing any bytes."""
+        if not isinstance(url, str) or any(ord(c) < 33 or ord(c) == 127 for c in url):
+            raise SourceError("HTTPS URL contains whitespace or control characters")
         try:
             parts = urlsplit(url)
             port = parts.port

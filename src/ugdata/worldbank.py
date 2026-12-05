@@ -1,7 +1,6 @@
 """World Bank Indicators API pagination and population schema version 1."""
 
 import io
-import json
 import math
 import re
 from collections.abc import Iterator
@@ -13,6 +12,7 @@ import pandas as pd
 
 from .errors import DataFormatError, SourceError
 from .https import HTTPSAdapter
+from .json_input import read_json
 from .metadata import DatasetMetadata, Retrieval
 
 
@@ -37,10 +37,7 @@ def _page(value: object, number: int) -> tuple[dict, list]:
 
 
 def _decode(raw: bytes) -> object:
-    try:
-        return json.loads(raw)
-    except (ValueError, UnicodeError, RecursionError) as exc:
-        raise DataFormatError("Invalid World Bank JSON") from exc
+    return read_json(raw)
 
 
 def _consistent(meta: dict, first: dict) -> None:
@@ -143,6 +140,8 @@ def parse_series(raw: bytes, indicator: str, rule: str) -> pd.DataFrame:
                     and (type(population) is not int or not 0 <= population < 2**63)
                 ):
                     raise DataFormatError("Population must be a non-negative Int64 or null")
+            except OverflowError as exc:
+                raise DataFormatError("Observation exceeds floating-point range") from exc
             except (KeyError, TypeError) as exc:
                 raise DataFormatError("Incomplete population observation") from exc
             if year in years:

@@ -71,6 +71,13 @@ def inspect_capture(capture: dict, raw: bytes) -> dict:
     if len(labels) != 1 or not all(isinstance(label, str) and label.strip() for label in labels):
         raise DataFormatError("Inconsistent source series labels")
     (response_label,) = labels
+    fields_seen = set(rows[0])
+    if any(set(row) != fields_seen for row in rows):
+        raise DataFormatError("Inconsistent source row schemas")
+    row_unit = rows[0].get("unit")
+    if any(row.get("unit") != row_unit for row in rows):
+        raise DataFormatError("Inconsistent source row units")
+    method = fields.get("Statisticalconceptandmethodology", fields["Longdefinition"])
     return dict(
         id=capture["id"],
         code=code,
@@ -97,11 +104,11 @@ def inspect_capture(capture: dict, raw: bytes) -> dict:
         usable=len(usable),
         missing=len(rows) - len(usable),
         bytes=len(raw),
-        source_fields=sorted({k for row in rows for k in row}),
+        source_fields=sorted(fields_seen),
+        source_row_unit=row_unit,
+        methodology=" ".join(method.split()),
         schema_version="1",
-        methodology_sha256=hashlib.sha256(
-            fields.get("Statisticalconceptandmethodology", fields["Longdefinition"]).encode()
-        ).hexdigest(),
+        methodology_sha256=hashlib.sha256(method.encode()).hexdigest(),
     )
 
 
@@ -131,6 +138,7 @@ def compare(candidate: dict, prior: dict | None, old_raw: bytes | None, new_raw:
                 "rule",
                 "unit",
                 "source_fields",
+                "source_row_unit",
                 "schema_version",
                 "title",
                 "response_label",

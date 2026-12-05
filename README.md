@@ -15,17 +15,19 @@ matches = ug.search("fertility")
 meta = ug.info("economy.gdp")
 print(meta.unit, meta.coverage, meta.snapshot.attribution, meta.license_evidence)
 
-gdp = ug.load("economy.gdp")
-population = ug.load("population.national")
-comparison = (
-    gdp[["year", "value"]]
-    .rename(columns={"value": "gdp_current_usd"})
-    .merge(population[["year", "population"]], on="year", validate="one_to_one")
+comparison = ug.combine(
+    ["population.national", "economy.gdp", "economy.inflation"],
+    start_year=2000,
+    end_year=2025,
 )
 print(comparison.tail())
+print(comparison.attrs["units"])
 
-projections = ug.load("population.projections")
-print(projections.query("area_type == 'city' and sex == 'Total'").head())
+city = ug.load(
+    "population.projections", area_type="city", area="Kampala Capital City", year=2030, sex="female"
+)
+print(city[["area", "year", "sex", "population"]])
+print(ug.quality_report("education.literacy").to_dict())
 ```
 
 For a historical trend plot, install the optional plotting backend with `python -m pip install matplotlib`, then run:
@@ -62,3 +64,7 @@ Identifiers use a subject followed by a measure, for example `economy.gdp_per_ca
 Each WDI series has indicator-specific CC BY 4.0 evidence, subject to World Bank dataset terms. Cite the World Bank, indicator and listed providers, including ITU for the two telecommunications measures. Identify transformations. UBOS has its own reproduction conditions. Cite UBOS, link to the figures in context and identify processing. Its terms require written permission for commercial onward supply of full publications. The MIT license covers the code. [Catalog and individual evidence](docs/catalog.md) · [World Bank terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) · [UBOS usage guidelines](https://www.ubos.org/about-us/guidelines-on-usage-and-reproduction-of-data/)
 
 See the [architecture](docs/architecture.md), [contributor workflow](CONTRIBUTING.md), [source research](docs/ubos.md), [roadmap](docs/roadmap.md), [security policy](SECURITY.md) and [changelog](CHANGELOG.md).
+
+For inclusive filters, comparison keys, release provenance and aggregate formulas, see the [research examples](docs/analysis.md). The [quality guide](docs/quality.md) describes the findings returned by `validate` and `quality_report`.
+
+Use the [portable backup and restore instructions](docs/snapshots.md) to recover reviewed releases on a new installation or to check which provider notices apply to a proposed distribution.

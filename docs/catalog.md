@@ -1,5 +1,7 @@
 # Dataset catalog and validation results
 
+The Phase 3 audit covers the same 27 pinned releases. Use `ug.info(id)` for original providers, measurement basis, year coverage, row counts, terms and attribution. Use `ug.validate(id, offline=True)` to check a locally available release. [Quality checks and release results](quality.md) · [Filtering, comparison and aggregation](analysis.md)
+
 Reviewed locally on December 3, 2026. All 14,352 rows were checked against the respective source artifacts. There are 13,934 populated observations and 418 retained nulls. Exact snapshot versions, byte sizes, source metadata, checksums and per-series quality totals are in the [reviewed manifests](../src/ugdata/reviewed.json).
 
 ## World Development Indicators

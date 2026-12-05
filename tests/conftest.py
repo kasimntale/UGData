@@ -1,12 +1,25 @@
 """Synthetic records and bytes for offline tests. No real publisher or dataset."""
 
 import hashlib
+import socket
 from datetime import date
 from pathlib import Path
 
 import pytest
 
 from ugdata import DatasetMetadata, Field, Retrieval
+
+
+@pytest.fixture(autouse=True)
+def isolated_storage(tmp_path, monkeypatch):
+    """The standard suite must pass without access to a maintainer archive."""
+    monkeypatch.setenv("UGDATA_SNAPSHOT_DIR", str(tmp_path / "empty-snapshots"))
+    monkeypatch.setenv("UGDATA_CACHE_DIR", str(tmp_path / "isolated-cache"))
+
+    def offline_only(*args, **kwargs):
+        raise AssertionError("Network access in the offline suite")
+
+    monkeypatch.setattr(socket, "create_connection", offline_only)
 
 
 @pytest.fixture

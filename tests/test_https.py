@@ -80,6 +80,7 @@ def test_retry_truncated_body(monkeypatch):
         URL + "/%2e%2e/x",
         "https://user@synthetic.invalid/x",
         URL + "/%252e%252e/",
+        URL + "\n",
     ],
 )
 def test_unsafe_locators(monkeypatch, url):

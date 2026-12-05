@@ -12,3 +12,5 @@ Use Python 3.10+ in a virtual environment. From the project root install `python
 6. Back up digest-named files from the private archive independently of the working cache. Build and inspect both distributions. Raw datasets, credentials, caches and research files belong outside the source tree or under ignored `.work/`. Dataset publishing requires explicit authorization.
 
 Unit tests use synthetic payloads. Regional or national statistics must never be invented to fill gaps.
+
+For each release, verify source and populated year extents separately. Review the numerical domain and time basis for the specific indicator. Record source terminology, units, original providers and transformations, and identify unknown boundary dates explicitly. Regenerate the per-release quality audit when reviewing metadata or a pinned snapshot. Preserve source nulls, including edge years. Use the full release for reconciliation checks. Exercise filters, joins, a private backup/restore and offline recovery from the installed wheel. Keep publisher updates and the offline CI suite separate. [Quality reporting](docs/quality.md) · [Research examples](docs/analysis.md)

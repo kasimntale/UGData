@@ -45,17 +45,24 @@ def _source_errors(retrieval: Retrieval) -> Iterator[None]:
         raise SourceError(f"Retrieval failed using {retrieval.adapter!r}") from exc
 
 
-def _copy(source: BinaryIO, target: BinaryIO) -> None:
+def _copy(source: BinaryIO, target: BinaryIO, max_bytes: int | None) -> None:
+    size = 0
     while chunk := source.read(_CHUNK):
+        size += len(chunk)
+        if max_bytes is not None and size > max_bytes:
+            raise SourceError("Source exceeds artifact size limit")
         try:
             target.write(chunk)
         except OSError as exc:
             raise CacheError("Could not write temporary artifact") from exc
 
 
-def _verify(path: Path, expected: str) -> None:
+def verify_file(path: Path, expected: str, *, max_bytes: int | None = None) -> None:
+    """Check a local object's byte limit and content address."""
     digest = hashlib.sha256()
     with path.open("rb") as artifact:
+        if max_bytes is not None and os.fstat(artifact.fileno()).st_size > max_bytes:
+            raise ChecksumError("Cached artifact exceeds size limit")
         while chunk := artifact.read(_CHUNK):
             digest.update(chunk)
     if digest.hexdigest() != expected:
@@ -68,6 +75,7 @@ def materialize(
     root: Path,
     *,
     offline: bool = False,
+    max_bytes: int | None = None,
 ) -> Path:
     """Verify an existing artifact or atomically install a verified replacement on a miss."""
     expected = retrieval.sha256
@@ -75,7 +83,7 @@ def materialize(
     temporary = None
     try:
         if path.exists():
-            _verify(path, expected)
+            verify_file(path, expected, max_bytes=max_bytes)
             return path
         if offline:
             raise OfflineError(f"Verified artifact {expected} is unavailable offline at {root}")
@@ -88,13 +96,13 @@ def materialize(
             with NamedTemporaryFile(dir=root, delete=False) as target:
                 temporary = Path(target.name)
                 with _source_errors(retrieval), adapter.open(retrieval) as source:
-                    _copy(source, target)
-            _verify(temporary, expected)
+                    _copy(source, target, max_bytes)
+            verify_file(temporary, expected, max_bytes=max_bytes)
             try:
                 temporary.rename(path)
             except FileExistsError:
                 # Windows rename leaves a concurrent writer's completed file in place.
-                _verify(path, expected)
+                verify_file(path, expected, max_bytes=max_bytes)
         finally:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)

@@ -86,6 +86,20 @@ class DatasetMetadata:
     limitations: str = ""
     methodology_url: str = ""
     transformations: tuple[str, ...] = ()
+    publisher_title: str = ""
+    publisher_unit: str = ""
+    standardized_unit: str = ""
+    observation_basis: str | None = None
+    temporal_frequency: str = ""
+    temporal_reference: str = ""
+    geographic_reference_period: str | None = None
+    source_years: tuple[int, int] | None = None
+    source_rows: int | None = None
+    populated_observations: int | None = None
+    missing_observations: int | None = None
+    methodology: str | None = None
+    source_fields: tuple[str, ...] = ()
+    source_row_unit: str | None = None
 
     @property
     def category(self) -> str:
@@ -114,6 +128,16 @@ class DatasetMetadata:
             _require_text(
                 indicator=self.indicator, unit=self.unit, license_evidence=self.license_evidence
             )
+        counts = (self.source_rows, self.populated_observations, self.missing_observations)
+        if any(count is not None for count in counts) and (
+            not all(type(count) is int and count >= 0 for count in counts)
+            or self.source_rows != self.populated_observations + self.missing_observations
+        ):
+            raise MetadataError("Inconsistent source observation counts")
+        if self.source_years is not None:
+            first, last = self.source_years
+            if type(first) is not int or type(last) is not int or not 1000 <= first <= last <= 9999:
+                raise MetadataError("Invalid source year bounds")
         if not re.fullmatch(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*", self.id):
             raise MetadataError(f"Invalid dataset identifier: {self.id!r}")
         try:

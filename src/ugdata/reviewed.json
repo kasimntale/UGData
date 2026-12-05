@@ -46,7 +46,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "93d18f5ea7635b142f81fce80f9dec210fea196a674d5b44e3daefd955aba347"
+    "methodology_sha256": "93d18f5ea7635b142f81fce80f9dec210fea196a674d5b44e3daefd955aba347",
+    "standardized_unit": "persons",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "midyear population estimate",
+    "methodology": "Methodology: Population estimates are usually based on national population censuses, and estimates of fertility, mortality and migration. Errors and undercounting in census occur even in high-income countries. In developing countries errors may be substantial because of limits in the transport, communications, and other resources required to conduct and analyze a full census. The quality and reliability of official demographic data are also affected by public trust in the government, government commitment to full and accurate enumeration, confidentiality and protection against misuse of census data, and census agencies' independence from political influence. Moreover, comparability of population indicators is limited by differences in the concepts, definitions, collection procedures, and estimation methods used by national statistical agencies and other organizations that collect the data. The currentness of a census and the availability of complementary data from surveys or registration systems are objective ways to judge demographic data quality. Some European countries' registration systems offer complete information on population in the absence of a census. The United Nations Statistics Division monitors the completeness of vital registration systems. Some developing countries have made progress over the last 60 years, but others still have deficiencies in civil registration systems. International migration is the only other factor besides birth and death rates that directly determines a country's population change. Estimating migration is difficult. At any time many people are located outside their home country as tourists, workers, or refugees or for other reasons. Standards for the duration and purpose of international moves that qualify as migration vary, and estimates require information on flows into and out of countries that is difficult to collect. One of the major data sources of this indicator is UN Population Division's World Population Prospects, which use the cohort component method to produce population estimates and projections. Population projections, starting from a base year are projected forward using assumptions of mortality, fertility, and migration by age and sex through 2050, based on the UN Population Division's World Population Prospects database medium variant. Statistical concept(s): Estimates of total population describe the size of total population. Population estimates are dependent on the demographic components of change that are fertility, mortality and migration. As the size of population continues to change throughout the time even within a year, a reference time in the year that the estimate refers to is needed, such as mid-year, end-year or beginning of year. The values shown are midyear estimates.",
+    "source_row_unit": ""
   },
   {
     "id": "population.growth",
@@ -95,7 +101,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "4250fdf73edf48b118c192b8f22b75c7b4f7c3035cca8968920680a8a5d55015"
+    "methodology_sha256": "4250fdf73edf48b118c192b8f22b75c7b4f7c3035cca8968920680a8a5d55015",
+    "standardized_unit": "annual percent growth",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "growth rate from midyear population estimates",
+    "methodology": "Methodology: The growth rate is computed using the exponential growth formula: r = ln(pn/p0)/n, where r is the exponential rate of growth, ln() is the natural logarithm, pn is the end period population, p0 is the beginning period population, and n is the number of years in between. Note that this is not the geometric growth rate used to compute compound growth over discrete periods. For information on total population from which the growth rates are calculated, see total population (SP.POP.TOTL). Statistical concept(s): Total population growth rates are calculated on the assumption that rate of growth is constant between two points in time.",
+    "source_row_unit": ""
   },
   {
     "id": "population.urban",
@@ -143,7 +155,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "3134038af37f3cb00a971092f297ec8473dec00add6b8de434f70cef79dfe5a9"
+    "methodology_sha256": "3134038af37f3cb00a971092f297ec8473dec00add6b8de434f70cef79dfe5a9",
+    "standardized_unit": "percent of total population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "smoothed population estimate",
+    "methodology": "Methodology: Percentages urban are the numbers of persons residing in an area defined as ''urban'' per 100 total population. Statistical concept(s): Urban population refers to people living in urban areas as defined by national statistical offices. Particular caution should be used in interpreting the figures for percentage urban for different countries. Countries differ in the way they classify population as \"urban\" or \"rural.\" The population of a city or metropolitan area depends on the boundaries chosen.",
+    "source_row_unit": ""
   },
   {
     "id": "population.rural",
@@ -191,7 +209,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "6451b5bd4d7ed38fcb4f4169c2f5baa97a83387964959c48423ff74c96134b25"
+    "methodology_sha256": "6451b5bd4d7ed38fcb4f4169c2f5baa97a83387964959c48423ff74c96134b25",
+    "standardized_unit": "percent of total population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "derived population share",
+    "methodology": "Methodology: Percentages rural are calculated as the difference between 100 and the proportion of urban population in percentage. Statistical concept(s): Rural population is calculated as the difference between the total population and the urban population. Rural population is approximated as the midyear nonurban population. While a practical means of identifying the rural population, it is not a precise measure.",
+    "source_row_unit": ""
   },
   {
     "id": "population.female",
@@ -240,7 +264,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "e317648fb33e6918bf9039e1384c3c0f20ae09f1c84367f1dc9a4a5ec8ebfb19"
+    "methodology_sha256": "e317648fb33e6918bf9039e1384c3c0f20ae09f1c84367f1dc9a4a5ec8ebfb19",
+    "standardized_unit": "percent of total population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "population estimate",
+    "methodology": "Methodology: Estimates are calculated using the World Bank's total population and age/sex distributions of the population in United Nations Population Division's World Population Prospects. Statistical concept(s): Estimates of population by age and/or sex describe the size of the population in the category. Population estimates are dependent on the demographic components of change that are fertility, mortality and migration. As the size of population continues to change throughout the time even within a year, a reference time in the year that the estimate refers to is needed, such as mid-year, end-year or beginning of year. The values shown are midyear estimates.",
+    "source_row_unit": ""
   },
   {
     "id": "population.fertility",
@@ -288,7 +318,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "195022c2489888a124be720e7ec3d1889b502b9d427881ff42d96ea2afe1e4dd"
+    "methodology_sha256": "195022c2489888a124be720e7ec3d1889b502b9d427881ff42d96ea2afe1e4dd",
+    "standardized_unit": "Births per woman",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Total fertility rate is the sum of the age-specific fertility rates (multiplied by five, if the age-specific fertility rates are for 5-year age groups). Statistical concept(s): Total fertility rates are based on data on registered live births from vital registration systems or, in the absence of such systems, from censuses or sample surveys. The estimated rates are generally considered reliable measures of fertility in the recent past. Where no empirical information on age-specific fertility rates is available, a model is used to estimate the share of births to adolescents. For countries without reliable vital registration systems fertility rates are generally based on extrapolations from trends observed in censuses or surveys from earlier years.",
+    "source_row_unit": ""
   },
   {
     "id": "economy.gdp",
@@ -338,7 +374,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101"
+    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101",
+    "standardized_unit": "current US dollars",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "national accounts estimate",
+    "methodology": "Methodology: National accounts are compiled in accordance with international standards: System of National Accounts, 2008 or 1993 versions. Specific information on how countries compile their national accounts can be found on the IMF website: https://dsbb.imf.org/ Statistical concept(s): The conceptual elements of the SNA (System of National Accounts) measure what takes place in the economy, between which agents, and for what purpose. At the heart of the SNA is the production of goods and services. These may be used for consumption in the period to which the accounts relate or may be accumulated for use in a later period. In simple terms, the amount of value added generated by production represents GDP. The income corresponding to GDP is distributed to the various agents or groups of agents as income and it is the process of distributing and redistributing income that allows one agent to consume the goods and services produced by another agent or to acquire goods and services for later consumption. The way in which the SNA captures this pattern of economic flows is to identify the activities concerned by recognizing the institutional units in the economy and by specifying the structure of accounts capturing the transactions relevant to one stage or another of the process by which goods and services are produced and ultimately consumed.",
+    "source_row_unit": ""
   },
   {
     "id": "economy.gdp_per_capita",
@@ -388,7 +430,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "4f46656c2fcbad7539ca1788bb2873db8b4299cec33c120c2ef3fdc3f325c280"
+    "methodology_sha256": "4f46656c2fcbad7539ca1788bb2873db8b4299cec33c120c2ef3fdc3f325c280",
+    "standardized_unit": "current US dollars per person",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "national accounts estimate per person",
+    "methodology": "Methodology: National accounts are compiled in accordance with international standards: System of National Accounts, 2008 or 1993 versions. Specific information on how countries compile their national accounts can be found on the IMF website: https://dsbb.imf.org/ Per capita estimates are divided by the total population. Statistical concept(s): The conceptual elements of the SNA (System of National Accounts) measure what takes place in the economy, between which agents, and for what purpose. At the heart of the SNA is the production of goods and services. These may be used for consumption in the period to which the accounts relate or may be accumulated for use in a later period. In simple terms, the amount of value added generated by production represents GDP. The income corresponding to GDP is distributed to the various agents or groups of agents as income and it is the process of distributing and redistributing income that allows one agent to consume the goods and services produced by another agent or to acquire goods and services for later consumption. The way in which the SNA captures this pattern of economic flows is to identify the activities concerned by recognizing the institutional units in the economy and by specifying the structure of accounts capturing the transactions relevant to one stage or another of the process by which goods and services are produced and ultimately consumed.",
+    "source_row_unit": ""
   },
   {
     "id": "economy.gdp_growth",
@@ -437,7 +485,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101"
+    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101",
+    "standardized_unit": "annual percent growth in GDP at constant 2015 prices",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "constant-price national accounts growth estimate",
+    "methodology": "Methodology: National accounts are compiled in accordance with international standards: System of National Accounts, 2008 or 1993 versions. Specific information on how countries compile their national accounts can be found on the IMF website: https://dsbb.imf.org/ Statistical concept(s): The conceptual elements of the SNA (System of National Accounts) measure what takes place in the economy, between which agents, and for what purpose. At the heart of the SNA is the production of goods and services. These may be used for consumption in the period to which the accounts relate or may be accumulated for use in a later period. In simple terms, the amount of value added generated by production represents GDP. The income corresponding to GDP is distributed to the various agents or groups of agents as income and it is the process of distributing and redistributing income that allows one agent to consume the goods and services produced by another agent or to acquire goods and services for later consumption. The way in which the SNA captures this pattern of economic flows is to identify the activities concerned by recognizing the institutional units in the economy and by specifying the structure of accounts capturing the transactions relevant to one stage or another of the process by which goods and services are produced and ultimately consumed.",
+    "source_row_unit": ""
   },
   {
     "id": "economy.inflation",
@@ -485,7 +539,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "88670e443b56401625ae971401efd529056312f937a5387092482c11575c6288"
+    "methodology_sha256": "88670e443b56401625ae971401efd529056312f937a5387092482c11575c6288",
+    "standardized_unit": "annual percent change in the consumer price index",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Consumer Prices Indices are compiled in accordance with international standards: Consumer Price Index Manual, 2020 or 2004 version. Specific information on how countries compile their CPI statistics can be found on the IMF website: https://dsbb.imf.org/ Statistical concept(s): The conceptual basis of a consumer price index series is to measure the rate at which prices of consumption goods and services are changing from one period to another.",
+    "source_row_unit": ""
   },
   {
     "id": "economy.unemployment",
@@ -533,12 +593,18 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "6260ce4ae4992d0d58a89e8d99fb734111d904b5ab82face804f072f72e60b0b"
+    "methodology_sha256": "6260ce4ae4992d0d58a89e8d99fb734111d904b5ab82face804f072f72e60b0b",
+    "standardized_unit": "% of total labor force",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "modelled ILO estimate",
+    "methodology": "Methodology: The unemployment rate is calculated by expressing the number of unemployed persons as a percentage of the total number of persons in the labor force. The labor force (formerly known as the economically active population) is the sum of the number of persons employed and the number of persons unemployed. The series is part of the \"ILO modeled estimates database,\" including nationally reported observations and imputed data for countries with missing data, primarily to capture regional and global trends with consistent country coverage. Country-reported microdata is based mainly on nationally representative labor force surveys, with other sources (e.g., household surveys and population censuses) considering differences in the data source, the scope of coverage, methodology, and other country-specific factors. Country analysis requires caution where limited nationally reported data are available. A series of models are also applied to impute missing observations and make projections. However, imputed observations are not based on national data, are subject to high uncertainty, and should not be used for country comparisons or rankings. For more information: https://ilostat.ilo.org/resources/concepts-and-definitions/ilo-modelled-estimates/ Statistical concept(s): The unemployed comprise all persons of working age who were: a) without work during the reference period, i.e. were not in paid employment or self-employment; b) currently available for work, i.e. were available for paid employment or self-employment during the reference period; and c) seeking work, i.e. had taken specific steps in a specified recent period to seek paid employment or self-employment. Future starters, that is, persons who did not look for work but have a future labor market stake (made arrangements for a future job start) are also counted as unemployed, as are participants in skills training or retraining schemes within employment promotion programs, who on that basis, were “not in employment”, not “currently available” and did not “seek employment” because they had a job offer to start within a short subsequent period generally not greater than three months. The unemployed also include persons “not in employment” who carried out activities to migrate abroad in order to work for pay or profit but who were still waiting for the opportunity to leave. Employment comprises all persons of working age who during a specified brief period, such as one week or one day, were in the following categories: a) paid employment (whether at work or with a job but not at work); or b) self-employment (whether at work or with an enterprise but not at work). The working-age population is the population above the legal working age, but for statistical purposes it comprises all persons above a specified minimum age threshold for which an inquiry on economic activity is made. To promote international comparability, the working-age population is often defined as all persons aged 15 and older, but this may vary from country to country based on national laws and practices (some countries also apply an upper age limit).",
+    "source_row_unit": ""
   },
   {
     "id": "economy.agriculture_share",
     "code": "NV.AGR.TOTL.ZS",
-    "rule": "share",
+    "rule": "signed",
     "title": "Agriculture, forestry, and fishing, value added (% of GDP)",
     "response_label": "Agriculture, forestry, and fishing, value added (% of GDP)",
     "description": "Agriculture, forestry, and fishing corresponds to ISIC (Rev. 4) divisions 01-03 and includes the exploitation of vegetal and animal natural resources, comprising the activities of growing of crops, raising and breeding of animals, harvesting of timber and other plants, animals or animal products from a farm or their natural habitats.Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period. Note: For VAB countries, gross value added at factor cost is used as the denominator.",
@@ -582,7 +648,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101"
+    "methodology_sha256": "4431d31258fa6da1395f6af3258aebca8edb7c1d1e65ff306ac0adfc41154101",
+    "standardized_unit": "percent of GDP",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "national accounts estimate",
+    "methodology": "Methodology: National accounts are compiled in accordance with international standards: System of National Accounts, 2008 or 1993 versions. Specific information on how countries compile their national accounts can be found on the IMF website: https://dsbb.imf.org/ Statistical concept(s): The conceptual elements of the SNA (System of National Accounts) measure what takes place in the economy, between which agents, and for what purpose. At the heart of the SNA is the production of goods and services. These may be used for consumption in the period to which the accounts relate or may be accumulated for use in a later period. In simple terms, the amount of value added generated by production represents GDP. The income corresponding to GDP is distributed to the various agents or groups of agents as income and it is the process of distributing and redistributing income that allows one agent to consume the goods and services produced by another agent or to acquire goods and services for later consumption. The way in which the SNA captures this pattern of economic flows is to identify the activities concerned by recognizing the institutional units in the economy and by specifying the structure of accounts capturing the transactions relevant to one stage or another of the process by which goods and services are produced and ultimately consumed.",
+    "source_row_unit": ""
   },
   {
     "id": "education.literacy",
@@ -630,7 +702,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "9fa032698dd58fe35b266499ef4dfa4ce0cf9b3d4688be985168011048c4d7ff"
+    "methodology_sha256": "9fa032698dd58fe35b266499ef4dfa4ce0cf9b3d4688be985168011048c4d7ff",
+    "standardized_unit": "% of people ages 15 and above",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: The indicator is calculated by the number of literate adults divided by the total number of adults, excluding adults with unknown literacy status. Data on literacy are compiled by the UNESCO Institute for Statistics based on national censuses and household surveys and, for countries without recent literacy data, using the Global Age-Specific Literacy Projection Model (GALP). For detailed information, see www.uis.unesco.org. Statistical concept(s): Literacy statistics for most countries cover the population ages 15 and older, but some include younger ages or are confined to age ranges that tend to inflate literacy rates. The youth literacy rate for ages 15-24 reflects recent progress in education. It measures the accumulated outcomes of primary education over the previous 10 years or so by indicating the proportion of the population who have passed through the primary education system and acquired basic literacy and numeracy skills. Generally, literacy also encompasses numeracy, the ability to make simple arithmetic calculations.",
+    "source_row_unit": ""
   },
   {
     "id": "education.primary_enrolment",
@@ -678,7 +756,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "fe11e30ff6db0bff2a95d415df9a0075d34dcb918f6889d4f00f41374492f702"
+    "methodology_sha256": "fe11e30ff6db0bff2a95d415df9a0075d34dcb918f6889d4f00f41374492f702",
+    "standardized_unit": "gross enrolment as percent of official primary school-age population",
+    "temporal_reference": "school year ending in labelled year",
+    "geographic_reference_period": null,
+    "observation_basis": "gross enrolment ratio",
+    "methodology": "Methodology: Gross enrollment ratio for primary school is calculated by dividing the number of students enrolled in primary education regardless of age by the population of the age group which officially corresponds to primary education, and multiplying by 100. Data on education are collected by the UNESCO Institute for Statistics from official responses to its annual education survey. All the data are mapped to the International Standard Classification of Education (ISCED) to ensure the comparability of education programs at the international level. The current version was formally adopted by UNESCO Member States in 2011. Population data are drawn from the United Nations Population Division. Using a single source for population data standardizes definitions, estimations, and interpolation methods, ensuring a consistent methodology across countries and minimizing potential enumeration problems in national censuses. The reference years reflect the school year for which the data are presented. In some countries the school year spans two calendar years (for example, from September 2010 to June 2011); in these cases the reference year refers to the year in which the school year ended (2011 in the example). Statistical concept(s): Gross enrollment ratios indicate the capacity of each level of the education system, but a high ratio may reflect a substantial number of overage children enrolled in each grade because of repetition or late entry rather than a successful education system.",
+    "source_row_unit": ""
   },
   {
     "id": "education.secondary_enrolment",
@@ -726,7 +810,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "98fb1a8c38df97e6e9258e5f88f5375a5b02e44a45140d56c0d730c9df2c5182"
+    "methodology_sha256": "98fb1a8c38df97e6e9258e5f88f5375a5b02e44a45140d56c0d730c9df2c5182",
+    "standardized_unit": "gross enrolment as percent of official secondary school-age population",
+    "temporal_reference": "school year ending in labelled year",
+    "geographic_reference_period": null,
+    "observation_basis": "gross enrolment ratio",
+    "methodology": "Methodology: Gross enrollment ratio for secondary school is calculated by dividing the number of students enrolled in secondary education regardless of age by the population of the age group which officially corresponds to secondary education, and multiplying by 100. Data on education are collected by the UNESCO Institute for Statistics from official responses to its annual education survey. All the data are mapped to the International Standard Classification of Education (ISCED) to ensure the comparability of education programs at the international level. The current version was formally adopted by UNESCO Member States in 2011. Population data are drawn from the United Nations Population Division. Using a single source for population data standardizes definitions, estimations, and interpolation methods, ensuring a consistent methodology across countries and minimizing potential enumeration problems in national censuses. The reference years reflect the school year for which the data are presented. In some countries the school year spans two calendar years (for example, from September 2010 to June 2011); in these cases the reference year refers to the year in which the school year ended (2011 in the example). Statistical concept(s): Gross enrollment ratios indicate the capacity of each level of the education system, but a high ratio may reflect a substantial number of overage children enrolled in each grade because of repetition or late entry rather than a successful education system.",
+    "source_row_unit": ""
   },
   {
     "id": "education.expenditure",
@@ -774,7 +864,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "1a90b15282377ef976f0c85e9b03c7d1d43da1db2a235530f7a3cbceccb232a5"
+    "methodology_sha256": "1a90b15282377ef976f0c85e9b03c7d1d43da1db2a235530f7a3cbceccb232a5",
+    "standardized_unit": "% of GDP",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Government expenditure on education, total (% of GDP) is calculated by dividing total government expenditure for all levels of education by the GDP, and multiplying by 100. Aggregate data are based on World Bank estimates. Information pertaining to educational expenditures is sourced from national governments, which provide the data in response to the annual survey conducted by the UNESCO Institute for Statistics (UIS) or through the joint UNESCO-OECD-Eurostat (UOE) data collection initiative. The responses to the questionnaire regarding educational spending are typically derived from the annual financial statements issued by either the Ministry of Finance or the Ministry of Education, or from the national accounts maintained by the National Statistical Office. Additionally, data concerning GDP and overall government expenditure are accessible via the IMF’s World Economic Outlook database, which is updated annually. Statistical concept(s): Generally, elevated levels of the indicator suggest that a government places a high priority on educational policy. Values ranging from 4% to 6% are indicative of a country achieving the benchmark set forth by the Education 2030 Framework for Action (https://unesdoc.unesco.org/ark:/48223/pf0000245656). Educational expenditure encompasses spending on fundamental educational goods and services, including teaching personnel, school infrastructure, textbooks, and instructional materials, as well as on ancillary educational goods and services such as support services, general administration, and other related activities. Funding for education may originate from public sources, encompassing all government ministries and agencies that finance or support educational programs within the country, as well as from international and private sources, such as household contributions.",
+    "source_row_unit": ""
   },
   {
     "id": "health.life_expectancy",
@@ -822,7 +918,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "40df6e1479bd35c1a3c213edcdfcf5929e7e8b90d3237056bf61e331150796b9"
+    "methodology_sha256": "40df6e1479bd35c1a3c213edcdfcf5929e7e8b90d3237056bf61e331150796b9",
+    "standardized_unit": "Years",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Life expectancy at birth is derived from life tables and is based on sex- and age-specific death rates, or derived from male and female life expectancy at birth. Statistical concept(s): Life expectancy at birth used here is the average number of years a newborn is expected to live if mortality patterns at the time of its birth remain constant in the future. It reflects the overall mortality level of a population, and summarizes the mortality pattern that prevails across all age groups in a given year. It is calculated in a period life table which provides a snapshot of a population's mortality pattern at a given time. It therefore does not reflect the mortality pattern that a person actually experiences during his/her life, which can be calculated in a cohort life table. High mortality in young age groups significantly lowers the life expectancy at birth. But if a person survives his/her childhood of high mortality, he/she may live much longer. For example, in a population with a life expectancy at birth of 50, there may be few people dying at age 50. The life expectancy at birth may be low due to the high childhood mortality so that once a person survives his/her childhood, he/she may live much longer than 50 years.",
+    "source_row_unit": ""
   },
   {
     "id": "health.infant_mortality",
@@ -870,7 +972,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "5f871738d963182b93f8736a2c99f809ae525a8fb39644c9f8f8e6e3ae9b5fec"
+    "methodology_sha256": "5f871738d963182b93f8736a2c99f809ae525a8fb39644c9f8f8e6e3ae9b5fec",
+    "standardized_unit": "Per 1000 live births",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Estimates of neonatal, infant, and child mortality tend to vary by source and method for a given time and place. Years for available estimates also vary by country, making comparisons across countries and over time difficult. To make neonatal, infant, and child mortality estimates comparable and to ensure consistency across estimates by different agencies, the United Nations Inter-agency Group for Child Mortality Estimation (UN IGME), which comprises the United Nations Children's Fund (UNICEF), the World Health Organization (WHO), the World Bank, the United Nations Population Division, and other universities and research institutes, developed and adopted a statistical method that uses all available information to reconcile differences. The method uses statistical models to obtain a best estimate trend line by fitting a country-specific regression model of mortality rates against their reference dates. Statistical concept(s): The main sources of mortality data are vital registration systems and direct or indirect estimates based on sample surveys or censuses. A \"complete\" vital registration system - covering at least 90 percent of vital events in the population - is the best source of age-specific mortality data.",
+    "source_row_unit": ""
   },
   {
     "id": "health.under_five_mortality",
@@ -918,7 +1026,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "5f871738d963182b93f8736a2c99f809ae525a8fb39644c9f8f8e6e3ae9b5fec"
+    "methodology_sha256": "5f871738d963182b93f8736a2c99f809ae525a8fb39644c9f8f8e6e3ae9b5fec",
+    "standardized_unit": "Per 1000 live births",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Estimates of neonatal, infant, and child mortality tend to vary by source and method for a given time and place. Years for available estimates also vary by country, making comparisons across countries and over time difficult. To make neonatal, infant, and child mortality estimates comparable and to ensure consistency across estimates by different agencies, the United Nations Inter-agency Group for Child Mortality Estimation (UN IGME), which comprises the United Nations Children's Fund (UNICEF), the World Health Organization (WHO), the World Bank, the United Nations Population Division, and other universities and research institutes, developed and adopted a statistical method that uses all available information to reconcile differences. The method uses statistical models to obtain a best estimate trend line by fitting a country-specific regression model of mortality rates against their reference dates. Statistical concept(s): The main sources of mortality data are vital registration systems and direct or indirect estimates based on sample surveys or censuses. A \"complete\" vital registration system - covering at least 90 percent of vital events in the population - is the best source of age-specific mortality data.",
+    "source_row_unit": ""
   },
   {
     "id": "health.expenditure",
@@ -966,7 +1080,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "e157faf1831fbdee58bdace7912c36caef93b6d56d4fed6212583b9b7c82d88a"
+    "methodology_sha256": "e157faf1831fbdee58bdace7912c36caef93b6d56d4fed6212583b9b7c82d88a",
+    "standardized_unit": "percent of GDP",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: The Health SHA 2011 tracks all health spending in a given country over a defined period of time regardless of the entity or institution that financed and managed that spending. It generates consistent and comprehensive data on health spending in a country, which in turn can contribute to evidence-based policy-making. Statistical concept(s): The health expenditure estimates have been prepared by the World Health Organization under the framework of the System of Health Accounts 2011 (SHA 2011).",
+    "source_row_unit": ""
   },
   {
     "id": "infrastructure.electricity_access",
@@ -1014,7 +1134,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "942b9646a2732b4d518146550d1d634ecdcfb06eb26998c9a36117d3b44d2eef"
+    "methodology_sha256": "942b9646a2732b4d518146550d1d634ecdcfb06eb26998c9a36117d3b44d2eef",
+    "standardized_unit": "% (share) of population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: The World Bank’s Global Electrification Database (GED) compiles nationally representative household survey data, and occasionally census data, from sources going back as far as 1990. The database also incorporates data from the Socio-Economic Database for Latin America and the Caribbean (SEDLAC), Middle East and North Africa Poverty Database (MNAPOV) and the Europe and Central Asia Poverty Database (ECAPOV), which are based on similar surveys. At the time of this analysis, the GED contained 1,375 surveys for 149 countries in 1990-2021.",
+    "source_row_unit": ""
   },
   {
     "id": "technology.internet_usage",
@@ -1062,7 +1188,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "7d0ac1d0f8991d749b72a8c9bb1605f1cbd65b6060806a8da9303598ba7d9a8e"
+    "methodology_sha256": "7d0ac1d0f8991d749b72a8c9bb1605f1cbd65b6060806a8da9303598ba7d9a8e",
+    "standardized_unit": "% of population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: The Internet is a world-wide public computer network. It provides access to a number of communication services including the World Wide Web and carries email, news, entertainment and data files, irrespective of the device used (not assumed to be only via a computer - it may also be by mobile phone, PDA, games machine, digital TV etc.). Access can be via a fixed or mobile network. For additional/latest information on sources and country notes, please also refer to: https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx Statistical concept(s): The number of in-scope individuals using the Internet is calculated by aggregating the weighted responses. The proportion of individuals using the Internet is expressed as a percentage and is calculated by dividing the total number of in-scope individuals using the Internet by the total number of in-scope individuals, and then multiplying the result by 100.",
+    "source_row_unit": ""
   },
   {
     "id": "infrastructure.drinking_water",
@@ -1110,7 +1242,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "eaa3068443de2dedaabefd6179e0eb29a973c1579282ae93b86b6d0fc368c2bb"
+    "methodology_sha256": "eaa3068443de2dedaabefd6179e0eb29a973c1579282ae93b86b6d0fc368c2bb",
+    "standardized_unit": "% of population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: The data sources for drinking water services are household surveys such as Demographic and Health Surveys (DHS) and Multiple Indicator Cluster Surveys (MICS), administrative data, census, and other datasets such as compilations by international or regional initiatives (e.g., IB-NET) or studies conducted by research institutions. Based on these national datasets, JMP estimates the proportion of the people accessing different levels of services by using linear regression. You can find the details of estimates including the rules on interpolation, extrapolation and extension in the JMP’s methodology report (https://washdata.org/reports/jmp-2017-methodology). Statistical concept(s): The JMP classifies the water service levels into five tiers, ranging from the most to the least favorable: safely managed, basic, limited, unimproved, and surface water (Reference: https://washdata.org/monitoring/drinking-water). This indicator encompasses both people using basic water services as well as those using safely managed water services.",
+    "source_row_unit": ""
   },
   {
     "id": "technology.mobile_subscriptions",
@@ -1158,7 +1296,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "284d1c37a34f8ecb5d865fe49b78201d45cf369c53e7da996820286ae8dacb20"
+    "methodology_sha256": "284d1c37a34f8ecb5d865fe49b78201d45cf369c53e7da996820286ae8dacb20",
+    "standardized_unit": "number of subscriptions*100/population",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": "subscription count per 100 people",
+    "methodology": "Methodology: Refers to the subscriptions to a public mobile telephone service and provides access to Public Switched Telephone Network (PSTN) using cellular technology, including number of pre-paid SIM cards active during the past three months. This includes both analogue and digital cellular systems (IMT-2000 (Third Generation, 3G) and 4G subscriptions, but excludes mobile broadband subscriptions via data cards or USB modems. Subscriptions to public mobile data services, private trunked mobile radio, telepoint or radio paging, and telemetry services should also be excluded. This should include all mobile cellular subscriptions that offer voice communications. Data on mobile cellular subscribers are derived using administrative data that countries (usually the regulatory telecommunication authority or the Ministry in charge of telecommunications) regularly, and at least annually, collect from telecommunications operators. Data for this indicator are readily available for approximately 90 percent of countries, either through ITU's World Telecommunication Indicators questionnaires or from official information available on the Ministry or Regulator's website. For the rest, information can be aggregated through operators' data (mainly through annual reports) and complemented by market research reports. Mobile cellular subscriptions (per 100 people) indicator is derived by all mobile subscriptions divided by the country's population and multiplied by 100. For additional/latest information on sources and country notes, please also refer to: https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx Statistical concept(s): Data can be collected from all licensed mobile-cellular operators in the country, and then aggregated at the country level. If retail mobile-cellular services are also provided by nonfacilities-based operators (i.e., mobile virtual network operators), care should be taken to avoid double counting. One difficulty that may arise is that operators may have different definitions of ‘active’ and therefore may not be able to provide the data according to the recommended definition (i.e., used in the last three months). This indicator can be divided by the population and multiplied by 100 to obtain mobile cellular subscriptions per 100 people.",
+    "source_row_unit": ""
   },
   {
     "id": "agriculture.land",
@@ -1206,7 +1350,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "81714b1d371268406bc31f76edafa5772264937d6dee759c5b9038ae3073ff50"
+    "methodology_sha256": "81714b1d371268406bc31f76edafa5772264937d6dee759c5b9038ae3073ff50",
+    "standardized_unit": "% (share) of land area",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: Agriculture is still a major sector in many economies, and agricultural activities provide developing countries with food and revenue. But agricultural activities also can degrade natural resources. Poor farming practices can cause soil erosion and loss of soil fertility. Efforts to increase productivity by using chemical fertilizers, pesticides, and intensive irrigation have environmental costs and health impacts. Excessive use of chemical fertilizers can alter the chemistry of soil. Pesticide poisoning is common in developing countries. And salinization of irrigated land diminishes soil fertility. Thus, inappropriate use of inputs for agricultural production has far-reaching effects. Agricultural land is also sometimes classified as irrigated and non-irrigated land. In arid and semi-arid countries agriculture is often confined to irrigated land, with very little farming possible in non-irrigated areas. Land abandoned as a result of shifting cultivation is excluded from Arable land. Data on agricultural land are valuable for conducting studies on a various perspectives concerning agricultural production, food security and for deriving cropping intensity among others uses. Agricultural land indicator, along with land-use indicators, can also elucidate the environmental sustainability of countries' agricultural practices. Total land area does not include inland water bodies such as major rivers and lakes. Variations from year to year may be due to updated or revised data rather than to change in area.",
+    "source_row_unit": ""
   },
   {
     "id": "agriculture.cereal_yield",
@@ -1254,7 +1404,13 @@
       "value"
     ],
     "schema_version": "1",
-    "methodology_sha256": "61a9e45dcfb3d7a1162db91159b20f4f7ef52b742ddfa4df78bee9f8af890137"
+    "methodology_sha256": "61a9e45dcfb3d7a1162db91159b20f4f7ef52b742ddfa4df78bee9f8af890137",
+    "standardized_unit": "kg per hectare",
+    "temporal_reference": "annual observation year",
+    "geographic_reference_period": null,
+    "observation_basis": null,
+    "methodology": "Methodology: A cereal is a grass cultivated for the edible components of their grain, composed of the endosperm, germ, and bran. Cereal yield is measured as kilograms per hectare of harvested land. Cereal grains are grown in greater quantities and provide more food energy worldwide than any other type of crop; cereal crops therefore can also be called staple crops Cereals production includes wheat, rice, maize, barley, oats, rye, millet, sorghum, buckwheat, and mixed grains. Production data on cereals relate to crops harvested for dry grain only. Cereal crops harvested for hay or harvested green for food, feed, or silage and those used for grazing are excluded.",
+    "source_row_unit": ""
   },
   {
     "id": "population.projections",
@@ -1303,6 +1459,16 @@
     ],
     "schema_version": "1",
     "rights_hash": "70b33d6c2caeec5e55919a40e3936a7ca8b42371854a559d31e58d0aea758503",
-    "methodology_url": "https://www.ubos.org/wp-content/uploads/publications/Population-Projections-2025_2050.pdf"
+    "methodology_url": "https://www.ubos.org/wp-content/uploads/publications/Population-Projections-2025_2050.pdf",
+    "standardized_unit": "persons",
+    "temporal_reference": "30 June",
+    "geographic_reference_period": "Area labels and parents in UBOS Population Projections 2025–2050 (2024 census baseline); legal boundary vintage unspecified",
+    "observation_basis": "midyear population projection",
+    "returned": [
+      2025,
+      2050
+    ],
+    "source_row_unit": "persons",
+    "methodology": "UBOS Volume I, Table 5. Midyear district and city projections from the NPHC 2024 baseline. The CSV also publishes subregion aggregates."
   }
 ]

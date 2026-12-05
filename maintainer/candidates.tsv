@@ -9,7 +9,7 @@ economy.gdp_per_capita	NY.GDP.PCAP.CD	positive
 economy.gdp_growth	NY.GDP.MKTP.KD.ZG	signed
 economy.inflation	FP.CPI.TOTL.ZG	signed
 economy.unemployment	SL.UEM.TOTL.ZS	share
-economy.agriculture_share	NV.AGR.TOTL.ZS	share
+economy.agriculture_share	NV.AGR.TOTL.ZS	signed
 education.literacy	SE.ADT.LITR.ZS	share
 education.primary_enrolment	SE.PRM.ENRR	positive
 education.secondary_enrolment	SE.SEC.ENRR	positive

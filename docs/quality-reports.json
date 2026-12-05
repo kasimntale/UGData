@@ -1,0 +1,676 @@
+[
+  {
+    "dataset_id": "agriculture.cereal_yield",
+    "version": "2026-12-03.cb13a546",
+    "sha256": "cb13a546511e22d20af46fcdb3eb0741f90fb9bf6fbd41562c679b3588a256e0",
+    "rows": 66,
+    "populated": 64,
+    "missing": 2,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1961,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 2,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "agriculture.land",
+    "version": "2026-12-03.3297541d",
+    "sha256": "3297541dffcda7322e6a1067472d06ed3318a034edffae961ac978ea90e6210c",
+    "rows": 66,
+    "populated": 64,
+    "missing": 2,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1961,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 2,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "economy.agriculture_share",
+    "version": "2026-12-03.eedf4311",
+    "sha256": "eedf43113f6ceb43176a7f0dd1415ba5830fc1fa1a15650e66efa75f3ad4d591",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "economy.gdp",
+    "version": "2026-12-03.5b41f5ff",
+    "sha256": "5b41f5ffb3b8de2a147c18f1038158a6652c91dea345f323b5f0afd8570e4c41",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "economy.gdp_growth",
+    "version": "2026-12-03.0de3adef",
+    "sha256": "0de3adef1f7fa00a67a56ab9bc5f7ce874d6c073163ddd8449a71e2852fe8785",
+    "rows": 66,
+    "populated": 43,
+    "missing": 23,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1983,
+      2025
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 23,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "economy.gdp_per_capita",
+    "version": "2026-12-03.064f71ac",
+    "sha256": "064f71ac093be03c85137a0e05736b3c7060ea3a2eab6a37b2dd874aff78240f",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "economy.inflation",
+    "version": "2026-12-03.cdc2b666",
+    "sha256": "cdc2b66652d8e9b57e24ea39b34cd54ecdad3c03f9fa0cbf8d79bea026471172",
+    "rows": 66,
+    "populated": 32,
+    "missing": 34,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1994,
+      2025
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 34,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "economy.unemployment",
+    "version": "2026-12-03.10278afc",
+    "sha256": "10278afc4df55b7464694a04030f9a2110d636429496c274b86e695f1d9080e5",
+    "rows": 66,
+    "populated": 35,
+    "missing": 31,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1991,
+      2025
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 31,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "education.expenditure",
+    "version": "2026-12-03.490b5978",
+    "sha256": "490b59787da03ab81dcd998cfafec16c9d12282d03d8bc95b2530842969637fc",
+    "rows": 66,
+    "populated": 25,
+    "missing": 41,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1971,
+      2022
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 41,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 27,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "education.literacy",
+    "version": "2026-12-03.b1d86d43",
+    "sha256": "b1d86d4319ff7f3e82a0793c28ca1fc8b41421ca512c927882c72a954f7ed185",
+    "rows": 66,
+    "populated": 10,
+    "missing": 56,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1991,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 56,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 24,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "education.primary_enrolment",
+    "version": "2026-12-03.9a67035a",
+    "sha256": "9a67035a3f96e1c4ed961685f847815faa1dda339d9118d3fb0a13fc96500427",
+    "rows": 66,
+    "populated": 47,
+    "missing": 19,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1970,
+      2017
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 19,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 1,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "education.secondary_enrolment",
+    "version": "2026-12-03.e0db3cfe",
+    "sha256": "e0db3cfe4aae6881188711b937e38e14f168b03e1842414743a524a18562a8c6",
+    "rows": 66,
+    "populated": 26,
+    "missing": 40,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1970,
+      2007
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 40,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 12,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "health.expenditure",
+    "version": "2026-12-03.8e861885",
+    "sha256": "8e861885fe40d8a333ae94b99aacb9ae4e9a3fa1978b0851e65daa9385b73910",
+    "rows": 66,
+    "populated": 24,
+    "missing": 42,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      2000,
+      2023
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 42,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "health.infant_mortality",
+    "version": "2026-12-03.a3ef1fc0",
+    "sha256": "a3ef1fc001b9f11fd61dc663be269ed4ec8088875f84bf211b2e459696f309d4",
+    "rows": 66,
+    "populated": 65,
+    "missing": 1,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 1,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "health.life_expectancy",
+    "version": "2026-12-03.6efd92c0",
+    "sha256": "6efd92c066f1a1274aa52f534b5631437087fffcbfd5b1a40f5850d186383074",
+    "rows": 66,
+    "populated": 65,
+    "missing": 1,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 1,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "health.under_five_mortality",
+    "version": "2026-12-03.61415e0a",
+    "sha256": "61415e0ac9c8aaf4d81dc34affbb2e7baf16c9a36a6d328fd552782628678d24",
+    "rows": 66,
+    "populated": 65,
+    "missing": 1,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 1,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "infrastructure.drinking_water",
+    "version": "2026-12-03.9b520d4a",
+    "sha256": "9b520d4a59e4426243456114894f48f149cabb45761aa4717aa2caa3dc0907bf",
+    "rows": 66,
+    "populated": 25,
+    "missing": 41,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      2000,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 41,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "infrastructure.electricity_access",
+    "version": "2026-12-03.2a925217",
+    "sha256": "2a9252172e531b9b89978ac9e0f83d6a4904253b309c8532e6fff11389f8df01",
+    "rows": 66,
+    "populated": 32,
+    "missing": 34,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1991,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 34,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 2,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.female",
+    "version": "2026-12-03.b65a68de",
+    "sha256": "b65a68dec08c8ce2c5648b4034c5fdba7f20b48abf4d3b1835dc99a3a9fb82aa",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.fertility",
+    "version": "2026-12-03.7ace6f00",
+    "sha256": "7ace6f0056fceeaa6ab358c5be580ab0aa74b13516818cf1d9fa2c97cf6b0b36",
+    "rows": 66,
+    "populated": 65,
+    "missing": 1,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 1,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.growth",
+    "version": "2026-12-03.4d1719f6",
+    "sha256": "4d1719f614d16d38fcd47e296c6c5fab4fcf5f6283c128f410a9a5915ff508c1",
+    "rows": 66,
+    "populated": 65,
+    "missing": 1,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1961,
+      2025
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 1,
+        "message": "Publisher nulls retained."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.national",
+    "version": "2026-12-03.e08eca29",
+    "sha256": "e08eca293bd4d7653b3dbef74744affb6b9f84e78fe3569a019a1e4913434f16",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.projections",
+    "version": "2026-12-03.9b116b92",
+    "sha256": "9b116b92f622090bddfc97a41c65db7cf6aba8fabf305e240387af230599c4eb",
+    "rows": 12636,
+    "populated": 12636,
+    "missing": 0,
+    "source_years": [
+      2025,
+      2050
+    ],
+    "populated_years": [
+      2025,
+      2050
+    ],
+    "findings": [
+      {
+        "code": "sex_groups_checked",
+        "severity": "info",
+        "count": 4212,
+        "message": "Area/year sex totals checked."
+      },
+      {
+        "code": "subregion_groups_checked",
+        "severity": "info",
+        "count": 1248,
+        "message": "Subregion/year/sex totals checked."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.rural",
+    "version": "2026-12-03.c481111e",
+    "sha256": "c481111e4762385a53a37c66ca5ab2b5f7450356407a73673712d7ac258a6df1",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "population.urban",
+    "version": "2026-12-03.e1f42ec5",
+    "sha256": "e1f42ec533071745b938983ca89b1518ff35f2b47af4b15f86908da9cd23573c",
+    "rows": 66,
+    "populated": 66,
+    "missing": 0,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2025
+    ],
+    "findings": [],
+    "ok": true
+  },
+  {
+    "dataset_id": "technology.internet_usage",
+    "version": "2026-12-03.2fe19c0e",
+    "sha256": "2fe19c0e1abb852ee99398541ad65090bcfc9b5e750bae80aa88159002924058",
+    "rows": 66,
+    "populated": 31,
+    "missing": 35,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1990,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 35,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 4,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  },
+  {
+    "dataset_id": "technology.mobile_subscriptions",
+    "version": "2026-12-03.d3776952",
+    "sha256": "d377695248a7301f75ef44495a69caa09b5f94cc22cd3dfd384d73d48f4f4d15",
+    "rows": 66,
+    "populated": 53,
+    "missing": 13,
+    "source_years": [
+      1960,
+      2025
+    ],
+    "populated_years": [
+      1960,
+      2024
+    ],
+    "findings": [
+      {
+        "code": "missing_values",
+        "severity": "info",
+        "count": 13,
+        "message": "Publisher nulls retained."
+      },
+      {
+        "code": "internal_gaps",
+        "severity": "warning",
+        "count": 12,
+        "message": "Null years inside populated coverage limit continuous comparisons."
+      }
+    ],
+    "ok": true
+  }
+]
