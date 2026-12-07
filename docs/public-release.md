@@ -1,145 +1,106 @@
-# Preparing the initial public release
+# Public distribution and package publishing
 
-Version 0.1.0 is staged locally and remains subject to release approval. Ntale Kasim
-is the supplied public author and lead maintainer. The intended repository is
-[kasimntale/UGData](https://github.com/kasimntale/UGData), currently verified as
-private. The documentation configuration targets
-[GitHub Pages](https://kasimntale.github.io/UGData/). These links establish the intended
-locations. Public availability is verified separately after approved deployment.
+UGData source is public at [kasimntale/UGData](https://github.com/kasimntale/UGData).
+Ntale Kasim is the author and lead maintainer. Version 0.1.0 remains pending
+TestPyPI and PyPI upload approval. The configured documentation URL is
+[kasimntale.github.io/UGData](https://kasimntale.github.io/UGData/). Actual deployment
+and acceptance results are recorded in the Phase 7 report.
 
-## Local verification
+## Reviewed public WDI archive
 
-Run offline tests, generated-reference checks, strict MkDocs and the local site
-checker. Execute tutorials/notebooks from a verified cache. Build twice with the
-reviewed SOURCE_DATE_EPOCH using maintainer.release_build, compare both distributions
-and install them in isolated base/GIS environments. Inspect source and wheel members
-before proposing publication.
+The [immutable data release](https://github.com/kasimntale/UGData/releases/tag/data-wdi-2026-12-07)
+contains exactly 26 WDI releases and 1,716 source rows, with 418 original nulls.
+The ZIP is 526,360 bytes. Its numeric asset ID is **845550762**, and its SHA-256 is
+`1bf00ede24fe960392eceecfe47d7a95ffc4dcdaca78492804a38d4776803c75`.
+The trusted client URL is
+`https://api.github.com/repos/kasimntale/UGData/releases/assets/845550762`.
 
-The frozen production modules and all 29 records are compared against checkpoint
-1c00c8ecc2bc1e10d25c3f6a326fdd84938567b8. History scanning covers Git-visible files
-and reachable blobs. The scan has finite pattern coverage and needs manual review.
-Existing Codex commits identify local technical checkpoints. Public software credit
-uses Ntale Kasim. New commits use the repository-local identity Ntale Kasim with
-the confirmed no-reply address `183420232+kasimntale@users.noreply.github.com`.
+NOTICE.md retains World Bank and original-provider attribution, including ITU,
+license/terms links and downstream obligations. RELEASE.json records exact
+membership and the ZIP identity. Neither remote metadata nor a mutable tag is a
+trust anchor: the installed catalog supplies the reviewed digest and identities.
+UBOS and geographic raw data are excluded. [Rights review](licensing.md)
 
-## WDI recovery asset
+An independent anonymous transfer authenticated the real published bytes and all
+reviewed manifests. Normal downloads from an empty cache restored all 26 objects;
+offline loads retained 1,716 rows, 1,298 populated values and 418 nulls. Original
+dataset versions, payload checksums and acquisition dates remain unchanged.
+No GitHub account or token is required for this public archive.
 
-Prepare an attributed local archive using
-`python -m maintainer.release_data prepare --source-dir PATH --output OUTPUT`.
-The command selects only the 26 reviewed WDI records, authenticates the archive,
-restores it and checks 1,716 rows with ordinary network connections disabled.
-The output directory also contains NOTICE.md and RELEASE.json. Raw UBOS and
-geographic artifacts are excluded. RELEASE.json records local preparation and
-cannot authorize a remote manifest or supply a trust anchor.
-
-After explicit release-asset authorization, create the approved immutable data
-release and upload the locally reviewed archive and notices. If using the inactive
-WDI workflow template, an existing approved tag and the locally calculated ZIP
-digest are required. It can reproduce matching bytes from reviewed publisher
-endpoints and stages a draft. A changed publisher response stops the job. If
-historical bytes are no longer served, use the already verified local archive
-through the separately approved maintainer upload operation.
-
-Publishing the draft requires its own approval. Capture the actual numeric asset
-identity from GitHub, then run `python -m maintainer.release_data verify-public`
-with its real API URL and locally reviewed SHA-256. This command authenticates the
-entire archive, exact membership and original objects, then verifies offline loads
-in fresh temporary storage. It performs network access only when explicitly
-invoked. The public client catalog pin is a separate code review and package rebuild.
-Simulation results cannot complete this gate. [Distribution policy](snapshots.md)
-
-After the trusted pin is installed, `python -m maintainer.release_data verify-reviewed`
-tests normal download entry points in empty cache and retention directories and
-then checks every WDI row offline. The package publishing template requires this
-actual public recovery check before it can upload distributions.
+Run `python -m maintainer.release_data verify-reviewed` from the source checkout
+to exercise installed trusted pins in temporary empty cache/retention storage,
+then check all WDI rows offline. The separate manual `public-recovery.yml`
+workflow performs this check on standard macOS, Ubuntu and Windows runners.
+Ordinary regression CI remains independent of real data downloads.
 
 ## Trusted Publisher settings
 
-Ntale Kasim confirmed individual accounts `kasim256` on PyPI and `kcm256` on
-TestPyPI. Account creation is user-confirmed; authenticated publisher registration,
-2FA and package ownership after first publication have not been independently
-verified. The target package remains `ugdata` on each index.
-
-Sign in to the corresponding account, open its Publishing page and select the
-GitHub Actions pending-publisher form if the project does not exist yet:
+The user confirmed individual accounts `kasim256` on PyPI and `kcm256` on TestPyPI.
+Authenticated publisher registration, 2FA and eventual package ownership require
+account-owner verification. No package-index upload is authorized yet.
 
 - [PyPI account Publishing](https://pypi.org/manage/account/publishing/)
 - [TestPyPI account Publishing](https://test.pypi.org/manage/account/publishing/)
 
 | Form field | PyPI | TestPyPI |
 | --- | --- | --- |
-| Account to sign in with | `kasim256` | `kcm256` |
-| PyPI project name | `ugdata` | `ugdata` |
+| Account login | `kasim256` | `kcm256` |
+| Project name | `ugdata` | `ugdata` |
 | Owner | `kasimntale` | `kasimntale` |
-| Repository name | `UGData` | `UGData` |
+| Repository | `UGData` | `UGData` |
 | Workflow name | `publish-package.yml` | `publish-package.yml` |
-| Environment name | `pypi` | `testpypi` |
+| Environment | `pypi` | `testpypi` |
 
-Enter the workflow filename only, without a directory or the workflow's display
-title. After separately approved activation its exact path must be
-`.github/workflows/publish-package.yml`. The local template currently lives at
-`.github/release-templates/publish-package.yml` and cannot run there. The GitHub
-owner field refers to the repository owner, not the index login.
+Enter only the workflow filename. Its active path is
+`.github/workflows/publish-package.yml`. The owner field identifies the GitHub
+repository owner, not the index account. A pending publisher neither creates a
+project nor reserves its name. First successful upload creates the project.
+Registration and upload require the applicable approval.
+[PyPI pending publishers](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
 
-A pending publisher does not reserve the package name or create a package. Its
-first successful upload creates the project and converts the pending publisher.
-If `ugdata` already exists under the confirmed account, configure the same fields
-under that project's Publishing settings instead. Do not attempt an upload to
-establish ownership without release approval.
-[PyPI pending-publisher documentation](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+## Manual workflows and approval boundary
 
-The publishing job already requests `id-token: write` and selects the exact
-environment from its `target` input. TestPyPI uses
-`https://test.pypi.org/legacy/`; PyPI uses the action's default endpoint. No index
-username, password or long-lived API token belongs in the workflow. Register each
-index separately and retain 2FA and account recovery controls.
-[PyPI OIDC workflow documentation](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
+`pages.yml` deploys the static site only when explicitly dispatched with
+`approval=publish-documentation`. Its `github-pages` environment requires owner
+review and is restricted to main. No package-index action is part of Pages.
 
-## Workflow activation
+`publish-package.yml` defaults to **build only**. Supply the full reviewed
+`source_sha`, `target=testpypi` and `approval=build-0.1.0`, with `publish=false`.
+All release/data/test/documentation gates still run. Two normalized builds must
+agree byte for byte. A build-only run uploads neither distribution artifacts
+nor packages and skips the publishing job.
 
-The three templates in .github/release-templates are inactive. Before copying them
-into workflows, approve the operation and configure protected environments
-`wdi-release`, `github-pages`, `testpypi` and `pypi` with required reviewers and the
-approved release branch. The package template uses OIDC trusted publishing, separate
-build/publish jobs and commit-pinned external actions. Register the exact owner,
-repository, workflow filename and environment with each package index. Enable 2FA
-on the owning accounts and confirm their actual login identities. The package
-publication gate fails while the installed catalog has no approved WDI asset pins.
-[PyPI trusted publishing](https://docs.pypi.org/trusted-publishers/)
+Only after separate upload approval may a run use `publish=true` and
+`approval=publish-testpypi-0.1.0` or `approval=publish-pypi-0.1.0`, matching the
+selected target. It must also supply the individually approved
+`wheel_sha256` and `sdist_sha256`. A mismatch stops before upload.
+The explicit source commit must be a main-branch ancestor, so later report-only
+commits cannot silently change the approved source or archive timestamp.
 
-Check the repository plan before claiming protection is enabled. GitHub Free
-supports environments in public repositories; private-repository environments
-require an eligible paid plan. Required reviewers have additional plan/visibility
-restrictions. Keep the repository private and the publishing workflow inactive
-until an approved configuration can enforce the reviewed release controls. Do not
-make the repository public or remove the environment binding to work around this.
-[GitHub environment availability](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+The `testpypi` and `pypi` GitHub environments require owner review and main-branch
+deployment policies. The sole maintainer can review their own run; this is not
+independent two-person approval. OIDC `id-token: write` belongs only to the
+publishing job, after environment review. Index usernames, passwords and long-lived
+API tokens are unnecessary in workflows. TestPyPI uses
+`https://test.pypi.org/legacy/`; production uses the action's PyPI default.
+[OIDC requirements](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
 
-GitHub Pages requires its publishing source and protected deployment environment
-to be configured after approval. Its template only builds and deploys the static
-site. The local configuration preserves the confirmed /UGData/ subpath and the
-bundled theme. [Pages workflow requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+## Verification, contacts and rollback
 
-## Outstanding approvals and rollback
+The Phase 7 report records exact source commits, hosted environments, distribution
+hashes and remaining approvals. Preserve compatible trusted wheels with historical
+archives. The data catalog remains frozen at 29 records.
+New commits use Ntale Kasim and the confirmed GitHub no-reply address; legitimate
+earlier checkpoint authors remain intact.
 
-The conduct contact is [kasimntale2@gmail.com](mailto:kasimntale2@gmail.com).
-The user authorized a history-preserving push to the private repository and hosted
-CI execution. Public visibility, packages, dataset assets, Pages and publisher
-registration remain outside that approval. Enable and verify
-GitHub Private Vulnerability Reporting after the authorized repository/publicity
-steps. Public profile or project HTTP responses cannot verify PyPI/TestPyPI account
-ownership or guarantee name registration eligibility.
+Report conduct concerns to [kasimntale2@gmail.com](mailto:kasimntale2@gmail.com).
+[Private Vulnerability Reporting](https://github.com/kasimntale/UGData/security/advisories/new)
+is enabled. Avoid disclosing security problems or restricted data in public issues.
 
-Approve source push/visibility and hosted CI first. Review actual Windows, Ubuntu
-and native macOS results. Authorize the WDI-only asset next and verify real public
-recovery. Approve Pages deployment, TestPyPI registration/upload and PyPI
-registration/upload separately after their prerequisites pass. A final package
-rebuilt after the real asset pin will have new hashes and requires review.
-
-If retrieval or release verification fails, pause the remaining operations. Preserve
-reviewed bytes, existing asset IDs, hashes and release metadata. Correct access or
-configuration using a reviewed change. Do not replace historical source pins to
-match unexpected content. A published defective package may need yanking and a
-new corrective release. An exposed credential requires revocation and incident
-response before history remediation. Preserve legitimate attribution when deciding
-whether to retain checkpoint history or publish a reviewed clean export.
+If retrieval or verification fails, stop publication and preserve logs, asset IDs,
+reviewed bytes and digests. Never change a checksum to accept unexpected content.
+Published immutable assets cannot be edited as a repair. Correct a mistaken pin
+through reviewed software, with a new release if the package was already uploaded.
+TestPyPI and PyPI versions cannot be overwritten; a defective public package may
+require yanking and a corrective version. Revoke exposed credentials before
+history remediation. Keep the additional spending cap at USD 0.00.

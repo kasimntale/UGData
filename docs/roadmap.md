@@ -9,9 +9,11 @@ API-reference rendering differences were fixed without changing runtime APIs or
 dataset pins. [Phase 7 evidence](https://github.com/kasimntale/UGData/blob/main/PHASE7_REPORT.md)
 records failures, fixes and actual environments.
 
-Public release still needs separately approved WDI-only asset publication, its
-trusted pin and empty-cache public recovery, security/publisher setup, and explicit
-documentation/package publication approvals. The catalog remains frozen at 29
+The authorized public stage published the attributed WDI-only archive, retained
+its reviewed digest, installed the real asset pin and verified anonymous recovery.
+Source is public and Private Vulnerability Reporting is enabled. Documentation
+deployment and final build acceptance are recorded in the Phase 7 report.
+Package-index publisher setup and explicit upload approval remain pending. The catalog remains frozen at 29
 records. Earlier review priorities below describe their phase's status; current
 platform evidence is recorded above.
 

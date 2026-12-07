@@ -38,8 +38,8 @@ Native inspection identified seven GDAL version-range advisory matches. The affe
 
 | Class | Decision |
 | --- | --- |
-| Blocks default public historical WDI recovery | Authorize and publish the attributed WDI-only archive, review its immutable asset identity and digest, ship the trusted pin and retrieve independently from an empty installation. |
+| Public historical WDI recovery verified in Phase 7 | The attributed immutable WDI-only archive is published as asset 845550762, with the reviewed SHA-256 and exact membership pinned. Anonymous empty-cache recovery and 26-release offline loading passed. Package-index publication remains separately gated. |
 | Platform matrix verified in Phase 7 | Hosted Windows, Ubuntu and native Apple Silicon macOS base/GIS jobs passed on Python 3.10–3.15, along with packaging and strict documentation. See the Phase 7 report for exact versions, skips and corrected generator defects. Older macOS targets and Intel Macs remain unverified. |
 | Acceptable beta limits with disclosure | Direct-source dependence for UBOS and the two geographic releases, compatible trusted wheels for archived records, shared filesystem and two-file export limits, partial native dependency inventory. |
 | Deferred | Independent signed catalog distribution, UBOS district/census crosswalk, official land-area denominator, real choropleths and densities. |
-| Requires separate authorization | Private source pushes and hosted tests were authorized in Phase 7. Public visibility, release asset uploads, Pages, publisher registration and package publication still require separate approval. |
+| Requires separate authorization | Source visibility, the reviewed WDI data release and Pages were authorized in Phase 7. Package-index publisher registration and TestPyPI/PyPI uploads remain separately gated. UBOS and geographic raw-data mirroring remain excluded. |

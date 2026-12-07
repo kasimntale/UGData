@@ -59,4 +59,11 @@ The MIT license covers UGData software. The catalog links each WDI series to its
 | Authorized immutable publisher file | Prefer a version-specific official URL when the publisher commits to retention. Pin the digest and preserve attribution. The two registered source types currently expose mutable responses. |
 | Live publisher retrieval | Lightweight initial install, requires publisher availability and exact pinned bytes. A changed response is a candidate for a newly reviewed version. To reproduce a historical release after revision, recover a verified local or authorized archived copy. |
 
-Use the WDI-only asset as the first distribution route when publication is authorized. Choose the individually approved WDI IDs explicitly when calling `backup`. The UBOS raw object is 2,419,054 bytes and follows the direct-source policy above. Spatial acquisition uses a separate allow-listed geoBoundaries snapshot endpoint. Its content-addressed URL and verified digest support local retention. Long-term publisher availability remains outside UGData's control.
+The [WDI-only immutable release](https://github.com/kasimntale/UGData/releases/tag/data-wdi-2026-12-07)
+is now the registered public recovery route. Its ZIP is 526,360 bytes, with SHA-256
+`1bf00ede24fe960392eceecfe47d7a95ffc4dcdaca78492804a38d4776803c75`
+and numeric asset identity 845550762. Choose the individually reviewed WDI IDs
+explicitly when calling `backup`. The UBOS raw object is 2,419,054 bytes and follows
+the direct-source policy above. Spatial acquisition uses a separate allow-listed
+geoBoundaries snapshot endpoint. Its content-addressed URL and verified digest
+support private retention. No UBOS or geographic raw data is in the public archive.

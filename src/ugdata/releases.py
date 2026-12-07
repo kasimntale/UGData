@@ -47,9 +47,43 @@ class ReleaseAsset:
             raise MetadataError("A public archive needs distinct reviewed release identities")
 
 
-# Populate in a software release only after rights review and authorized publication.
+# Published immutable WDI-only release, independently verified without authentication.
+# Dataset identities and this digest were reviewed locally before publication.
 # No network manifest, user URL or mutable latest-release lookup establishes trust.
-REVIEWED_ASSETS: tuple[ReleaseAsset, ...] = ()
+REVIEWED_ASSETS: tuple[ReleaseAsset, ...] = (
+    ReleaseAsset(
+        "https://api.github.com/repos/kasimntale/UGData/releases/assets/845550762",
+        "1bf00ede24fe960392eceecfe47d7a95ffc4dcdaca78492804a38d4776803c75",
+        (
+            ("agriculture.cereal_yield", "2026-12-03.cb13a546"),
+            ("agriculture.land", "2026-12-03.3297541d"),
+            ("economy.agriculture_share", "2026-12-03.eedf4311"),
+            ("economy.gdp", "2026-12-03.5b41f5ff"),
+            ("economy.gdp_growth", "2026-12-03.0de3adef"),
+            ("economy.gdp_per_capita", "2026-12-03.064f71ac"),
+            ("economy.inflation", "2026-12-03.cdc2b666"),
+            ("economy.unemployment", "2026-12-03.10278afc"),
+            ("education.expenditure", "2026-12-03.490b5978"),
+            ("education.literacy", "2026-12-03.b1d86d43"),
+            ("education.primary_enrolment", "2026-12-03.9a67035a"),
+            ("education.secondary_enrolment", "2026-12-03.e0db3cfe"),
+            ("health.expenditure", "2026-12-03.8e861885"),
+            ("health.infant_mortality", "2026-12-03.a3ef1fc0"),
+            ("health.life_expectancy", "2026-12-03.6efd92c0"),
+            ("health.under_five_mortality", "2026-12-03.61415e0a"),
+            ("infrastructure.drinking_water", "2026-12-03.9b520d4a"),
+            ("infrastructure.electricity_access", "2026-12-03.2a925217"),
+            ("population.female", "2026-12-03.b65a68de"),
+            ("population.fertility", "2026-12-03.7ace6f00"),
+            ("population.growth", "2026-12-03.4d1719f6"),
+            ("population.national", "2026-12-03.e08eca29"),
+            ("population.rural", "2026-12-03.c481111e"),
+            ("population.urban", "2026-12-03.e1f42ec5"),
+            ("technology.internet_usage", "2026-12-03.2fe19c0e"),
+            ("technology.mobile_subscriptions", "2026-12-03.d3776952"),
+        ),
+    ),
+)
 
 
 def public_asset(record: DatasetMetadata) -> ReleaseAsset | None:

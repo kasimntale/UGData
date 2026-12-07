@@ -2,14 +2,19 @@
 
 ## 1. Executive summary
 
-UGData 0.1.0 is staged for release review. The recommendation is **NO-GO for
-public package publication** until actual public WDI asset recovery, publisher
-setup, security reporting and final approval gates complete. The authorized hosted
-matrix has now passed all 40 jobs after the focused documentation fixes below.
-All locally prepared release materials retain the 29 reviewed dataset records.
-Publication templates remain inactive outside the workflows directory.
+UGData 0.1.0 is undergoing the explicitly authorized public distribution stage.
+The repository and approved WDI-only archive are public; Private Vulnerability
+Reporting is enabled. Anonymous recovery verified all 26 WDI releases and 1,716
+rows. Package-index publication remains **NO-GO pending separate approval** and
+account-owner Trusted Publisher setup. All 29 dataset records retain their pins.
+Final public-stage verification and distribution hashes are recorded in the final
+appendix; earlier sections describe the preceding local/private preparation.
 
-## 2. Completed work
+Pages and package workflows are now active but manual-only. Package publishing
+defaults to false and requires explicit source and artifact-digest inputs plus
+protected-environment approval. No TestPyPI or PyPI upload has been authorized.
+
+## 2. Completed work (initial local/private preparation)
 
 Reproduced the Phase 6 baseline, compared production modules and reviewed metadata
 against checkpoint 1c00c8ecc2bc1e10d25c3f6a326fdd84938567b8, reviewed Git-visible
@@ -43,7 +48,9 @@ in the reviewed source commit recorded below.
 
 ## 4. Dataset integrity verification
 
-The production-source and manifest diff against the Phase 5 checkpoint is empty.
+During initial preparation, the production-source and manifest diff against the
+Phase 5 checkpoint was empty. The authorized public stage adds only the actual
+reviewed GitHub asset pin to releases.py; dataset manifests remain unchanged.
 The inventory remains 26 WDI indicators, one UBOS projections table and two 2017
 spatial layers. Statistical sources retain 14,352 rows, 13,934 populated values and
 418 preserved nulls. Spatial sources retain five original features.

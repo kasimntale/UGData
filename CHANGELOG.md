@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.0 (staged locally, unpublished)
+## 0.1.0 (package-index publication pending)
+
+- Published the attributed 26-release WDI archive as an immutable GitHub data release
+  and pinned its reviewed digest and actual asset identity. UBOS and geographic
+  raw data remain outside public mirroring.
+- Enabled Private Vulnerability Reporting and prepared protected, manual publishing
+  workflows with reviewed source and artifact-hash gates. No index upload is automatic.
 
 - Prepared release verification, WDI-only archive notices and manual publication workflow templates.
 - Preserved all 29 reviewed releases and backward-compatible runtime interfaces.

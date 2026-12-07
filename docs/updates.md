@@ -18,7 +18,7 @@ frame = ug.load(dataset, version=release.version, offline=True)
 
 | Fresh-install source | Current availability |
 | --- | --- |
-| 26 WDI releases | Direct World Bank retrieval succeeds while the publisher supplies the reviewed bytes. A public WDI recovery asset awaits publication and registration. |
+| 26 WDI releases | Pinned public GitHub asset 845550762, verified against its reviewed digest and exact release membership. No account or token is required. Explicit publisher-adapter overrides remain available for source checks. |
 | UBOS projections | Direct UBOS retrieval or a privately retained verified copy. Permission for a public full-data mirror remains outstanding. |
 | Two 2017 geoBoundaries releases | Direct version-specific source URLs or private recovery. Availability depends on the host retaining the files. |
 

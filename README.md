@@ -4,11 +4,13 @@ UGData provides reviewed Ugandan statistics and historical boundaries through Py
 It helps researchers, analysts and developers retain source definitions, missing
 values, versions and attribution while working with ordinary pandas tables.
 
-Version 0.1.0 is staged locally for release review and remains unpublished.
+Version 0.1.0 is prepared for package-index review. Source code and the reviewed
+WDI snapshot archive are public; TestPyPI and PyPI package uploads remain pending.
 Lead author and maintainer Ntale Kasim maintains UGData independently. Its 29 datasets include 27 statistical
 tables with 14,352 source rows, 13,934 populated values and 418 preserved nulls,
-plus five features in two historical geographic layers. UGData is independently
-maintained. Publisher credits identify original data sources.
+plus five features in two historical geographic layers. UGData is not officially
+affiliated with the Ugandan government, UBOS or the World Bank. Publisher credits
+identify original data sources.
 
 ## Install locally
 
@@ -55,9 +57,10 @@ official land-area denominator. [Geospatial guide](https://kasimntale.github.io/
 
 Explicit versions and SHA-256 checks bind observations to reviewed releases.
 `ug.load(r.id, version=r.version, offline=True)` loads verified local bytes. New
-installations currently require exact publisher responses or a compatible private
-backup. Public WDI archive retrieval has passed local simulation and awaits an
-authorized asset and trusted pin. check_updates inspects installed reviewed choices.
+installations recover the 26 reviewed WDI releases from an attributed,
+[immutable GitHub archive](https://github.com/kasimntale/UGData/releases/tag/data-wdi-2026-12-07),
+verified against the installed asset identity and digest. UBOS and geographic raw
+data use their publisher endpoints or a compatible private backup. check_updates inspects installed reviewed choices.
 update materializes a selected reviewed version. [Versions](https://kasimntale.github.io/UGData/updates.html)
 · [Offline recovery](https://kasimntale.github.io/UGData/offline.html) · [Exports](https://kasimntale.github.io/UGData/exports.html)
 

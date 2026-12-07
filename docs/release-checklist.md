@@ -23,10 +23,11 @@ All external steps require explicit authorization. Keep the Phase 5 private simu
 
 If asset retrieval fails, pause publication and record the HTTP status, selected identity and expected digest. Preserve the local reviewed artifact and manifest. Check access, immutable asset identity and provider notices. Never substitute a new checksum just to match an unexpected download. An incorrect trusted pin needs a reviewed software correction. If a package is already public, follow repository incident procedures, communicate affected versions and consider yanking the defective version while retaining historical evidence. Do not delete reproducibility material as routine cleanup. Retest from empty directories before resuming.
 
-The public asset inventory is empty. Ntale Kasim confirmed kasimntale/UGData and
-the intended documentation URL. The connected account and private repository have
-been verified. The conduct email is kasimntale2@gmail.com. Enabled security reporting, public asset and
-publisher registration and package ownership still need completion. Individual
+The source repository is public and Private Vulnerability Reporting is enabled.
+The immutable WDI-only data release is published; its real ZIP asset ID is 845550762
+with the reviewed digest pinned in the client. Anonymous empty-cache recovery and
+offline counts passed. The conduct email is kasimntale2@gmail.com. Package-index
+publisher registration, package ownership and upload approval remain pending. Individual
 accounts are user-confirmed as PyPI `kasim256` and TestPyPI `kcm256`; their exact
 [Trusted Publisher settings](public-release.md#trusted-publisher-settings) are
 documented separately. Account creation does not establish package ownership or

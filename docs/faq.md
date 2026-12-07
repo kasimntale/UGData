@@ -2,7 +2,9 @@
 
 ## Does the package contain all data?
 
-It contains reviewed metadata. Raw bytes come from exact publisher responses or verified recovery material. The public WDI asset awaits authorization.
+It contains reviewed metadata. The 26 WDI releases can be recovered from the pinned,
+attributed public archive. UBOS and geographic raw bytes come from their publishers
+or verified private recovery material; they are not included in that archive.
 
 ## Is UGData an official government product?
 
