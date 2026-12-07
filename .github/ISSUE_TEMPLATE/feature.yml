@@ -1,0 +1,9 @@
+name: Feature request
+description: Explain a concrete research workflow and its requirements.
+body:
+  - type: textarea
+    attributes:
+      label: Workflow and proposed behavior
+      description: Explain who needs this, current limitations, compatibility and alternatives.
+    validations:
+      required: true

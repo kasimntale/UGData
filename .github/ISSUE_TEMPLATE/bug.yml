@@ -1,0 +1,9 @@
+name: Bug report
+description: Report a reproducible software defect using synthetic data.
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction and expected result
+      description: Include a minimal synthetic example, traceback, package/Python/OS versions and dataset ID/version. Exclude credentials, private archives and restricted observations.
+    validations:
+      required: true

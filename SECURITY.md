@@ -4,7 +4,11 @@ UGData is in pre-release development. Security fixes currently target the develo
 
 ## Reporting a concern
 
-Use the project's private vulnerability reporting channel when the public repository enables it. During local development, contact the maintainer through the private channel used to share the checkout. Include the affected version, platform, observed behavior and a minimal synthetic example. Omit credentials, private datasets and personal information. A public reporting address has yet to be designated.
+Lead maintainer Ntale Kasim intends to use GitHub Private Vulnerability Reporting
+for kasimntale/UGData. Enable and verify that route after repository creation and
+before publication. During local review, use the established private project
+communication route. Include the version, platform, observed behavior and a minimal
+synthetic example. Omit credentials, private datasets and personal information.
 
 ## Trust assumptions
 

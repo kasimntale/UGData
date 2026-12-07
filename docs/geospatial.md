@@ -53,7 +53,7 @@ plt.show()
 
 All real boundary/statistical pairs in this release lack sufficient evidence. A real call raises `ug.GeoJoinError`. Inspect `error.report` for the input identifiers, duplicates and match count. With an eligible crosswalk, strict mode requires every input row to match. `strict=False` keeps every row with `join_status` equal to `matched`, `boundary_only` or `statistics_only`. Ambiguity always raises. UGData does not apportion populations across boundaries.
 
-The executable synthetic example constructs its polygons, releases, persons and crosswalk together. Run `python examples/synthetic_choropleth.py` with Matplotlib installed. The example prints and plots `population_density = population / area_km2` in persons per square kilometre. The helper requires a fully matched population result, retains missing population, and carries the source releases, filters, units and method. A census count and a projection retain their distinct provenance. [Synthetic example](../examples/synthetic_choropleth.py)
+The executable examples/synthetic_choropleth.py in the source checkout constructs its polygons, releases, persons and crosswalk together. Run it with Matplotlib installed. The example prints and plots `population_density = population / area_km2` in persons per square kilometre. The helper requires a fully matched population result, preserves missing population, and carries releases, filters, units and method. Census counts and projections retain their distinct provenance. [Research tutorials](tutorials.md)
 
 ## Export or work offline
 

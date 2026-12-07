@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: Please cite UGData software and separately cite the original dataset providers recorded in each release.
+type: software
+title: UGData
+authors:
+  - name: Ntale Kasim
+    website: https://github.com/kasimntale
+repository-code: https://github.com/kasimntale/UGData
+url: https://kasimntale.github.io/UGData/
+version: 0.1.0
+license: MIT
+abstract: A Python interface for reviewed Ugandan aggregate statistics and historical geographic boundaries with pinned versions and provenance.

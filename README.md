@@ -1,73 +1,74 @@
 # UGData
 
-Version 0.1.0.dev5 includes a historical national outline and four regional polygons for Uganda. Install `python -m pip install ".[geo]"` from this checkout, then use `ug.load_geo("geography.regions")`. The 2017 outlines have materially different coverage from the 2020 humanitarian boundary. A population-density map requires a verified geographic correspondence. [Geospatial guide and examples](docs/geospatial.md)
+UGData provides reviewed Ugandan statistics and historical boundaries through Python.
+It helps researchers, analysts and developers retain source definitions, missing
+values, versions and attribution while working with ordinary pandas tables.
 
-UGData provides reproducible access to public Ugandan aggregate statistics. The catalog includes 26 national World Development Indicators (WDI) and one Uganda Bureau of Statistics (UBOS) population projections table. Discover releases offline, download their verified source bytes or load typed pandas DataFrames.
+Version 0.1.0 is staged locally for release review and remains unpublished.
+Lead author and maintainer Ntale Kasim maintains UGData independently. Its 29 datasets include 27 statistical
+tables with 14,352 source rows, 13,934 populated values and 418 preserved nulls,
+plus five features in two historical geographic layers. UGData is independently
+maintained. Publisher credits identify original data sources.
 
-## Install and explore
+## Install locally
 
-From this checkout, use Python 3.10 or newer in a virtual environment and run `python -m pip install -e .`. Pandas is the core table dependency. For development install `python -m pip install -e ".[dev]"`.
+Use Python 3.10+. Create a virtual environment from the checkout with
+`python -m venv .venv`. On Windows run `.\.venv\Scripts\python.exe -m pip install .`.
+On macOS/Linux use `.venv/bin/python -m pip install .`. Use that interpreter for
+subsequent commands. A supplied local wheel can replace `.`. Select `".[geo]"`
+from the checkout for optional GIS. Public PyPI installation requires approved
+registration and publication. [Installation guide](https://kasimntale.github.io/UGData/installation.html)
 
-```python
-import ugdata as ug
-
-records = ug.list_datasets()
-economy = ug.list_datasets(category="economy", publisher="The World Bank")
-matches = ug.search("fertility")
-meta = ug.info("economy.gdp")
-print(meta.unit, meta.coverage, meta.snapshot.attribution, meta.license_evidence)
-
-comparison = ug.combine(
-    ["population.national", "economy.gdp", "economy.inflation"],
-    start_year=2000,
-    end_year=2025,
-)
-print(comparison.tail())
-print(comparison.attrs["units"])
-
-city = ug.load(
-    "population.projections", area_type="city", area="Kampala Capital City", year=2030, sex="female"
-)
-print(city[["area", "year", "sex", "population"]])
-print(ug.quality_report("education.literacy").to_dict())
-```
-
-For a historical trend plot, install the optional plotting backend with `python -m pip install matplotlib`, then run:
-
-```python
-import matplotlib.pyplot as plt
-import ugdata as ug
-
-ug.load("economy.gdp_per_capita").plot(x="year", y="value", ylabel="Current US$ per person")
-plt.show()
-```
-
-## Versions, storage and offline use
+## Start with metadata
 
 ```python
 import ugdata as ug
 
-dataset = "population.national"
-print(ug.versions(dataset))
-print(ug.check_updates(dataset))
-release = ug.info(dataset).version
-path = ug.download(dataset, version=release)
-frame = ug.load(dataset, version=release, offline=True)
-print(path, frame.attrs["dataset"].snapshot.retrieved_at)
+print([r.id for r in ug.search("population")])
+r = ug.info("population.national")
+print(r.unit, r.version, r.retrieval.sha256)
+population = ug.load(r.id, start_year=2000, end_year=2025)
+print(population.tail())
+economy = ug.combine(["economy.gdp", "economy.inflation"], how="outer", start_year=2000)
+print(economy.attrs["units"])
 ```
 
-UGData checks SHA-256 on every cache hit and before writing an artifact obtained from a local archive or publisher. Choose the working cache via `cache_dir=`, `UGDATA_CACHE_DIR`, or the platform default. The independent private archive defaults to `~/.ugdata/snapshots`. Set `UGDATA_SNAPSHOT_DIR` to a restored backup directory containing files named by their full digest. An offline load can populate a fresh working cache from that archive. Ordinary downloads populate the working cache. Back up the digest-named bytes before clearing it if a maintainer archive is unavailable.
+Categories cover population, economy, education, health, agriculture, technology,
+infrastructure and historical geography. Capabilities include source quality checks,
+inclusive filtering, compatible comparisons, safeguarded projection aggregation,
+verified cache recovery and exports with provenance. [Catalog](https://kasimntale.github.io/UGData/catalog.html)
+· [Quickstart](https://kasimntale.github.io/UGData/quickstart.html) · [Tutorials](https://kasimntale.github.io/UGData/tutorials.html)
 
-The package ships reviewed manifests. Public sources may revise the response behind a URL. Once changed, a historical release requires its original bytes. `ChecksumError` signals changed or damaged bytes, `OfflineError` a missing offline object and `DatasetNotFoundError` an unknown version. See [snapshot recovery](docs/architecture.md).
+## Historical geography
 
-## Interpreting and crediting the data
+```python
+regions = ug.load_geo("geography.regions")
+print(regions.crs)
+print(ug.area_km2(regions))
+```
 
-Identifiers use a subject followed by a measure, for example `economy.gdp_per_capita`. WDI tables use `country_code`, `country_name`, `year` and nullable `value`. The original population API retains its nullable integer `population` column. Missing values and years retain their source meaning. UBOS supplies named geographic areas and sex-disaggregated projections. Districts, cities and subregions overlap with higher-level totals. The 2024 census enumeration, WDI midyear estimates and UBOS midyear projections are different measures.
+The optional GIS stack loads third-party 2017 polygons. Current district/city polygons
+and real population-density maps remain unsupported. Polygon surfaces establish no
+official land-area denominator. [Geospatial guide](https://kasimntale.github.io/UGData/geospatial.html)
 
-Each WDI series has indicator-specific CC BY 4.0 evidence, subject to World Bank dataset terms. Cite the World Bank, indicator and listed providers, including ITU for the two telecommunications measures. Identify transformations. UBOS has its own reproduction conditions. Cite UBOS, link to the figures in context and identify processing. Its terms require written permission for commercial onward supply of full publications. The MIT license covers the code. [Catalog and individual evidence](docs/catalog.md) · [World Bank terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets) · [UBOS usage guidelines](https://www.ubos.org/about-us/guidelines-on-usage-and-reproduction-of-data/)
+## Reproduce an analysis
 
-See the [architecture](docs/architecture.md), [contributor workflow](CONTRIBUTING.md), [source research](docs/ubos.md), [roadmap](docs/roadmap.md), [security policy](SECURITY.md) and [changelog](CHANGELOG.md).
+Explicit versions and SHA-256 checks bind observations to reviewed releases.
+`ug.load(r.id, version=r.version, offline=True)` loads verified local bytes. New
+installations currently require exact publisher responses or a compatible private
+backup. Public WDI archive retrieval has passed local simulation and awaits an
+authorized asset and trusted pin. check_updates inspects installed reviewed choices.
+update materializes a selected reviewed version. [Versions](https://kasimntale.github.io/UGData/updates.html)
+· [Offline recovery](https://kasimntale.github.io/UGData/offline.html) · [Exports](https://kasimntale.github.io/UGData/exports.html)
 
-For inclusive filters, comparison keys, release provenance and aggregate formulas, see the [research examples](docs/analysis.md). The [quality guide](docs/quality.md) describes the findings returned by `validate` and `quality_report`.
+Source estimates, gross enrolment, modelled unemployment and projections retain
+their distinct definitions and nulls. Cite original providers alongside UGData.
+MIT licenses the software. World Bank terms and CC BY 4.0, UBOS reproduction
+conditions and ODbL geographic terms apply to their respective data.
+[Licensing and citation](https://kasimntale.github.io/UGData/licensing.html)
 
-On a fresh installation the 29 releases currently depend on exact bytes at their source URLs or a compatible local backup. The WDI public archive client is implemented and tested locally. A public asset still requires authorization, publication and a trusted catalog pin. For local recovery, use `ug.cache_report()` to inspect both stores and `ug.recover_cache(dataset)` to restore a damaged working copy. [Update policy](docs/updates.md) · [Cache management](docs/cache.md) · [Portable backup and rights](docs/snapshots.md) · [Export and provenance](docs/exports.md)
+Runtime verification covers Windows and Ubuntu WSL. Native macOS and hosted CI
+remain unverified. Contributors can install `".[dev,docs]"`, run
+`python -m pytest` and build the site with `python -m mkdocs build --strict`.
+See [contributing](https://kasimntale.github.io/UGData/contributing.html), [security](https://kasimntale.github.io/UGData/security.html),
+[limitations](https://kasimntale.github.io/UGData/limitations.html) and the [changelog](https://kasimntale.github.io/UGData/changelog.html).

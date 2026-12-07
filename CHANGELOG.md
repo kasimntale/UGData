@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0 (staged locally, unpublished)
+
+- Prepared release verification, WDI-only archive notices and manual publication workflow templates.
+- Preserved all 29 reviewed releases and backward-compatible runtime interfaces.
+- Public release remains subject to identity, platform, security-contact and actual historical-recovery approval gates.
+
+## 0.1.0.dev6 (local documentation review)
+
+- Added a strict MkDocs site, generated reviewed catalog and API contracts, tutorials and cleared notebooks.
+- Prepared community templates, software citation metadata and a staged publication checklist.
+- Retained the frozen catalog and kept public historical recovery pending authorization and trusted asset registration.
+
 ## 0.1.0.dev5 (local release review)
 
 - Added explicit reviewed-version discovery and installation, cache inspection, selected removal and verified local recovery.

@@ -10,10 +10,12 @@ import ugdata as ug
 
 
 @pytest.mark.live
-def test_live_population(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_live_population(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, publisher_adapters
+) -> None:
     monkeypatch.setenv("UGDATA_SNAPSHOT_DIR", str(tmp_path / "empty-archive"))
     record = ug.info("population.national")
-    raw = ug.download(record.id, record.version, cache_dir=tmp_path)
+    raw = ug.download(record.id, record.version, cache_dir=tmp_path, adapters=publisher_adapters)
     meta, rows = json.loads(raw.read_bytes())
     frame = ug.load(record.id, record.version, cache_dir=tmp_path, offline=True)
     assert len(frame) == meta["total"] == len(rows)

@@ -15,9 +15,9 @@ import ugdata as ug
     [r for r in ug.list_datasets() if r.id != "population.national" and r.spatial is None],
     ids=lambda r: r.id,
 )
-def test_live_snapshot(record, tmp_path, monkeypatch):
+def test_live_snapshot(record, tmp_path, monkeypatch, publisher_adapters):
     monkeypatch.setenv("UGDATA_SNAPSHOT_DIR", str(tmp_path / "empty-archive"))
-    path = ug.download(record.id, record.version, cache_dir=tmp_path)
+    path = ug.download(record.id, record.version, cache_dir=tmp_path, adapters=publisher_adapters)
     frame = ug.load(record.id, record.version, cache_dir=tmp_path, offline=True)
     assert list(frame.columns) == [f.name for f in record.schema]
     if record.format == "ubos-projections-v1":

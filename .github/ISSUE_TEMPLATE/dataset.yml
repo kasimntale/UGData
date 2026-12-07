@@ -1,0 +1,9 @@
+name: Dataset proposal
+description: Supply verifiable source, schema and rights evidence.
+body:
+  - type: textarea
+    attributes:
+      label: Source evidence
+      description: Include publisher URL, original providers, geographic/time definitions, schema, nulls, licensing evidence, proposed uses and source limitations. Avoid uploading raw restricted data.
+    validations:
+      required: true

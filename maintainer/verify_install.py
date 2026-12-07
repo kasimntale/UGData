@@ -59,7 +59,12 @@ def inspect_packages():
         ), f"Potential credential in {name}"
 
     for extension in ("tar.gz", "whl"):
-        (path,) = Path("dist").glob(f"ugdata-{ug.__version__}*.{extension}")
+        pattern = (
+            f"ugdata-{ug.__version__}-*.whl"
+            if extension == "whl"
+            else f"ugdata-{ug.__version__}.tar.gz"
+        )
+        (path,) = Path("dist").glob(pattern)
         if extension == "whl":
             with zipfile.ZipFile(path) as wheel:
                 names = wheel.namelist()

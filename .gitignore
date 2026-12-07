@@ -15,4 +15,5 @@ htmlcov/
 *.key
 .work/
 .DS_Store
+site/
 Thumbs.db

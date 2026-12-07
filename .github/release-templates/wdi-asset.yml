@@ -1,0 +1,82 @@
+# Inactive template. Stage a draft only after source, rights and upload approval.
+name: Stage approved WDI archive
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing approved data-release tag
+        required: true
+      sha256:
+        description: Archive SHA-256 from the local reviewed preparation
+        required: true
+      approval:
+        description: Enter stage-wdi-only
+        required: true
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m venv .work/data-env
+      - run: .work/data-env/bin/python -m pip install .
+      - name: Fetch exact reviewed WDI bytes
+        env:
+          RELEASE_APPROVAL: ${{ inputs.approval }}
+          EXPECTED_SHA256: ${{ inputs.sha256 }}
+          UGDATA_SNAPSHOT_DIR: .work/empty-retained
+        run: |
+          .work/data-env/bin/python - <<'PY'
+          import os, re, ugdata as ug
+          assert os.environ['RELEASE_APPROVAL'] == 'stage-wdi-only'
+          assert re.fullmatch('[0-9a-f]{64}', os.environ['EXPECTED_SHA256'])
+          for r in ug.list_datasets():
+              if r.retrieval.adapter == 'wdi':
+                  ug.download(r.id, r.version, cache_dir='.work/wdi-cache')
+          PY
+      - run: .work/data-env/bin/python -m maintainer.release_data prepare --source-dir .work/wdi-cache --output .work/wdi-release
+      - name: Authenticate locally reviewed archive identity
+        env:
+          EXPECTED_SHA256: ${{ inputs.sha256 }}
+        run: |
+          .work/data-env/bin/python - <<'PY'
+          import hashlib, os, pathlib
+          raw = pathlib.Path('.work/wdi-release/ugdata-wdi-reviewed.zip').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == os.environ['EXPECTED_SHA256']
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reviewed-wdi-only
+          path: .work/wdi-release/
+          retention-days: 7
+  stage-draft:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: wdi-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: reviewed-wdi-only
+          path: wdi-release/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WDI_TAG: ${{ inputs.tag }}
+          EXPECTED_SHA256: ${{ inputs.sha256 }}
+        run: |
+          python - <<'PY'
+          import hashlib, os, pathlib, re
+          assert re.fullmatch('[A-Za-z0-9][A-Za-z0-9._/-]*', os.environ['WDI_TAG'])
+          raw = pathlib.Path('wdi-release/ugdata-wdi-reviewed.zip').read_bytes()
+          assert hashlib.sha256(raw).hexdigest() == os.environ['EXPECTED_SHA256']
+          PY
+          gh release create "$WDI_TAG" --verify-tag --draft --title "$WDI_TAG" --notes-file wdi-release/NOTICE.md
+          gh release upload "$WDI_TAG" wdi-release/ugdata-wdi-reviewed.zip wdi-release/NOTICE.md wdi-release/RELEASE.json

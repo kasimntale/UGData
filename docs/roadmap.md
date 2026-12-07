@@ -1,5 +1,13 @@
 # Development roadmap
 
+## Phase 6 review
+
+The documentation site and executable research workflows prepare external onboarding.
+Phase 7 should confirm public identity and reporting contacts, authorize repository
+publication, run hosted and native macOS checks, publish and pin the approved WDI
+asset, verify empty-cache public recovery, then authorize documentation and package
+publication. Follow the [release checklist](release-checklist.md).
+
 Phase 0 established the package and cache. Phase 1 added the World Bank population release and the pandas API. Phase 2 expanded the reviewed catalog, implemented local snapshot recovery and added a maintainer acquisition and update workflow.
 
 ## Phase 5 review

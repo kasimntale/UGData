@@ -1,0 +1,9 @@
+name: Documentation improvement
+description: Identify an unclear instruction or reproducible example failure.
+body:
+  - type: textarea
+    attributes:
+      label: Page and improvement
+      description: Give the page, command, environment and expected explanation. Include safe reproduction details.
+    validations:
+      required: true

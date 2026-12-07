@@ -1,0 +1,60 @@
+site_name: UGData
+site_url: https://kasimntale.github.io/UGData/
+repo_url: https://github.com/kasimntale/UGData
+repo_name: kasimntale/UGData
+edit_uri: edit/main/docs/
+site_description: Reviewed Ugandan statistics and historical boundaries for Python research
+use_directory_urls: false
+theme:
+  name: mkdocs
+  highlightjs: false
+extra_css:
+  - stylesheets/site.css
+plugins:
+  - search
+hooks:
+  - maintainer/docs_hook.py
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+validation:
+  nav:
+    omitted_files: ignore
+  links:
+    not_found: warn
+    unrecognized_links: warn
+    anchors: warn
+nav:
+  - Home: index.md
+  - Getting started:
+      - Overview: getting-started.md
+      - Installation: installation.md
+      - Quickstart: quickstart.md
+  - Dataset catalog: catalog.md
+  - Research:
+      - Statistics: analysis.md
+      - Geography: geospatial.md
+      - Tutorials: tutorials.md
+      - Data quality: quality.md
+  - Reproducibility:
+      - Updates and versions: updates.md
+      - Cache: cache.md
+      - Offline use: offline.md
+      - Backup and restore: snapshots.md
+      - Export: exports.md
+  - API reference: api.md
+  - Reference:
+      - Licensing and citations: licensing.md
+      - Known limitations: limitations.md
+      - Troubleshooting: troubleshooting.md
+      - FAQ: faq.md
+      - Boundary evidence: boundary-sources.md
+      - UBOS research: ubos.md
+      - Architecture: architecture.md
+  - Contributing: contributing.md
+  - Security: security.md
+  - Changelog: changelog.md
+  - Release preparation: release-checklist.md
+  - Public release operations: public-release.md
