@@ -1,8 +1,8 @@
-# Phase 7 release preparation report
+# Phase 7 release preparation and public distribution report
 
 ## 1. Executive summary
 
-UGData 0.1.0 is undergoing the explicitly authorized public distribution stage.
+UGData 0.1.0 has completed the authorized public repository, data and documentation stage.
 The repository and approved WDI-only archive are public; Private Vulnerability
 Reporting is enabled. Anonymous recovery verified all 26 WDI releases and 1,716
 rows. Package-index publication remains **NO-GO pending separate approval** and
@@ -150,7 +150,8 @@ manifest authentication. No security protection was disabled to resolve a failur
 The package template also requires maintainer.release_data verify-reviewed after
 the offline gate. That explicit command exercises normal download entry points
 against the installed public pins in fresh cache/retention storage, then checks all
-WDI rows offline. Current execution remains blocked because there are no public pins.
+WDI rows offline. At that local-only stage, execution remained blocked because
+there were no public pins; the final appendix records the completed public check.
 Live integration fixtures now explicitly select the WDI publisher adapter so that
 future release assets cannot make a publisher check appear to test upstream data.
 
@@ -195,10 +196,10 @@ attributes and the configured 404 subpath. This is a basic accessibility check,
 not a full screen-reader or WCAG certification. README guide links now use absolute
 intended site URLs so the eventual PyPI description can resolve them.
 
-The site has not been deployed. Its deployment template remains inactive. Enabling
-Pages, repository visibility changes and deployment require approval.
+The site had not been deployed at that local-only stage and its template remained
+inactive. The final appendix records the subsequently authorized Pages deployment.
 
-## 11. Remaining blockers
+## 11. Initial blocker register (superseded by the final appendix)
 
 - Enable and verify GitHub Private Vulnerability Reporting in the approved public
   repository configuration.
@@ -211,7 +212,7 @@ Pages, repository visibility changes and deployment require approval.
   trusted pin and rebuild the final package.
 - Approve and verify documentation deployment and the final package uploads.
 
-## 12. Exact actions requiring approval
+## 12. Initial authorization boundary (historical)
 
 The user has authorized a reviewed source commit/push to kasimntale/UGData and
 execution of the prepared hosted checks while the repository remains private.
@@ -224,13 +225,11 @@ separate from local preparation. UBOS and geographic mirroring remain excluded.
 
 ## 13. Release and rollback instructions
 
-Follow docs/public-release.md and docs/release-checklist.md in order. The three
-templates in .github/release-templates must be copied into the active workflow
-directory only after their operations and protected environments are approved.
-The WDI template stages a draft from exact source bytes and requires an existing
-approved tag and locally reviewed archive digest. Its draft publication is a separate
-decision. If upstream bytes change, use the preserved local archive through the
-separately approved maintainer upload route.
+Follow docs/public-release.md and docs/release-checklist.md in order. Pages and
+package workflows are now active, manual-only and protected by environment review.
+Package uploads remain disabled by default and require separate authorization.
+The WDI staging template remains inactive: the exact reviewed archive was published
+through the authorized maintainer route instead of reacquiring mutable upstream bytes.
 
 Use a distinct approved data-release tag before the final software tag. Publishing
 the data asset must precede the final catalog pin and software release commit.
@@ -244,12 +243,13 @@ new checksums for unexpected responses. A defective published package may requir
 yanking and a corrective version. Revoke an exposed credential before undertaking
 history remediation. TestPyPI and PyPI versions cannot be overwritten as a repair.
 
-## 14. Recommendation
+## 14. Initial recommendation (historical)
 
 Proceed to user review of the prepared source, workflows, local artifacts and WDI
 notices. Keep public package publication blocked until actual hosted and public
 recovery evidence exists and the identity/contact/account gates are satisfied.
-No public release, dataset upload, package registration or Pages activation occurred.
+At that initial stage, no public release, dataset upload, package registration or
+Pages activation had occurred.
 The subsequently authorized private source pushes and hosted test workflows are
 recorded below; they do not authorize public distribution.
 
@@ -520,7 +520,7 @@ second-machine private archive restoration and incomplete native-library advisor
 coverage remain disclosed limitations. No public deployment or publication has
 been performed.
 
-## Verification appendix
+## Initial local verification appendix (historical artifacts)
 
 ### Staged artifacts
 
@@ -622,3 +622,311 @@ launch failure was restricted access to that interpreter. The scanner/workflow
 checks had passed through isolated release/documentation environments. No virtual
 environment rebuild is required merely because of that sandbox error. Python
 3.13 local diagnosis likewise required authorized access to its system interpreter.
+
+## Final public distribution stage — 7 December 2026
+
+This appendix supersedes the historical visibility, recovery, publication-template
+and artifact status above. The user explicitly authorized public source exposure,
+the identified WDI archive and Pages deployment, while retaining a USD 0.00
+additional-spending cap and a separate package-index approval boundary.
+
+### Public identity, repository and security checks
+
+The public source is [kasimntale/UGData](https://github.com/kasimntale/UGData).
+GitHub recognizes its MIT software license. Its description and topics identify
+reviewed Uganda data, Python, provenance and reproducibility; its homepage points
+to the verified documentation site. The community profile reports 100% and exposes
+the conduct, contribution and security files. Ntale Kasim remains the public author
+and lead maintainer; conduct reporting uses the supplied kasimntale2@gmail.com.
+The project is independent of the government, UBOS and the World Bank.
+
+[Private Vulnerability Reporting](https://github.com/kasimntale/UGData/security/advisories/new)
+was enabled and its API state verified as enabled. No test vulnerability report
+was submitted. Immutable releases were also enabled and verified before publication.
+
+Before exposure, the current-file/reachable-history scan covered 143 files and
+276 historical blobs with zero configured findings; 82 existing private CI job
+logs were separately scanned, also without configured findings. A subsequent
+review of the publication changes covered 146 files and the same 276 blobs.
+The final source scan covers 147 files and 297 reachable blobs, with zero findings.
+These are bounded token/key/path/prohibited-artifact checks, supported by review,
+not proof that every possible secret or legal issue is absent. Forty successful
+final matrix logs were inspected, with no configured token, key or private laptop
+path findings; two initially unavailable log downloads succeeded on retry.
+
+Zizmor 1.33.1 returned zero findings for the seven active workflows and three
+explicitly supplied release templates. YAML validation parsed 14 workflow,
+template and issue-form files with duplicate-key rejection. Ruff lint and
+formatting passed for 120 Python files. Pip-audit 2.10.1 found no known Python
+vulnerabilities in the final clean GIS runtime: ten third-party distributions,
+with unpublished UGData skipped. The audit explicitly targeted that environment;
+the tool's warning about a different active interpreter did not change its target.
+
+This does not certify native GIS libraries vulnerability-free. The final Windows
+installation reports GDAL 3.12.4, GEOS 3.14.1 and PROJ 9.8.1. The native advisory
+assessment and absent affected HDF4/netCDF drivers remain documented in
+docs/native-audit.md. No security protection was disabled to complete verification.
+
+### Authorized WDI release and actual public recovery
+
+All 26 fresh World Bank rights-metadata comparisons matched the reviewed license,
+provider and rights-note fields, with zero errors or changes. Distribution relies
+on the exact World Bank WDI series' CC BY 4.0 labels, dataset additional terms,
+original-provider attribution and applicable downstream acknowledgement. The
+internet/mobile releases retain explicit ITU credits. Direct ITU DataHub products
+have different terms; this publication neither redistributes those products nor
+claims that all ITU data carry the WDI license. No separate private ITU agreement
+or unrestricted legal guarantee is asserted.
+[World Bank dataset terms](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)
+and [public licenses](https://datacatalog.worldbank.org/public-licenses) remain
+part of the reviewed evidence.
+
+| Published item | Actual identity or result |
+| --- | --- |
+| Immutable data release | [data-wdi-2026-12-07](https://github.com/kasimntale/UGData/releases/tag/data-wdi-2026-12-07) |
+| Release ID | `472291037` |
+| ZIP asset ID | `845550762` |
+| Trusted download API | `https://api.github.com/repos/kasimntale/UGData/releases/assets/845550762` |
+| ZIP bytes | 526,360 |
+| ZIP SHA-256 | `1bf00ede24fe960392eceecfe47d7a95ffc4dcdaca78492804a38d4776803c75` |
+| [NOTICE.md](https://github.com/kasimntale/UGData/releases/download/data-wdi-2026-12-07/NOTICE.md) | Asset `845555323`; 18,188 bytes |
+| [RELEASE.json](https://github.com/kasimntale/UGData/releases/download/data-wdi-2026-12-07/RELEASE.json) | Asset `845555625`; 2,442 bytes |
+
+The [published ZIP](https://github.com/kasimntale/UGData/releases/download/data-wdi-2026-12-07/ugdata-wdi-reviewed.zip)
+is the exact approved archive: 26 reviewed payloads and the authenticated archive
+manifest, without UBOS or geographic objects. Additional attribution text accompanies
+it without altering the approved ZIP. Only these three data-release assets were
+uploaded. The release is non-draft and immutable; it is not a software-package
+publication. Its target commit is the preserved 6cf731c checkpoint.
+
+The real numeric API URL, digest and exact 26 dataset/version pairs are pinned in
+releases.py. No checksum from an untrusted remote manifest was promoted. The
+standard installed-wheel download path was tested from empty working and retained
+stores. Its request audit recorded only api.github.com and
+release-assets.githubusercontent.com, with zero Authorization or Cookie headers.
+It recovered all 26 releases: 1,716 rows, 1,298 populated values and 418 nulls.
+All loads then succeeded with socket connections rejected and offline=True.
+
+The same public recovery passed on three hosted operating systems in
+[run 47833024690](https://github.com/kasimntale/UGData/actions/runs/47833024690).
+This is actual public retrieval, distinct from the retained local simulation.
+After final-wheel installation, a WSL process ran inside a Linux network namespace
+without external connectivity. Its real connection probe failed with ENETUNREACH;
+all 26 releases and 1,716 rows loaded from the freshly recovered cache with no
+network requests. The host's global network adapter was not disabled: isolation
+applied to the verification process, avoiding disruption of other applications.
+
+### Frozen catalog, statistical integrity and geographic limits
+
+Both reviewed catalog JSON files and both quality inventories remain byte-identical
+to the Phase 5 checkpoint. The catalog still has 29 records: 27 statistical releases
+and two spatial releases. Genuine offline restoration and an all-29 private archive
+round trip verified 14,352 statistical rows, 13,934 populated observations, 418
+source nulls and five original spatial features. That temporary private archive
+was 6,332,753 bytes and was removed by the test. It was never uploaded.
+
+Filtering, comparison, safe projection aggregation, cache recovery, archive
+authentication and provenance checks passed. Unrestricted pandas operations can
+still bypass the documented safeguards. No observations, versions, units, nulls
+or geographic coordinates were changed to satisfy tests.
+
+The two third-party layers still represent 2017; current district/city polygons
+are absent. There are zero approved real statistical-to-spatial links. Real joins
+and population densities remained blocked with 168 unmatched statistical areas;
+the 1,000-row join/density example used explicitly synthetic data only. The
+209,005.97 km² versus 241,512.37 km² surface difference remains unexplained, and
+neither establishes official land area. APAA's 9,456 separately reported residents
+and unresolved legal administrative classification remain explicit. UBOS and
+geographic releases remain direct-source/private-backup only under UGData policy.
+
+### Hosted execution and final regression results
+
+[Public-stage matrix 47832857174](https://github.com/kasimntale/UGData/actions/runs/47832857174)
+finished with 40 successful jobs: 18 base, 18 GIS, three packaging/clean-install
+jobs and one documentation/lint job. It tested source commit
+`56cd7f395930b8fbceb1577e8945b63c629fc84c` on standard Windows, Ubuntu and native
+ARM64 macOS runners, with CPython 3.10 through 3.15. Each base job passed 180
+tests with four skips; each GIS job passed 218 with one skip. The three Python
+3.10 GIS jobs emitted the previously documented four PyProj/NumPy deprecation
+warnings; their coordinate tests passed without suppressing the warnings.
+
+The first attempt completed 37 jobs successfully and cancelled three macOS GIS
+jobs (3.12, 3.13 and 3.15) before runner assignment. Their step lists were empty,
+runner IDs were zero and no execution logs existed. The underlying cancellation
+cause was not established. The failed/cancelled-job retry completed those three.
+The other 37 successful executions retained timestamps preceding the retry;
+the latest-attempt listing contains the combined 40 successful results.
+No separate redundant full-matrix dispatch was made.
+
+The final source commit, `4a558fb3aad796ac1880943bd9c3a883a47f8a3b`, changes only
+the maintainer archive normalizer, its regression test and contributor instructions
+relative to that matrix commit. Runtime modules and dataset pins are identical.
+[Final build-only rehearsal 47841565581](https://github.com/kasimntale/UGData/actions/runs/47841565581)
+tested this exact source on hosted Ubuntu CPython 3.12.16: 181 base tests passed,
+four skipped, actual public recovery passed, strict documentation passed, and
+repeated distributions matched. Both the distribution-artifact upload step and
+package publishing job were skipped; the run's artifact listing is empty.
+
+The final complete local GIS suite passed **218 tests, two skips, in 30.06 seconds**
+on Windows CPython 3.14.6. The extra local skip concerns the account's symlink
+privilege; hosted runners exercised that case. The new owner-normalization
+regression also passed independently on Windows and in the hosted base run.
+The initial sandboxed targeted test could not access pytest's existing temporary
+directory; authorized execution passed. An initial new-test Ruff closure warning
+was corrected before committing. No failed final required check was ignored.
+
+The separate live publisher result remains **29 passed in 143.17 seconds** on
+hosted Ubuntu in [run 47818614713](https://github.com/kasimntale/UGData/actions/runs/47818614713),
+source 00f4b0fa0be93c901685c4f592750c21bf46b8e9. Those adapter modules and reviewed
+payloads were unchanged; live endpoints were not queried redundantly after the
+asset-pin/build-only changes. This is an earlier actual run, not a claimed new
+live run against the final commit. Native macOS is now runtime-tested; older
+macOS releases, Intel Macs and every possible OS distribution remain unverified.
+
+### Reproducible final artifacts and clean installation
+
+An independent build exposed a genuine source-archive reproducibility defect:
+tar members retained the builder's uid/gid and account names. A native Linux
+checkout produced the same wheel as hosted Linux, but its source archive differed
+because of those fields. The minimal fix clears those ownership fields and their
+PAX equivalents while retaining member contents and existing timestamp normalization.
+A synthetic regression verifies identical archives from different build accounts.
+Windows-mounted file permissions also affected exploratory builds; release builds
+therefore use clean native Linux checkouts with Git's ordinary file permissions.
+No general archive extraction or complex new packaging format was introduced.
+
+Two native WSL builds and the independent hosted Ubuntu repeated builds now agree
+byte for byte, using setuptools 84.2.1, build 1.6.1 and
+SOURCE_DATE_EPOCH=1796653449, the final source commit timestamp.
+
+| Final distribution | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `ugdata-0.1.0-py3-none-any.whl` | 79,042 | `28f09bf2b6ec5fbf0840d6e7706e6ce08d13b6092e60ac35274bc0875f9f03c2` |
+| `ugdata-0.1.0.tar.gz` | 202,560 | `c6e9fef486dccb922f25d9357353245b28a40e3ed966a794ef6a459924f21046` |
+
+These supersede every historical review-artifact hash above. The final files are
+retained locally under dist/. Future publication must select the exact full
+source commit above and these hashes; a later report-only commit must not silently
+change the release build timestamp. Reproducibility was demonstrated on these
+specified Linux environments, not every arbitrary toolchain or filesystem.
+
+Twine strict checks passed. Clean Windows CPython 3.12.13 environments installed
+the exact wheel, its geo extra and the source distribution. Base/source installs
+contained five runtime packages; GIS contained eleven. Dependency checks passed
+in all three. Base imports did not eagerly load GIS. Distribution inspection
+checked 133 source files and 30 wheel members without finding credentials, local
+checkout paths, private archives, raw datasets or restricted binaries.
+
+Both clean base installations restored the genuine Phase 3 archive, loaded all
+27 statistical datasets, completed quality reports and exercised comparison,
+filtering and aggregation. The wheel run measured 0.921 seconds to restore,
+5.522 seconds for cold recovery/loading, 1.929 seconds for quality reports and
+101.5 MiB peak working set. Source-install equivalents were 0.880, 5.456 and
+1.908 seconds, with 102.2 MiB peak. GIS acceptance restored the Phase 4 archive,
+retained five features, validated geometries and exercised exports and geometric
+utilities, peaking at 159.5 MiB. Its synthetic 1,000-row join took 0.0401 seconds.
+These are actual single-run acceptance measurements, not repeatable benchmark claims.
+The final wheel was also installed and dependency-checked in Ubuntu WSL before
+the kernel-isolated offline test. No second physical research machine was used.
+
+Some local setup attempts failed because Ubuntu lacked ensurepip, an install
+stalled on Windows-mounted storage, and WSL cleared a temporary environment.
+Existing pip bootstrapped an isolated environment in persistent Linux temporary
+storage; native Linux source checkouts completed the independent builds. No system
+GIS packages, security bypass or paid tool was required.
+
+### Documentation, tutorials and notebooks
+
+The live site is [https://kasimntale.github.io/UGData/](https://kasimntale.github.io/UGData/).
+The first deployment passed in
+[run 47832983963](https://github.com/kasimntale/UGData/actions/runs/47832983963).
+The corrected contributor instructions were deployed from the final source in
+[run 47841628129](https://github.com/kasimntale/UGData/actions/runs/47841628129),
+with successful build and protected deployment jobs. Only the already authorized
+github-pages environment was approved; package environments were not released.
+
+Strict MkDocs verification passed for 38 HTML pages and 2,289 internal links and
+resources. Anonymous HTTP checks returned 200 for all 37 ordinary HTML pages and
+the search index. Fresh headless Edge contexts at 1366×900 and 390×844 verified
+desktop search, mobile navigation, keyboard focus, no missing image alt attributes,
+no horizontal overflow on the inspected pages, and the custom missing-page 404.
+No JavaScript page errors occurred. Installation instructions correctly distinguish
+public source availability from the still-unpublished PyPI package. These are
+accessibility basics, not a formal comprehensive accessibility certification.
+
+All six tutorial workflows and optional plots executed using verified local
+snapshots. The historical-geography notebook passed first. A subsequent kernel
+startup exceeded its 60-second default; only the two remaining notebooks were
+retried with 180 seconds for startup, and both passed. Stored notebook outputs and
+execution counts remain cleared. Windows selector-thread and local Jupyter TCP
+transport warnings remain recorded limitations; no public notebook server was started.
+
+### Cost controls, source history and publication boundary
+
+The user manually confirmed a USD 0.00 Actions spending limit after billing APIs
+proved inaccessible. No subscription, paid runner, budget setting or purchased
+capacity was changed. The public-stage runs use only standard hosted runners.
+GitHub currently documents standard runners in public repositories and Pages
+compute as free; this does not constitute access to the owner's invoice or billing
+dashboard. Build-only rehearsals uploaded no distribution artifacts. Pages used
+its required short-lived site artifacts. The repository's artifact inventory held
+only two github-pages objects, totaling 2,116,924 bytes, both expiring on 8 December.
+This is a repository storage measurement, not an account-wide billing statement.
+[GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+
+Legitimate earlier checkpoints remain intact. New repository-local commits use
+Ntale Kasim and the supplied GitHub no-reply address. The public data pin and
+protected workflows were committed as 56cd7f395930b8fbceb1577e8945b63c629fc84c;
+the final build correction is 4a558fb3aad796ac1880943bd9c3a883a47f8a3b.
+This report is a subsequent documentation-only update. No force push or history
+rewrite was used. Relevant changed files are releases.py, three active publication/
+verification workflows, their reference templates, the README/security/license/
+release guides, contributor instructions, release_build.py and its regression test.
+No catalog record was added or changed.
+
+Official PyPI and TestPyPI JSON endpoints both returned 404 for ugdata on this
+date. That establishes no public listing, not registration eligibility or name
+reservation. The supplied account identities remain user-confirmed; authenticated
+account ownership, verified email/2FA and pending-publisher registration still
+require the account owner. No publisher was registered by this work.
+
+| Trusted Publisher field | TestPyPI | PyPI |
+| --- | --- | --- |
+| Account | `kcm256` | `kasim256` |
+| Project | `ugdata` | `ugdata` |
+| GitHub owner | `kasimntale` | `kasimntale` |
+| Repository | `UGData` | `UGData` |
+| Workflow filename | `publish-package.yml` | `publish-package.yml` |
+| Environment | `testpypi` | `pypi` |
+
+The active workflow is manual-only with publish=false by default. Its protected
+testpypi and pypi environments require owner review and restrict deployments to
+main; self-review is possible for this individual-maintainer repository and is
+not independent two-person approval. Only the publishing job has OIDC token-write
+permission. An upload also requires the full reviewed source SHA, both approved
+distribution digests and the target-specific approval string. A hash mismatch or
+failed test/build gate stops before upload.
+
+**Next explicit approval boundary:** authorize pending-publisher registration and
+the TestPyPI upload of the exact reviewed 0.1.0 artifacts after account-owner
+verification. Use target=testpypi, publish=true and
+approval=publish-testpypi-0.1.0 only after that approval, together with the source
+SHA and hashes above. Verify isolated TestPyPI base/GIS installation and public
+recovery afterward. Production PyPI registration/upload requires a later separate
+approval, target=pypi and approval=publish-pypi-0.1.0. No package has been uploaded
+to either index, and no package-index ownership is claimed.
+
+Recommendation: **GO for review of the prepared TestPyPI stage; NO-GO for any
+package upload until the owner/account and explicit approval gates are satisfied.**
+No confirmed material security, licensing or data-integrity defect remains open
+from this work. Geographic gaps, wider OS coverage, physical-machine archive
+testing and incomplete native-library advisory coverage remain disclosed limits.
+
+If retrieval fails, stop downstream publication and retain exact evidence. Never
+replace the approved ZIP or accept changed bytes by editing a checksum. An
+immutable asset cannot be repaired in place; use a reviewed corrected software
+pin and a new release if required. For package defects, pause production, inspect
+the TestPyPI result, and use a corrective version or yanking where appropriate:
+published index versions cannot be overwritten. Revoke any exposed credential
+before incident remediation. Preserve the trusted wheel and historical snapshots.
+No UBOS/geographic mirroring or new data acquisition is authorized by this release.
