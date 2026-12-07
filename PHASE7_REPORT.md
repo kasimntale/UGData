@@ -193,8 +193,6 @@ Pages, repository visibility changes and deployment require approval.
 
 ## 11. Remaining blockers
 
-- Conduct and commit identity were supplied in the private-CI authorization below;
-  legitimate checkpoint history must be preserved.
 - Enable and verify GitHub Private Vulnerability Reporting in the approved public
   repository configuration.
 - Confirm authenticated PyPI/TestPyPI ownership, registration eligibility, two-factor
@@ -244,8 +242,9 @@ history remediation. TestPyPI and PyPI versions cannot be overwritten as a repai
 Proceed to user review of the prepared source, workflows, local artifacts and WDI
 notices. Keep public package publication blocked until actual hosted and public
 recovery evidence exists and the identity/contact/account gates are satisfied.
-No public release, dataset upload, package registration, Pages activation or hosted
-workflow execution occurred during this local preparation.
+No public release, dataset upload, package registration or Pages activation occurred.
+The subsequently authorized private source pushes and hosted test workflows are
+recorded below; they do not authorize public distribution.
 
 ### Account-confirmation follow-up
 
@@ -471,6 +470,48 @@ uses a skip marker to avoid repeating the successful 40-job matrix. Public asset
 recovery and publication gates remain unresolved. Earlier staged artifact hashes
 identify their earlier builds; rebuilding after the real asset pin and final
 release metadata is still mandatory.
+
+#### Separate hosted documentation and live checks
+
+The accurate platform guides and bounded manual workflows were committed as
+[00f4b0fa0be93c901685c4f592750c21bf46b8e9](https://github.com/kasimntale/UGData/commit/00f4b0fa0be93c901685c4f592750c21bf46b8e9).
+Its skip marker avoided another full matrix. Two single-job Ubuntu checks then ran
+once against that commit:
+
+| Check | Actual result | Run |
+| --- | --- | --- |
+| Updated documentation | Passed; strict build 0.45 s, 38 pages, 2,288 internal links/resources, 11 YAML files parsed, dependency check clean | [47818638872](https://github.com/kasimntale/UGData/actions/runs/47818638872) |
+| Explicit direct-publisher integration | 29 passed in 143.17 s; dependency check clean | [47818614713](https://github.com/kasimntale/UGData/actions/runs/47818614713) |
+
+The live run covers the 26 WDI, one UBOS and two historical geographic records.
+Its WDI fixture explicitly selects the publisher adapter; a local cache or future
+public asset cannot substitute for that source check. Publisher retrieval was
+performed on hosted Ubuntu only, distinct from the three-OS offline matrix.
+No dataset artifact was uploaded or mirrored; source downloads remained ephemeral
+within the private test runner. No retry workflow or failed-job rerun was necessary
+after the focused documentation fix.
+
+The successful 40-job run's started/completed timestamps sum to 24.88 elapsed job
+minutes: 418 seconds on Ubuntu, 791 on Windows and 284 on macOS. These are execution
+durations, not an invoice, account balance or billing-rounding calculation. The
+approved additional spend remains USD 0.00 under the user's manually confirmed
+control. No allowance-exhaustion error was observed, no spending setting was
+changed, and no paid capacity or subscription upgrade was requested.
+
+Final stage status: the authorized private CI work is complete. The first failed
+run remains recorded, its two confirmed generator defects are fixed, and current
+matrix/documentation/live checks passed. Production modules, both dataset-pin
+inventories and quality inventories retain an empty diff against the Phase 5
+checkpoint. All 29 records and original statistical/spatial observations remain
+pinned. The repository was rechecked as private after execution.
+
+Public release remains **NO-GO** until separately authorized visibility/distribution,
+the actual WDI public asset and trusted pin, independent empty-cache public recovery,
+security reporting and publisher setup, final artifact rebuilding/review, and
+documentation/package publication approval. Older macOS targets, Intel Macs,
+second-machine private archive restoration and incomplete native-library advisory
+coverage remain disclosed limitations. No public deployment or publication has
+been performed.
 
 ## Verification appendix
 
