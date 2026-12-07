@@ -335,6 +335,49 @@ information, not a request to reauthorize the source push or tests. No paid budg
 account plan or runner class was changed. Publishing workflows remain inactive;
 no packages, datasets, Pages or Trusted Publisher registrations were published.
 
+#### USD 0.00 cap and native macOS priority
+
+The user explicitly capped additional spending at **USD 0.00**. Only included
+Actions capacity and standard GitHub-hosted runners are allowed. No subscription
+upgrade, purchased capacity or paid overage is authorized. Jobs must not start
+until paid overages are verified as blocked; an allowance estimate is insufficient.
+
+The fresh billing recheck again authenticated as kasimntale, but the current usage,
+usage-summary and legacy Actions billing endpoints each returned HTTP 404. The
+plan was not exposed. These responses do not verify a spending control or remaining
+included capacity. Manual confirmation of an active stop-usage control and the
+remaining included allowance was requested from the user. No workflow was dispatched.
+The repository metadata still reported private, and the report commit had no
+push-triggered workflow runs.
+
+The base, GIS and packaging matrices now list macos-latest first, followed by
+ubuntu-latest and windows-latest. All are standard runner labels. The Linux
+documentation/lint preflight still gates the matrix to avoid unnecessary work.
+Listing macOS first requests earlier matrix creation; actual runner scheduling
+depends on GitHub capacity and is not guaranteed. The duplicate workflow-check
+step was removed. Timeouts, bounded parallelism, superseded-run cancellation and
+report-only push exclusion remain in place. After the spending control is verified,
+run the matrix once and rerun only failed jobs for transient failures where appropriate.
+
+Local verification of these changes: 11 workflow/template/issue YAML files parsed
+with duplicate-key rejection. Production modules, dataset pins and quality
+inventories still have no diff against the Phase 5 checkpoint. No offline or live
+runtime test result is attributed to this workflow-ordering change.
+
+| Hosted platform | Actual status | Result/run URL |
+| --- | --- | --- |
+| Native macOS | Not started; billing verification pending | None |
+| Ubuntu | Not started; billing verification pending | None |
+| Windows | Not started; billing verification pending | None |
+
+[Cross-platform workflow](https://github.com/kasimntale/UGData/actions/workflows/ci.yml)
+and [manual live workflow](https://github.com/kasimntale/UGData/actions/workflows/live.yml)
+are prepared. There are no hosted failures, fixes or successful test counts to
+report before execution. Publication remains NO-GO: hosted runtime evidence,
+actual public WDI recovery, security/publisher setup and separate publication
+approvals are still outstanding. No billing setting or repository visibility was
+changed. This configuration/report update is committed with a CI skip marker.
+
 ## Verification appendix
 
 ### Staged artifacts
