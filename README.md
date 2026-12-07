@@ -67,8 +67,10 @@ MIT licenses the software. World Bank terms and CC BY 4.0, UBOS reproduction
 conditions and ODbL geographic terms apply to their respective data.
 [Licensing and citation](https://kasimntale.github.io/UGData/licensing.html)
 
-Runtime verification covers Windows and Ubuntu WSL. Native macOS and hosted CI
-remain unverified. Contributors can install `".[dev,docs]"`, run
+Hosted base/GIS tests now pass on Windows, Ubuntu and native Apple Silicon macOS
+for Python 3.10–3.15. Exact runtimes, skips and remaining release gates are recorded
+in the [Phase 7 report](https://github.com/kasimntale/UGData/blob/main/PHASE7_REPORT.md).
+Local Windows and Ubuntu WSL verification also remains available. Contributors can install `".[dev,docs]"`, run
 `python -m pytest` and build the site with `python -m mkdocs build --strict`.
 See [contributing](https://kasimntale.github.io/UGData/contributing.html), [security](https://kasimntale.github.io/UGData/security.html),
 [limitations](https://kasimntale.github.io/UGData/limitations.html) and the [changelog](https://kasimntale.github.io/UGData/changelog.html).

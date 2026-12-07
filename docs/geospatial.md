@@ -4,7 +4,15 @@ Install the geospatial extra from this checkout with `python -m pip install ".[g
 
 ## Inspect and select a release
 
-Wheel-only dependency resolution succeeded for CPython 3.10–3.15 on Windows x64 and Linux x86-64 (manylinux 2.28 target). Apple Silicon resolution succeeded for 3.10–3.12 on the resolver default deployment target. Python 3.13–3.15 required the separately checked macOS 14 target to resolve PyProj wheels. Runtime verification covers CPython 3.12 on Windows and Ubuntu WSL. Native macOS execution is pending. The optional CI job uses 3.12. Install from wheels with `--only-binary=:all:` to avoid source builds.
+Wheel-only dependency resolution succeeded for CPython 3.10–3.15 on Windows x64 and Linux x86-64 (manylinux 2.28 target). Apple Silicon resolution succeeded for 3.10–3.12 on the resolver default deployment target. Python 3.13–3.15 required the separately checked macOS 14 target to resolve PyProj wheels.
+
+Phase 7 executed base/GIS jobs on standard hosted Windows, Ubuntu and native Apple
+Silicon macOS runners for Python 3.10–3.15. All 40 matrix/documentation/package jobs
+passed after a documentation-generator compatibility fix. See the
+[actual versions and skips](https://github.com/kasimntale/UGData/blob/main/PHASE7_REPORT.md).
+Local Windows and WSL runtime checks remain separate evidence. Earlier macOS 14
+resolution does not establish runtime compatibility on that older OS; Intel Macs
+are also unverified. Install from wheels with `--only-binary=:all:` to avoid source builds.
 
 ```python
 import ugdata as ug

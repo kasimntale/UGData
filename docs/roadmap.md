@@ -1,5 +1,20 @@
 # Development roadmap
 
+## Phase 7 private CI review
+
+The source and preserved history are in the private kasimntale/UGData repository.
+Hosted Windows, Ubuntu and native Apple Silicon macOS base/GIS tests passed for
+Python 3.10–3.15, together with packaging and strict documentation checks. Two
+API-reference rendering differences were fixed without changing runtime APIs or
+dataset pins. [Phase 7 evidence](https://github.com/kasimntale/UGData/blob/main/PHASE7_REPORT.md)
+records failures, fixes and actual environments.
+
+Public release still needs separately approved WDI-only asset publication, its
+trusted pin and empty-cache public recovery, security/publisher setup, and explicit
+documentation/package publication approvals. The catalog remains frozen at 29
+records. Earlier review priorities below describe their phase's status; current
+platform evidence is recorded above.
+
 ## Phase 6 review
 
 The documentation site and executable research workflows prepare external onboarding.

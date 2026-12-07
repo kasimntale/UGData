@@ -3,8 +3,9 @@
 ## 1. Executive summary
 
 UGData 0.1.0 is staged for release review. The recommendation is **NO-GO for
-public package publication** until hosted platform checks, actual public WDI asset
-recovery, account ownership, security reporting and final approval gates complete.
+public package publication** until actual public WDI asset recovery, publisher
+setup, security reporting and final approval gates complete. The authorized hosted
+matrix has now passed all 40 jobs after the focused documentation fixes below.
 All locally prepared release materials retain the 29 reviewed dataset records.
 Publication templates remain inactive outside the workflows directory.
 
@@ -71,7 +72,9 @@ after bounded retries. The isolated retry passed in 14.43 seconds. These are
 separate execution results. No source checksum was altered to resolve the timeout.
 
 Final local test and installation results are recorded in the verification appendix.
-Runtime evidence is limited to Windows and Ubuntu WSL on the development host.
+Those initial local receipts cover Windows and Ubuntu WSL on the development host.
+Subsequent authorized hosted execution adds native macOS, Windows and Ubuntu
+runtime evidence as recorded below.
 Python 3.14 GIS execution was also checked in the existing documentation environment.
 Dependency resolution across other declared targets is distinct from execution.
 
@@ -196,9 +199,8 @@ Pages, repository visibility changes and deployment require approval.
   repository configuration.
 - Confirm authenticated PyPI/TestPyPI ownership, registration eligibility, two-factor
   protection and exact trusted-publisher configuration.
-- Complete the authorized hosted CI after the Actions allowance/spending-cap check,
-  then resolve any actual platform failures. Native macOS has now executed;
-  corrected-source verification is still required after the documentation fix.
+- The corrected-source hosted matrix passed; older macOS targets, Intel Macs and
+  real private-archive restoration on a second research machine remain unverified.
   Public visibility still requires separate approval.
 - Approve the WDI-only release asset, verify actual public recovery, review its real
   trusted pin and rebuild the final package.
@@ -423,6 +425,52 @@ A new source commit/run is necessary to verify the corrected generator. Re-runni
 the old failed jobs would check out the old source and repeat the deterministic
 failure. No old jobs were retried speculatively. Subsequent transient failures
 should use failed-job reruns; report-only commits retain CI skip markers.
+
+#### Corrected-source hosted result
+
+Fix commit: [e8d7be1f003a82a872c63b2a9c8c210ed8deb590](https://github.com/kasimntale/UGData/commit/e8d7be1f003a82a872c63b2a9c8c210ed8deb590).
+The push-triggered [run 47816168644](https://github.com/kasimntale/UGData/actions/runs/47816168644)
+completed **40 successful jobs, zero failed jobs**. All 40 job logs were inspected,
+not just the first page of API results. Each of the 18 base jobs passed **180 tests
+with four skips**. Each of the 18 GIS jobs passed **218 tests with one skip**.
+The three platform packaging jobs built wheel/sdist, checked metadata and verified
+clean base installation; the documentation/lint/format preflight also passed.
+
+The base skips are the two optional-GIS modules, one optional-GIS export test and
+one platform-specific filesystem test. GIS jobs retain one platform-specific skip:
+Windows sharing semantics are tested on Windows, and POSIX exclusive rename on
+Linux/macOS. Hosted Windows could create symbolic links; the local account's
+additional symlink skip therefore does not appear in these hosted counts.
+
+| Target | Windows Server 2025 x64 | Ubuntu 26.04.1 x86-64 | Native macOS 26.7.2 arm64 |
+| --- | --- | --- | --- |
+| Python 3.10 | 3.10.11 | 3.10.22 | 3.10.11 |
+| Python 3.11 | 3.11.9 | 3.11.18 | 3.11.9 |
+| Python 3.12 | 3.12.10 | 3.12.16 | 3.12.10 |
+| Python 3.13 | 3.13.17 | 3.13.18 | 3.13.17 |
+| Python 3.14 | 3.14.10 | 3.14.10 | 3.14.10 |
+| Python 3.15 | 3.15.2 | 3.15.2 | 3.15.2 |
+
+These are actual runner/interpreter observations, distinct from the earlier
+wheel-resolution checks and local WSL runs. They do not verify older macOS targets,
+Intel Macs, every Linux distribution or real private archives on another research
+computer. The ordinary hosted tests use synthetic offline fixtures without private
+archives, publisher data downloads or credentials. Dependency installation remains
+network-dependent; the offline suite's data operations do not require publishers.
+
+The Python 3.10 GIS jobs emit four upstream PyProj/NumPy scalar-conversion
+deprecation warnings in the coordinate-operation test. Its results passed on all
+three OS runners. No warning filter or statistical/geometric conversion was added
+to hide them. This compatibility warning remains documented rather than presented
+as a failing data-integrity check.
+
+The README and current installation, GIS, limitations, roadmap and release-audit
+guides now reflect the hosted evidence. Manual documentation and live workflows
+receive ten-minute limits before their remaining checks. Their source/report push
+uses a skip marker to avoid repeating the successful 40-job matrix. Public asset
+recovery and publication gates remain unresolved. Earlier staged artifact hashes
+identify their earlier builds; rebuilding after the real asset pin and final
+release metadata is still mandatory.
 
 ## Verification appendix
 

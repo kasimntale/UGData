@@ -24,4 +24,9 @@ On Linux install the distribution's venv support if ensurepip is missing. For a 
 
 Install `python -m pip install ".[geo]"` for optional GIS from this checkout, or select `[geo]` on the actual local wheel filename. Prefer compatible binary wheels. The base package depends directly on pandas and imports GIS libraries only for GIS operations. Documentation dependencies use `docs`, development uses `dev`, notebook execution and plotting use `notebooks`.
 
-Windows x64 and Ubuntu x86-64 under WSL have runtime evidence. Native macOS and hosted CI remain unverified. Earlier dependency resolution covered macOS 14 arm64. Older deployment targets need verification. [Contributing](contributing.md)
+Hosted base/GIS tests passed on Windows x64, Ubuntu x86-64 and native Apple Silicon
+macOS for Python 3.10–3.15. Local Windows and Ubuntu WSL checks also passed.
+[Phase 7 results](https://github.com/kasimntale/UGData/blob/main/PHASE7_REPORT.md)
+record the exact interpreter versions and runner images. Earlier macOS 14 arm64
+dependency resolution is distinct from runtime testing on that deployment target.
+Older macOS targets and Intel Macs remain unverified. [Contributing](contributing.md)

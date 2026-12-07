@@ -8,6 +8,9 @@
 - UBOS projections and census counts use different definitions and reporting hierarchies. Names need area type and parent.
 - Geodesic distance is a straight-line measurement. Road and walking accessibility require route evidence.
 - pandas and GeoPandas can bypass safeguards and discard or retain stale attributes.
-- Native macOS, hosted runners and a second physical machine remain unverified.
+- Hosted Windows, Ubuntu and native Apple Silicon macOS base/GIS checks passed.
+  Older macOS deployment targets, Intel Macs and real private-archive restoration
+  on a second physical research computer remain unverified. Hosted synthetic
+  archive tests do not establish recovery of the unpublished public WDI asset.
 
 [Boundary evidence](boundary-sources.md) · [UBOS](ubos.md) · [Release audit](release-audit.md)
