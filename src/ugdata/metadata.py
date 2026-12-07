@@ -200,3 +200,19 @@ class DatasetMetadata:
             raise MetadataError("schema must be a non-empty tuple of Field records")
         if len({field.name for field in self.schema}) != len(self.schema):
             raise MetadataError("schema field names must be unique")
+        if self.format == "geojson-v1":
+            if not isinstance(self.spatial, SpatialMetadata):
+                raise MetadataError("A GeoJSON release requires reviewed spatial metadata")
+            fields = {field.name: field.data_type for field in self.schema}
+            identifiers = [self.spatial.id_field, self.spatial.name_field]
+            if self.spatial.parent_field is not None:
+                identifiers.append(self.spatial.parent_field)
+            if fields.get("geometry") != "geometry" or any(
+                key not in fields or key == "geometry" for key in identifiers
+            ):
+                raise MetadataError("Spatial fields must agree with the release schema")
+            if (self.geographic_level and self.geographic_level != self.spatial.admin_level) or (
+                self.geographic_reference_period is not None
+                and self.geographic_reference_period != self.spatial.vintage
+            ):
+                raise MetadataError("Conflicting geographic level or boundary vintage")

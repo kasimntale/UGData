@@ -12,11 +12,12 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from typing import BinaryIO
 from zipfile import ZIP_STORED, BadZipFile, ZipFile, ZipInfo
 
-from .cache import snapshot_dir, verify_file
+from .cache import has_object, open_object, snapshot_dir, verify_file
 from .catalog import build_catalog
 from .errors import ChecksumError, DataFormatError, OfflineError
 from .json_input import read_json
 from .metadata import DatasetMetadata
+from .publication import publish_new
 from .registry import DatasetRegistry
 
 _MAX_ARCHIVE = 64 * 1024 * 1024
@@ -95,10 +96,10 @@ def backup(
             archive.writestr(_member(_INDEX), index)
             for digest in digests:
                 local = root / digest
-                if not local.is_file():
+                if not has_object(local):
                     raise OfflineError(f"Missing retained snapshot {digest} at {root}")
                 with (
-                    local.open("rb") as source,
+                    open_object(local) as source,
                     archive.open(_member("objects/" + digest), "w") as dest,
                 ):
                     _copy_object(source, dest, digest)
@@ -136,7 +137,11 @@ def _check_directory(file: BinaryIO) -> None:
             raise DataFormatError("ZIP64 is unsupported")
 
 
-def _read_index(archive: ZipFile, registry: DatasetRegistry) -> set[str]:
+def _read_index(
+    archive: ZipFile,
+    registry: DatasetRegistry,
+    expected_releases: frozenset[tuple[str, str]] | None,
+) -> set[str]:
     infos = archive.infolist()
     names = set(archive.namelist())
     if len(infos) > _MAX_ENTRIES or len(infos) != len(names) or _INDEX not in names:
@@ -145,6 +150,8 @@ def _read_index(archive: ZipFile, registry: DatasetRegistry) -> set[str]:
         if (
             info.filename != info.orig_filename
             or info.flag_bits
+            or info.extra
+            or info.comment
             or info.compress_type != ZIP_STORED
             or info.compress_size != info.file_size
             or info.file_size > (_MAX_MANIFEST if info.filename == _INDEX else _MAX_OBJECT)
@@ -177,6 +184,8 @@ def _read_index(archive: ZipFile, registry: DatasetRegistry) -> set[str]:
             raise DataFormatError("Duplicate or unrecognized release manifest")
         seen.add(key)
         digests.add(record.retrieval.sha256)
+    if expected_releases is not None and seen != expected_releases:
+        raise DataFormatError("Archive release membership differs from the expected releases")
     if names != {_INDEX} | {"objects/" + digest for digest in digests}:
         raise DataFormatError("Archive entries differ from expected digest paths")
     return digests
@@ -187,6 +196,7 @@ def restore(
     *,
     target_dir: Path | str | None = None,
     registry: DatasetRegistry | None = None,
+    expected_releases: frozenset[tuple[str, str]] | None = None,
 ) -> tuple[Path, ...]:
     """Verify an entire archive against the installed registry before installing objects."""
     registry = build_catalog() if registry is None else registry
@@ -195,10 +205,10 @@ def restore(
     with TemporaryDirectory(dir=root) as staging:
         stage = Path(staging)
         try:
-            with Path(path).open("rb") as file:
+            with open_object(Path(path)) as file:
                 _check_directory(file)
                 with ZipFile(file) as archive:
-                    digests = sorted(_read_index(archive, registry))
+                    digests = sorted(_read_index(archive, registry, expected_releases))
                     for digest in digests:
                         with (
                             archive.open("objects/" + digest) as source,
@@ -211,9 +221,12 @@ def restore(
         for target in targets:
             if target.is_symlink() or (target.exists() and not target.is_file()):
                 raise DataFormatError(f"Unsafe existing object {target}")
-            if target.exists():
+            if has_object(target):
                 verify_file(target, target.name, max_bytes=_MAX_OBJECT)
         for target in targets:
-            if not target.exists():
-                (stage / target.name).replace(target)
+            if not has_object(target):
+                try:
+                    publish_new(stage / target.name, target)
+                except FileExistsError:
+                    verify_file(target, target.name, max_bytes=_MAX_OBJECT)
     return targets

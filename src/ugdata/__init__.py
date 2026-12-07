@@ -7,16 +7,26 @@ from pathlib import Path
 import pandas as pd
 
 from .adapters import LocalFileAdapter, SourceAdapter
-from .cache import default_cache_dir, materialize, snapshot_dir
+from .cache import (
+    cache_report,
+    default_cache_dir,
+    has_object,
+    materialize,
+    read_release_bytes,
+    recover_cache,
+    remove_cached,
+    snapshot_dir,
+)
 from .catalog import build_catalog
 from .comparison import combine
 from .errors import ChecksumError, DataFormatError, OfflineError, SourceError
-from .exports import export
+from .exports import PartialExportError, export
 from .geography import aggregate_projections
 from .https import DEFAULT_MAX_BYTES, HTTPSAdapter
 from .metadata import DatasetMetadata, Field, Retrieval, SpatialMetadata
 from .quality import QualityReport, quality_report, validate
 from .registry import DatasetRegistry
+from .releases import install_asset, public_asset
 from .selection import check_filters, select_rows
 from .spatial import (
     SpatialReport,
@@ -29,7 +39,8 @@ from .spatial import (
 )
 from .spatial_join import GeoCrosswalk, GeoJoinError, join_geo, population_density
 from .ubos import parse_projections
-from .worldbank import WorldBankAdapter, parse_population
+from .updates import UpdateStatus, check_updates, update
+from .worldbank import WorldBankAdapter, parse_population_bytes
 
 __all__ = [
     "DatasetMetadata",
@@ -38,8 +49,15 @@ __all__ = [
     "LocalFileAdapter",
     "HTTPSAdapter",
     "QualityReport",
+    "PartialExportError",
     "Retrieval",
     "SourceAdapter",
+    "UpdateStatus",
+    "cache_report",
+    "check_updates",
+    "recover_cache",
+    "remove_cached",
+    "update",
     "SpatialMetadata",
     "SpatialReport",
     "__version__",
@@ -112,22 +130,29 @@ def download(
     retained = snapshot_dir() / record.retrieval.sha256
     publisher_source = record.retrieval.adapter in {"wdi", "https", "boundary-https"}
     overridden = adapters is not None and record.retrieval.adapter in adapters
-    limit = DEFAULT_MAX_BYTES if publisher_source and not overridden else None
+    limit = DEFAULT_MAX_BYTES if publisher_source else None
     try:
         try:
             return materialize(record.retrieval, {}, root, offline=True, max_bytes=limit)
         except OfflineError:
-            if record.snapshot and retained.is_file():
-                local = Retrieval("local", str(retained.resolve()), retained.name)
+            if record.snapshot and has_object(retained):
+                local = Retrieval("local", str(retained.absolute()), retained.name)
                 return materialize(local, {"local": LocalFileAdapter()}, root, max_bytes=limit)
             if offline:
                 raise
+        asset = public_asset(record)
+        if asset is not None and not overridden:
+            return install_asset(asset, record, registry, root)
         sources: dict[str, SourceAdapter] = {"local": LocalFileAdapter(), **(adapters or {})}
         if publisher_source and not overridden:
             hosts = (
                 ("www.geoboundaries.org",)
                 if record.retrieval.adapter == "boundary-https"
-                else ("api.worldbank.org", "www.ubos.org")
+                else (
+                    ("api.worldbank.org",)
+                    if record.retrieval.adapter == "wdi"
+                    else ("www.ubos.org",)
+                )
             )
             https = HTTPSAdapter(hosts)
             sources[record.retrieval.adapter] = (
@@ -138,9 +163,9 @@ def download(
         if not record.snapshot:
             raise
         message = (
-            f"{record.id}@{record.version}: {exc}. Restore a verified backup named "
-            f"{retained.name} into {retained.parent}, or set UGDATA_SNAPSHOT_DIR. "
-            "Select an empty cache_dir if the existing cache entry is corrupt."
+            f"{record.id}@{record.version}: {exc}. For offline recovery, restore a compatible "
+            f"snapshot archive or place its verified object {retained.name} in {retained.parent} "
+            "(UGDATA_SNAPSHOT_DIR). Use recover_cache() for a damaged working copy."
         )
         raise type(exc)(message) from exc
 
@@ -186,12 +211,13 @@ def load(
         adapters=adapters,
         offline=offline,
     )
+    raw = read_release_bytes(path, record.retrieval)
     if record.format == "ubos-projections-v1":
-        frame = parse_projections(path.read_bytes())
+        frame = parse_projections(raw)
         frame.attrs["dataset"] = record
         frame.attrs["indicator"] = record.indicator
     else:
-        frame = parse_population(path, record)
+        frame = parse_population_bytes(raw, record)
     frame.attrs["unit"] = record.unit
     frame.attrs["standardized_unit"] = record.standardized_unit or record.unit
     return select_rows(frame, filters)
@@ -239,7 +265,7 @@ def load_geo(
         adapters=adapters,
         offline=offline,
     )
-    frame = parse_geo(path.read_bytes(), record)
+    frame = parse_geo(read_release_bytes(path, record.retrieval), record)
     if feature_id is not None:
         frame = frame.loc[frame[spatial.id_field].eq(feature_id)]
         if frame.empty:

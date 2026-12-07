@@ -2,6 +2,10 @@
 
 Phase 0 established the package and cache. Phase 1 added the World Bank population release and the pandas API. Phase 2 expanded the reviewed catalog, implemented local snapshot recovery and added a maintainer acquisition and update workflow.
 
+## Phase 5 review
+
+The local public-client simulation, private archive verification and release audit prepare the first beta. The next release decision requires authorization and verification of the attributed WDI asset from a clean installation. Run the native macOS and hosted checks when authorized. District boundaries, census links and real population density remain deferred. [Release audit](release-audit.md) · [Recovery policy](updates.md)
+
 ## Phase 4 review
 
 Phase 4 adds historical national and regional polygons, optional GIS dependencies, coverage auditing and release-paired statistical alignment. A subsequent review should seek a dated UBOS administrative code list, an explicit city and special-area correspondence, a documented water/land footprint and permission for the intended distribution. Native macOS and hosted CI execution remain verification priorities. The WDI-only release asset awaits explicit authorization. [Geographic evidence](boundary-sources.md)

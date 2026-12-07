@@ -66,6 +66,7 @@ def test_backup_source_failure_preserves_previous_bundle(bundle):
         "digest",
         "symlink",
         "changed-license",
+        "unsupported-format",
         "large",
         "compression",
         "truncated",
@@ -80,6 +81,8 @@ def test_archive_rejection(bundle, tmp_path, monkeypatch, change):
         index = json.loads(original.read("manifest.json"))
         if change == "changed-license":
             index["releases"][0]["license"] = "unreviewed"
+        if change == "unsupported-format":
+            index["archive_format"] = 2
         out.writestr("manifest.json", json.dumps(index))
         data = original.read(name)
         if change in {"bad-path", "backslash", "drive"}:

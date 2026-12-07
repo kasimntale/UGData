@@ -1,6 +1,6 @@
 # UGData
 
-Version 0.1.0.dev4 also includes a historical national outline and four regional polygons for Uganda. Install `python -m pip install ".[geo]"` from this checkout, then use `ug.load_geo("geography.regions")`. The 2017 outlines have materially different coverage from the 2020 humanitarian boundary. A population-density map requires a verified geographic correspondence. [Geospatial guide and examples](docs/geospatial.md)
+Version 0.1.0.dev5 includes a historical national outline and four regional polygons for Uganda. Install `python -m pip install ".[geo]"` from this checkout, then use `ug.load_geo("geography.regions")`. The 2017 outlines have materially different coverage from the 2020 humanitarian boundary. A population-density map requires a verified geographic correspondence. [Geospatial guide and examples](docs/geospatial.md)
 
 UGData provides reproducible access to public Ugandan aggregate statistics. The catalog includes 26 national World Development Indicators (WDI) and one Uganda Bureau of Statistics (UBOS) population projections table. Discover releases offline, download their verified source bytes or load typed pandas DataFrames.
 
@@ -49,6 +49,7 @@ import ugdata as ug
 
 dataset = "population.national"
 print(ug.versions(dataset))
+print(ug.check_updates(dataset))
 release = ug.info(dataset).version
 path = ug.download(dataset, version=release)
 frame = ug.load(dataset, version=release, offline=True)
@@ -69,4 +70,4 @@ See the [architecture](docs/architecture.md), [contributor workflow](CONTRIBUTIN
 
 For inclusive filters, comparison keys, release provenance and aggregate formulas, see the [research examples](docs/analysis.md). The [quality guide](docs/quality.md) describes the findings returned by `validate` and `quality_report`.
 
-Use the [portable backup and restore instructions](docs/snapshots.md) to recover reviewed releases on a new installation or to check which provider notices apply to a proposed distribution.
+On a fresh installation the 29 releases currently depend on exact bytes at their source URLs or a compatible local backup. The WDI public archive client is implemented and tested locally. A public asset still requires authorization, publication and a trusted catalog pin. For local recovery, use `ug.cache_report()` to inspect both stores and `ug.recover_cache(dataset)` to restore a damaged working copy. [Update policy](docs/updates.md) · [Cache management](docs/cache.md) · [Portable backup and rights](docs/snapshots.md) · [Export and provenance](docs/exports.md)

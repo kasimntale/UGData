@@ -1,5 +1,7 @@
 # Contributing
 
+For release changes, run both base-only and GIS-enabled suites, then invoke `python -m pytest integration` separately. Measure runtime branches with `python -m coverage run -m pytest` and `python -m coverage report -m`. Install both built distributions in clean environments, inspect their members and restore compatible historical archives. Run the acceptance scripts with normal assertions enabled. Public WDI retrieval must pass its offline simulation before any authorized asset can be registered. [Release checks](docs/release-audit.md) · [Catalog update policy](docs/updates.md)
+
 Use `python -m pip install -e ".[dev,geo]"` for spatial changes. The base suite must still pass with GIS libraries absent. Keep offline fixtures synthetic. Run `python -m pytest integration/test_live_geo.py` separately to compare every raw feature and its coordinates with the pinned GeoDataFrame.
 
 Before admitting a boundary file, record original provider, release URL, download timestamp, digest, license evidence, CRS, source identifiers, geographic vintage, feature counts and a coverage comparison. Inspect the publisher's full-resolution source. Register reviewed metadata in `src/ugdata/spatial-reviewed.json` and preserve the raw object privately. A change in geometry, attribution or schema requires review. Geographic joins require independent release-paired correspondence and a clear disposition for every unmatched or disputed area. [Boundary research](docs/boundary-sources.md)

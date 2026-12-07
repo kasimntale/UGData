@@ -32,6 +32,8 @@ The importer only opens the exact member names derived from trusted registry dig
 
 ## Restoring spatial and historical releases
 
+Dev5 retains format 1 and authenticates the original dev3 statistical archive and dev4 geographic archive against installed release records. The public WDI path additionally authenticates the whole ZIP digest and compares its exact set of dataset/version pairs with the asset pin before importing anything. Keep a trusted compatible wheel with any archive whose records may later leave the installed catalog. Restoring an archive does not add records to the registry. [Public recovery and updates](updates.md)
+
 Both geospatial sources fit within format 1 as individual GeoJSON files. Use `backup(path, dataset_ids=["geography.national", "geography.regions"], source_dir=cache)` after downloading both releases there. Restore into an empty user-controlled directory and pass that directory as `cache_dir` with `offline=True`. The Phase 4 catalog can authenticate the original Phase 3 statistical manifests. Newly available spatial fields are omitted when serializing older tabular records. Any historical release whose reviewed manifest is absent still needs the corresponding trusted catalog or wheel. [Worked example](geospatial.md)
 
 The 8 MiB object ceiling remains in force. The larger HDX archive is a research input with multiple members. Introducing its layers would require a reviewed acquisition and derivation contract. Geometry bundles and shapefile sidecars are outside the current loading format.

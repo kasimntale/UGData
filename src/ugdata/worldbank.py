@@ -84,7 +84,12 @@ class WorldBankAdapter:
 
 def parse_population(path: Path, record: DatasetMetadata) -> pd.DataFrame:
     """Validate and normalize all source rows, preserving integers and explicit nulls."""
-    frame = parse_series(path.read_bytes(), record.indicator or "SP.POP.TOTL", record.value_rule)
+    return parse_population_bytes(path.read_bytes(), record)
+
+
+def parse_population_bytes(raw: bytes, record: DatasetMetadata) -> pd.DataFrame:
+    """Attach a release after checking the same bytes used by the raw-schema audit."""
+    frame = parse_series(raw, record.indicator or "SP.POP.TOTL", record.value_rule)
     if (
         record.snapshot
         and record.snapshot.upstream_updated
@@ -130,6 +135,10 @@ def parse_series(raw: bytes, indicator: str, rule: str) -> pd.DataFrame:
                 if rule != "count" and population is not None:
                     if type(population) not in (int, float) or not math.isfinite(population):
                         raise DataFormatError("Expected a finite numeric observation")
+                    if type(population) is int and int(float(population)) != population:
+                        raise DataFormatError(
+                            "Source integer is not exactly representable as Float64"
+                        )
                     if rule in {"share", "positive"} and population < 0:
                         raise DataFormatError("Unexpected negative observation")
                     if rule == "share" and population > 100:

@@ -170,7 +170,7 @@ def validate(folder: Path, reviewed: dict) -> tuple[dict, dict]:
     staged = Path(retrieval.locator)
     raw = staged.read_bytes()
     candidate = inspect_capture(capture, raw)
-    # Candidate evidence is reportable even when changed terms suspend archive retention.
+    # Recovery can replenish reviewed bytes. Candidate-only bytes stay in staging.
     prior = reviewed.get(candidate["id"])
     if prior:
         old = snapshot_dir() / prior["sha256"]
@@ -178,8 +178,8 @@ def validate(folder: Path, reviewed: dict) -> tuple[dict, dict]:
     else:
         old_raw = None
     changes = compare(candidate, prior, old_raw, raw)
-    if candidate["license"] == "CC BY-4.0" and not changes.get("potential_rights_changes"):
-        materialize(retrieval, {"local": LocalFileAdapter()}, snapshot_dir())
-    else:
+    if candidate["license"] != "CC BY-4.0" or changes.get("potential_rights_changes"):
         changes["rights_review_required"] = True
+    elif prior and prior["sha256"] == candidate["sha256"]:
+        materialize(retrieval, {"local": LocalFileAdapter()}, snapshot_dir())
     return candidate, changes

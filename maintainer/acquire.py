@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 from ugdata.adapters import LocalFileAdapter
 from ugdata.cache import materialize, snapshot_dir
 from ugdata.https import HTTPSAdapter
+from ugdata.json_input import read_json
 from ugdata.metadata import Retrieval
 from ugdata.worldbank import WorldBankAdapter
 
@@ -40,17 +41,25 @@ def capture(dataset_id: str, code: str, rule: str, resume: bool) -> None:
     """Discover the source-specific metadata and stage all pages of the Uganda series."""
     target = WORK / dataset_id
     if resume and (target / "capture.json").exists():
-        return
+        previous = read_json((target / "capture.json").read_bytes())
+        if (previous.get("id"), previous.get("code"), previous.get("rule")) == (
+            dataset_id,
+            code,
+            rule,
+        ):
+            return
     transport = HTTPSAdapter(("api.worldbank.org",))
     evidence = f"{API}/sources/2/series/{code}/metadata?format=json"
     with transport.fetch(evidence) as f:
-        response = json.load(f)
+        response = read_json(f.read())
     (source,) = response["source"]
     (concept,) = source["concept"]
     (series,) = concept["variable"]
     if (source["id"], concept["id"], series["id"]) != ("2", "Series", code):
         raise ValueError("Unexpected series metadata")
     fields = {x["id"]: x["value"] for x in series["metatype"]}
+    if len(fields) != len(series["metatype"]):
+        raise ValueError("Ambiguous duplicate series metadata identifiers")
     endpoint = f"{API}/country/UGA/indicator/{code}?format=json&per_page=100"
     with WorldBankAdapter(transport).fetch(endpoint) as stream:
         raw = stream.read()
@@ -76,7 +85,7 @@ def check_projections(target: Path, prior: dict | None) -> tuple[dict, dict]:
     changes = compare(candidate, prior, old.read_bytes() if old and old.exists() else None, raw)
     staged = target / digest
     atomic(staged, raw)
-    if not changes.get("potential_rights_changes"):
+    if prior and prior["sha256"] == digest and not changes.get("potential_rights_changes"):
         materialize(
             Retrieval("local", str(staged.resolve()), digest),
             {"local": LocalFileAdapter()},

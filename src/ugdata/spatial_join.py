@@ -6,6 +6,7 @@ from dataclasses import asdict, dataclass
 import pandas as pd
 
 from .metadata import DatasetMetadata
+from .spatial import _require_polygons
 
 Release = tuple[str, str, str]
 AreaKey = tuple[str, ...]
@@ -60,7 +61,8 @@ def join_geo(boundaries, population, *, strict=True, crosswalk: GeoCrosswalk | N
     ):
         raise ValueError("Select nonempty tables with unique columns and a boolean strict option")
     spec = boundary.spatial
-    if getattr(boundaries, "crs", None) is None or boundaries.geometry.name != "geometry":
+    _require_polygons(boundaries)
+    if boundaries.geometry.name != "geometry":
         raise ValueError("Boundaries require an active geometry column and known CRS")
     reserved = {"_ug_match", "_ug_status", "join_status"}
     if reserved.intersection(boundaries.columns) or (reserved | {"geometry"}).intersection(
@@ -70,9 +72,14 @@ def join_geo(boundaries, population, *, strict=True, crosswalk: GeoCrosswalk | N
     if (
         not {"year", measure}.issubset(population)
         or population.year.isna().any()
+        or not pd.api.types.is_integer_dtype(population.year)
+        or pd.api.types.is_bool_dtype(population.year)
         or (population.year.nunique() != 1)
     ):
         raise ValueError("Select a single source year and its registered measure")
+    first, last = statistics.source_years or (1, 9999)
+    if not first <= int(population.year.iloc[0]) <= last:
+        raise ValueError("Selected year is outside the statistical release")
     if statistics.format == "ubos-projections-v1":
         keys = ["area_type", "parent", "area"]
         if not {*keys, "sex"}.issubset(population) or (
@@ -122,7 +129,8 @@ def join_geo(boundaries, population, *, strict=True, crosswalk: GeoCrosswalk | N
     ):
         raise GeoJoinError("Crosswalk requires the exact release pair and checksums", report)
     if (
-        not crosswalk.evidence.strip()
+        not isinstance(crosswalk.evidence, str)
+        or not crosswalk.evidence.strip()
         or level != crosswalk.statistical_level
         or spec.admin_level != crosswalk.boundary_level
         or spec.admin_level != level
@@ -207,6 +215,7 @@ def population_density(joined):
         or (
             "join_status" not in joined
             or joined.empty
+            or joined.join_status.isna().any()
             or not joined.join_status.eq("matched").all()
         )
     ):
@@ -231,5 +240,6 @@ def population_density(joined):
             "WGS84 ellipsoidal polygon area in km², subtracting interior holes",
             "population_density = population / area_km2",
         ),
+        formula="population_density = population / area_km2",
     )
     return result

@@ -14,11 +14,12 @@ if TYPE_CHECKING:
 import pandas as pd
 
 from .adapters import SourceAdapter
+from .cache import read_release_bytes
 from .errors import ChecksumError, DataFormatError
 from .metadata import DatasetMetadata
 from .registry import DatasetRegistry
 from .ubos import parse_projections
-from .worldbank import parse_population
+from .worldbank import parse_population_bytes
 
 Severity = Literal["failure", "warning", "info"]
 
@@ -302,7 +303,7 @@ def quality_report(
             offline=offline,
             **options,
         )
-        raw = path.read_bytes()
+        raw = read_release_bytes(path, record.retrieval)
         if record.spatial is not None:
             from .spatial import audit_geo_bytes
 
@@ -310,7 +311,7 @@ def quality_report(
         if record.format == "ubos-projections-v1":
             frame = parse_projections(raw)
         elif record.format in {"wdi-population-v1", "wdi-series-v1"}:
-            frame = parse_population(path, record)
+            frame = parse_population_bytes(raw, record)
         else:
             raise DataFormatError(f"Unsupported table format {record.format!r}")
         report = audit_frame(record, frame)

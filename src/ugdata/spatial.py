@@ -138,6 +138,11 @@ def audit_geo_bytes(raw: bytes, record: DatasetMetadata) -> tuple[gpd.GeoDataFra
             raise DataFormatError("Missing polygon coordinates")
         for part in parts:
             _check_polygon(part)
+        if "id" in feature and (
+            type(feature["id"]) not in (str, int, float)
+            or (type(feature["id"]) is float and not math.isfinite(feature["id"]))
+        ):
+            raise DataFormatError("GeoJSON feature id must be a string or finite number")
         geometries.append(shapely.geometry.shape(geom))
         properties.append(attributes)
         ids.append(feature.get("id"))
@@ -276,7 +281,11 @@ def validate_geo_frame(frame: gpd.GeoDataFrame, record: DatasetMetadata) -> Spat
 
 def _require_polygons(frame):
     gpd, _, _ = _geo()
-    if not isinstance(frame, gpd.GeoDataFrame) or frame.crs is None:
+    if (
+        not isinstance(frame, gpd.GeoDataFrame)
+        or frame.active_geometry_name not in frame.columns
+        or frame.crs is None
+    ):
         raise ValueError("Provide a GeoDataFrame with a known CRS.")
     geometry = frame.geometry
     if not (
@@ -322,7 +331,16 @@ def area_km2(frame: gpd.GeoDataFrame) -> pd.Series:
                 raise ValueError("Polygon does not have a finite positive geodesic area.")
             total += area
         areas.append(total / 1_000_000)
-    return pd.Series(areas, index=frame.index, name="area_km2", dtype="float64")
+    result = pd.Series(areas, index=frame.index, name="area_km2", dtype="float64")
+    result.attrs = dict(frame.attrs)
+    result.attrs.update(
+        unit="km²",
+        transformations=(
+            *frame.attrs.get("transformations", ()),
+            "WGS84 ellipsoidal polygon area in km², subtracting interior holes",
+        ),
+    )
+    return result
 
 
 def distance_km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:

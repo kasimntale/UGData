@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0.dev5 (local release review)
+
+- Added explicit reviewed-version discovery and installation, cache inspection, selected removal and verified local recovery.
+- Added retrieval of catalog-pinned WDI release assets, with exact archive membership and provider notices. The public asset inventory is empty pending publication authorization.
+- Hardened file publication, verified parser input, numeric fidelity, geographic joins and CSV export. Added repeatable offline benchmarks and branch coverage. [Release audit](docs/release-audit.md)
+
 ## 0.1.0.dev4 (local review)
 
 - Admitted two pinned geoBoundaries releases representing 2017. Both carry source attribution, ODbL terms, CRS, feature identifiers and a coverage warning.
