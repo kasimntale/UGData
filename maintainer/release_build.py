@@ -40,6 +40,11 @@ def main():
                         for member in source:
                             member.mtime = epoch
                             member.pax_headers.pop("mtime", None)
+                            # Host account IDs are not part of the source release.
+                            member.uid = member.gid = 0
+                            member.uname = member.gname = ""
+                            for field in ("uid", "gid", "uname", "gname"):
+                                member.pax_headers.pop(field, None)
                             if member.isfile():
                                 with source.extractfile(member) as content:
                                     output.addfile(member, content)

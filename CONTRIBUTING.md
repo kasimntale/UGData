@@ -29,7 +29,10 @@ For timestamp-stable release artifacts, install the build backend from pyproject
 in the build environment, set SOURCE_DATE_EPOCH to the reviewed checkpoint Unix
 timestamp and run `python -m maintainer.release_build --version VERSION` with the
 exact version declared in pyproject.toml. This wraps the ordinary
-build and normalizes only the local source archive's tar and gzip timestamps.
+build and normalizes the local source archive's tar/gzip timestamps and build-account
+ownership fields. Build from a clean native Linux checkout with ordinary Git file
+permissions; Windows-mounted permissions can change archive metadata. The final
+Linux release rehearsal must match the independently rebuilt distribution digests.
 Inspect and compare independent builds before publication. The wheel continues to
 use the build backend's SOURCE_DATE_EPOCH support.
 
