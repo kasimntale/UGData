@@ -83,8 +83,9 @@ and a separate job verifies generated documentation, strict site output and work
 Live publisher checks use an explicit manual workflow. Ordinary checks use synthetic
 fixtures and require no private snapshots or credentials.
 
-No hosted workflow was run in this phase. Native macOS and hosted Ubuntu/Windows
-remain unverified. External actions are pinned to full commit IDs. Checkout
+No hosted workflow had run during the initial local preparation. The subsequently
+authorized hosted execution and its actual results are recorded below. External
+actions are pinned to full commit IDs. Checkout
 credential persistence is disabled. Publishing templates use protected environments,
 explicit manual acknowledgements and narrowly scoped job permissions. Their approval
 inputs complement required environment review and release-branch restrictions.
@@ -196,7 +197,8 @@ Pages, repository visibility changes and deployment require approval.
 - Confirm authenticated PyPI/TestPyPI ownership, registration eligibility, two-factor
   protection and exact trusted-publisher configuration.
 - Complete the authorized hosted CI after the Actions allowance/spending-cap check,
-  then resolve any actual platform failures. Native macOS remains unexecuted.
+  then resolve any actual platform failures. Native macOS has now executed;
+  corrected-source verification is still required after the documentation fix.
   Public visibility still requires separate approval.
 - Approve the WDI-only release asset, verify actual public recovery, review its real
   trusted pin and rebuild the final package.
@@ -364,6 +366,8 @@ with duplicate-key rejection. Production modules, dataset pins and quality
 inventories still have no diff against the Phase 5 checkpoint. No offline or live
 runtime test result is attributed to this workflow-ordering change.
 
+Status during the earlier billing hold, before the user's manual confirmation:
+
 | Hosted platform | Actual status | Result/run URL |
 | --- | --- | --- |
 | Native macOS | Not started; billing verification pending | None |
@@ -377,6 +381,48 @@ report before execution. Publication remains NO-GO: hosted runtime evidence,
 actual public WDI recovery, security/publisher setup and separate publication
 approvals are still outstanding. No billing setting or repository visibility was
 changed. This configuration/report update is committed with a CI skip marker.
+
+### Hosted execution after manual spending-limit confirmation
+
+The user confirmed a configured GitHub Actions spending limit of USD 0.00 and
+explicitly instructed execution using included capacity only. This is manual user
+confirmation, not independent API verification: billing endpoints remain inaccessible.
+No subscription, spending control, paid runner or purchased capacity was changed.
+If GitHub reports allowance exhaustion, stop rather than retrying or raising limits.
+
+The first actual run is [47813616856](https://github.com/kasimntale/UGData/actions/runs/47813616856),
+manually dispatched on source commit 112edc78afd4df160850094da0e609fb85f9e3c6.
+It completed all 40 jobs: **28 succeeded and 12 failed**. All three packaging jobs
+and the strict documentation/lint preflight succeeded. All 12 failures were the
+generated API consistency check on Python 3.10 and 3.13, in base and GIS jobs on
+each OS. Their logs were inspected individually; no other test failed. Each failing
+base job reported 175 passed, four skipped and one failed; each failing GIS job
+reported 213 passed, one skipped and one failed. No allowance-exhaustion error was
+observed. Actual remaining allowance and invoiced usage cannot be read through
+the available billing credential.
+
+Two documentation-rendering defects were reproduced locally:
+
+- pandas 2 identifies DataFrame under pandas.core.frame, while newer pandas exposes
+  the public pandas namespace. The same return contract produced different text.
+- Python 3.13 identifies Path under pathlib._local, while other tested interpreters
+  expose the public pathlib namespace. Direct, union and nested Path annotations
+  therefore caused reference drift.
+
+maintainer/documentation.py now renders those two known aliases using their public
+names. Runtime signatures, parameter checking, production modules, reviewed
+metadata and original data remain unchanged. Four parametrized regression cases
+exercise both implementation and public namespaces; the new cases failed before
+the fixes. All five documentation tests then passed on isolated Windows Python
+3.10.20 and 3.13.1 environments. Complete base suites passed on both: **179 passed,
+five skipped**, in 19.63 and 19.05 seconds respectively. Ruff lint/format passed
+for 119 Python files. Strict MkDocs passed in 3.29 seconds; 38 pages and 2,286 local
+links/resources were checked.
+
+A new source commit/run is necessary to verify the corrected generator. Re-running
+the old failed jobs would check out the old source and repeat the deterministic
+failure. No old jobs were retried speculatively. Subsequent transient failures
+should use failed-job reruns; report-only commits retain CI skip markers.
 
 ## Verification appendix
 
@@ -473,8 +519,10 @@ native-library limitations are described above. Checks were performed on
 2026-12-07. A WSL systemd user-session startup warning did not prevent the recorded
 test runs from completing successfully.
 
-The final scanner/workflow recheck could not start through the older development
-.venv because its original system Python installation was no longer present. The
-same checks were rerun through the isolated release and documentation environments.
-This local environment problem does not change the earlier execution receipts;
-recreate that development virtual environment before using it again.
+An earlier sandboxed scanner/workflow recheck could not start through the development
+.venv. The initial diagnosis of a missing system interpreter was incorrect: an
+authorized unsandboxed version check subsequently returned Python 3.12.10. The
+launch failure was restricted access to that interpreter. The scanner/workflow
+checks had passed through isolated release/documentation environments. No virtual
+environment rebuild is required merely because of that sandbox error. Python
+3.13 local diagnosis likewise required authorized access to its system interpreter.

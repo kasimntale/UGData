@@ -100,7 +100,12 @@ def signature(obj):
         p.replace(default="<installed catalog>") if isinstance(p.default, ug.DatasetRegistry) else p
         for p in value.parameters.values()
     ]
-    return str(value.replace(parameters=params))
+    # Implementation modules vary between pandas/Python versions; public names do not.
+    return (
+        str(value.replace(parameters=params))
+        .replace("pandas.core.frame.DataFrame", "pandas.DataFrame")
+        .replace("pathlib._local.Path", "pathlib.Path")
+    )
 
 
 def api():
