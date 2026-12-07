@@ -37,8 +37,8 @@ Maintainer additions cover WDI archive preparation/public verification, publicat
 gating, history scanning, workflow parsing and isolated installation checks. Three
 synthetic regression cases test the publication gate. Production runtime modules,
 dataset pins and checked-in quality inventories remain unchanged. Earlier Phase 6
-documentation also remains in the working tree because that phase was reviewed
-locally without a subsequent commit.
+documentation was still uncommitted at the start of this phase and is included
+in the reviewed source commit recorded below.
 
 ## 4. Dataset integrity verification
 
@@ -195,8 +195,9 @@ Pages, repository visibility changes and deployment require approval.
   repository configuration.
 - Confirm authenticated PyPI/TestPyPI ownership, registration eligibility, two-factor
   protection and exact trusted-publisher configuration.
-- Approve source push/visibility and hosted CI, then resolve any actual platform
-  failures. Native macOS remains unexecuted.
+- Complete the authorized hosted CI after the Actions allowance/spending-cap check,
+  then resolve any actual platform failures. Native macOS remains unexecuted.
+  Public visibility still requires separate approval.
 - Approve the WDI-only release asset, verify actual public recovery, review its real
   trusted pin and rebuild the final package.
 - Approve and verify documentation deployment and the final package uploads.
@@ -308,6 +309,31 @@ passed in 0.99 seconds. Their initial sandboxed attempt failed during temporary
 directory setup; the authorized unsandboxed rerun passed without a source change.
 The local inventory helper was corrected to include the older wdi-population-v1
 adapter as well as wdi-series-v1, then confirmed the 26 WDI releases and 1,716 rows.
+
+#### Private push receipt and hosted CI status
+
+- Source commit: [df36fc77c0128790b9a30951bc0f883ac33f715a](https://github.com/kasimntale/UGData/commit/df36fc77c0128790b9a30951bc0f883ac33f715a).
+- Parent: Phase 5 checkpoint 1c00c8ecc2bc1e10d25c3f6a326fdd84938567b8.
+- Author and committer: Ntale Kasim with the approved GitHub no-reply address.
+- Push: succeeded without force; remote refs/heads/main was independently checked
+  against the complete source SHA. The original checkpoint ancestry is intact.
+- Repository metadata still reports private. No visibility setting was changed.
+- Final committed-history scan: 143 current files and 260 reachable historical
+  blobs, zero configured findings in either set.
+- Current strict site build: passed in 5.35 seconds; 38 HTML pages and 2,286 internal
+  links/resources verified. Lint, formatting, generated references and workflow
+  parsing passed before the source commit.
+- [Prepared cross-platform CI](https://github.com/kasimntale/UGData/actions/workflows/ci.yml).
+- Hosted Windows, Ubuntu and macOS: **not executed yet**. GitHub returned zero push
+  workflow runs for the source SHA, consistent with the intentional skip marker.
+  There is no actual hosted run URL or hosted test result to report yet.
+
+The remaining immediate dependency is confirmation of included Actions capacity
+and a stop-usage spending cap, since the available API credential cannot read those
+settings. CI execution itself is already authorized; this is missing billing
+information, not a request to reauthorize the source push or tests. No paid budget,
+account plan or runner class was changed. Publishing workflows remain inactive;
+no packages, datasets, Pages or Trusted Publisher registrations were published.
 
 ## Verification appendix
 
