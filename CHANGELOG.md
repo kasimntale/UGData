@@ -6,6 +6,8 @@
   production PyPI through the protected OIDC workflow with owner approval.
 - Verified published artifact hashes and prepared separate repository/site
   documentation updates. Immutable package files retain their approved README.
+- Kept long checksum tokens inside mobile documentation tables by applying the
+  table-cell wrapping rule to inline code as well as the surrounding cell.
 
 - Published the attributed 26-release WDI archive as an immutable GitHub data release
   and pinned its reviewed digest and actual asset identity. UBOS and geographic

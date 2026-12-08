@@ -4,6 +4,6 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-heigh
 pre { border: 1px solid #d9e2df; border-radius: .25rem; }
 td, th { vertical-align: top; }
 td, th, h1, h2, h3 { overflow-wrap: anywhere; }
-td code { white-space: normal; }
+td code { white-space: normal; overflow-wrap: anywhere; }
 a:focus-visible { outline: 3px solid #b67c00; outline-offset: 3px; }
 @media (min-width: 1200px) { .container { max-width: 1160px; } }
