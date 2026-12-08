@@ -15,9 +15,9 @@ python -m pip install ugdata
 python -m pip install "ugdata[geo]"
 ```
 
-[PyPI 0.1.0](https://pypi.org/project/ugdata/0.1.0/) Â·
-[Documentation](https://kasimntale.github.io/UGData/) Â·
-[Installation](https://kasimntale.github.io/UGData/installation.html) Â·
+[PyPI 0.1.0](https://pypi.org/project/ugdata/0.1.0/) ·
+[Documentation](https://kasimntale.github.io/UGData/) ·
+[Installation](https://kasimntale.github.io/UGData/installation.html) ·
 [Catalog](https://kasimntale.github.io/UGData/catalog.html)
 
 ## Statistical analysis and optional geography
@@ -53,7 +53,7 @@ passed. Each production installation discovers all 29 datasets and recovers all
 26 WDI releases anonymously. The installed GIS suite passed 218 tests, with two
 platform skips. Exact results and limits are recorded in the [Phase 7C report](https://github.com/kasimntale/UGData/blob/main/PHASE7C_REPORT.md).
 The earlier cross-platform matrix covers
-Windows, Ubuntu and native Apple Silicon macOS on Python 3.10â€“3.15.
+Windows, Ubuntu and native Apple Silicon macOS on Python 3.10–3.15.
 
 The polygons represent 2017. Current district/city boundaries and real
 population-density mapping remain unsupported. The surface discrepancy and

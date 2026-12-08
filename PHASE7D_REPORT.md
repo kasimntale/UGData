@@ -285,6 +285,18 @@ The original failed mobile check, narrow diagnosis, correction and capture-helpe
 failure are preserved alongside successful final checks. This report does not
 erase accepted geographic/native/coverage limitations or earlier phase history.
 
+The initial completion report was published and merged through
+[PR #4](https://github.com/kasimntale/UGData/pull/4), commit
+`7c3b584414963729dad86906e3938895d35bf95a`. Final text verification exposed a
+PowerShell default-decoding issue: the report itself matched when read explicitly
+as UTF-8, while three separators and one version-range dash in the generated
+release-note prose needed normalization. Only those characters were corrected
+in `RELEASE_v0.1.0.md` and the GitHub release body, with another documentation-only
+PR. Immutable-release title/notes edits are allowed separately from the locked
+tag and assets; before/after assertions confirmed the exact source and both
+approved asset hashes unchanged. No site or package redeployment was needed for
+that prose-only correction. [Immutable release protections](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases)
+
 **Stop at the completed UGData 0.1.0 release boundary.** No new package version,
 dataset pin, production functionality, AI integration, paid infrastructure or
 unapproved outreach follows from this finalization.
