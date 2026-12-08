@@ -27,9 +27,12 @@ The source repository is public and Private Vulnerability Reporting is enabled.
 The immutable WDI-only data release is published; its real ZIP asset ID is 845550762
 with the reviewed digest pinned in the client. Anonymous empty-cache recovery and
 offline counts passed. The conduct email is kasimntale2@gmail.com. Package-index
-publisher registration, package ownership and upload approval remain pending. Individual
-accounts are user-confirmed as PyPI `kasim256` and TestPyPI `kcm256`; their exact
+publisher setup and the exact 0.1.0 uploads completed after owner verification and
+protected OIDC approval. Individual accounts are PyPI `kasim256` and TestPyPI `kcm256`; their exact
 [Trusted Publisher settings](public-release.md#trusted-publisher-settings) are
-documented separately. Account creation does not establish package ownership or
-reserve its name. Independent signed catalog
+documented separately. Publication evidence is recorded in the Phase 7B/7C reports.
+The official [software release](https://github.com/kasimntale/UGData/releases/tag/v0.1.0)
+uses the exact reviewed source tag and attaches only the approved package files.
+Future uploads, tags, merges and Pages deployments require the applicable owner
+authorization. Published 0.1.0 files cannot be overwritten. Independent signed catalog
 distribution remains deferred. [Updates](updates.md) · [Rights](licensing.md) · [Security](security.md)

@@ -1,8 +1,8 @@
 # Development roadmap
 
-## Phase 7 private CI review
+## Phase 7 public release
 
-The source and preserved history are in the private kasimntale/UGData repository.
+The source and preserved history are in the public kasimntale/UGData repository.
 Hosted Windows, Ubuntu and native Apple Silicon macOS base/GIS tests passed for
 Python 3.10–3.15, together with packaging and strict documentation checks. Two
 API-reference rendering differences were fixed without changing runtime APIs or
@@ -13,7 +13,11 @@ The authorized public stage published the attributed WDI-only archive, retained
 its reviewed digest, installed the real asset pin and verified anonymous recovery.
 Source is public and Private Vulnerability Reporting is enabled. Documentation
 deployment and final build acceptance are recorded in the Phase 7 report.
-Package-index publisher setup and explicit upload approval remain pending. The catalog remains frozen at 29
+TestPyPI and production PyPI 0.1.0 publication completed through protected OIDC
+workflows after separate owner authorization and verification. The official
+GitHub software release and tag preserve the exact reviewed source independently
+of later documentation updates. Future releases and deployment operations require
+owner authorization. The catalog remains frozen at 29
 records. Earlier review priorities below describe their phase's status; current
 platform evidence is recorded above.
 

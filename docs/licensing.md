@@ -36,8 +36,9 @@ CITATION.cff credits Ntale Kasim using the author's supplied public name and Git
 profile. The intended repository is kasimntale/UGData. The intended documentation
 location is configured for its GitHub Pages subpath. The confirmed conduct contact
 is [kasimntale2@gmail.com](mailto:kasimntale2@gmail.com). Private Vulnerability Reporting
-is enabled. Package-index publisher registration, ownership verification and upload
-approval remain pending. No DOI, ORCID or affiliation has been assigned.
+is enabled. UGData 0.1.0 is published on production PyPI after account-owner
+verification and protected OIDC approval. Package publication does not extend
+dataset rights. No DOI, ORCID or affiliation has been assigned.
 
 ```python
 import ugdata as ug
