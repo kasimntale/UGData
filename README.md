@@ -1,25 +1,40 @@
 # UGData
 
+[![PyPI version](https://img.shields.io/pypi/v/ugdata.svg)](https://pypi.org/project/ugdata/)
+[![Package checks](https://github.com/kasimntale/UGData/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kasimntale/UGData/actions/workflows/ci.yml)
+
 UGData provides reviewed Ugandan statistics and historical boundaries through Python.
 It helps researchers, analysts and developers retain source definitions, missing
 values, versions and attribution while working with ordinary pandas tables.
 
-Version 0.1.0 is prepared for package-index review. Source code and the reviewed
-WDI snapshot archive are public; TestPyPI and PyPI package uploads remain pending.
+Version [0.1.0 is available on PyPI](https://pypi.org/project/ugdata/0.1.0/).
+Source code, documentation and the reviewed WDI snapshot archive are public.
+[Documentation](https://kasimntale.github.io/UGData/) ·
+[Dataset catalog](https://kasimntale.github.io/UGData/catalog.html) ·
+[GitHub repository](https://github.com/kasimntale/UGData) ·
+[Software release](https://github.com/kasimntale/UGData/releases/tag/v0.1.0)
+
 Lead author and maintainer Ntale Kasim maintains UGData independently. Its 29 datasets include 27 statistical
 tables with 14,352 source rows, 13,934 populated values and 418 preserved nulls,
 plus five features in two historical geographic layers. UGData is not officially
 affiliated with the Ugandan government, UBOS or the World Bank. Publisher credits
 identify original data sources.
 
-## Install locally
+## Install
 
-Use Python 3.10+. Create a virtual environment from the checkout with
-`python -m venv .venv`. On Windows run `.\.venv\Scripts\python.exe -m pip install .`.
-On macOS/Linux use `.venv/bin/python -m pip install .`. Use that interpreter for
-subsequent commands. A supplied local wheel can replace `.`. Select `".[geo]"`
-from the checkout for optional GIS. Public PyPI installation requires approved
-registration and publication. [Installation guide](https://kasimntale.github.io/UGData/installation.html)
+Use Python 3.10+ and a virtual environment. Install from production PyPI:
+
+```shell
+pip install ugdata
+pip install "ugdata[geo]"
+```
+
+The second command adds optional GIS dependencies. The base package requires
+pandas and does not require GIS. [Platform-specific installation](https://kasimntale.github.io/UGData/installation.html)
+
+The published 0.1.0 wheel and source distribution retain their approved bytes,
+including historical pending-publication wording. Repository documentation can
+be updated separately; it does not replace those immutable package artifacts.
 
 ## Start with metadata
 

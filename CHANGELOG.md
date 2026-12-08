@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 (package-index publication pending)
+## 0.1.0 (2026-12-08)
+
+- Published the exact reviewed wheel and source distribution to TestPyPI and
+  production PyPI through the protected OIDC workflow with owner approval.
+- Verified published artifact hashes and prepared separate repository/site
+  documentation updates. Immutable package files retain their approved README.
 
 - Published the attributed 26-release WDI archive as an immutable GitHub data release
   and pinned its reviewed digest and actual asset identity. UBOS and geographic
@@ -10,7 +15,10 @@
 
 - Prepared release verification, WDI-only archive notices and manual publication workflow templates.
 - Preserved all 29 reviewed releases and backward-compatible runtime interfaces.
-- Public release remains subject to identity, platform, security-contact and actual historical-recovery approval gates.
+- Completed identity, platform, security-contact and actual historical-recovery
+  gates before package publication. Published the official GitHub software release
+  and exact-source v0.1.0 tag; repository/site documentation is maintained
+  separately from immutable package artifacts.
 
 ## 0.1.0.dev6 (local documentation review)
 

@@ -1,10 +1,11 @@
 # Public distribution and package publishing
 
 UGData source is public at [kasimntale/UGData](https://github.com/kasimntale/UGData).
-Ntale Kasim is the author and lead maintainer. Version 0.1.0 remains pending
-TestPyPI and PyPI upload approval. The configured documentation URL is
+Ntale Kasim is the author and lead maintainer. Version 0.1.0 is published on
+[production PyPI](https://pypi.org/project/ugdata/0.1.0/) and
+[TestPyPI](https://test.pypi.org/project/ugdata/0.1.0/). The configured documentation URL is
 [kasimntale.github.io/UGData](https://kasimntale.github.io/UGData/). Actual deployment
-and acceptance results are recorded in the Phase 7 report.
+and acceptance results are recorded in the Phase 7 and Phase 7C reports.
 
 ## Reviewed public WDI archive
 
@@ -35,9 +36,10 @@ Ordinary regression CI remains independent of real data downloads.
 
 ## Trusted Publisher settings
 
-The user confirmed individual accounts `kasim256` on PyPI and `kcm256` on TestPyPI.
-Authenticated publisher registration, 2FA and eventual package ownership require
-account-owner verification. No package-index upload is authorized yet.
+The account owner confirmed verified email, two-factor authentication and the
+exact publishers below for `kasim256` on PyPI and `kcm256` on TestPyPI. The
+authorized 0.1.0 publications succeeded through these protected OIDC workflows.
+Future registrations, uploads and changed versions need their own authorization.
 
 - [PyPI account Publishing](https://pypi.org/manage/account/publishing/)
 - [TestPyPI account Publishing](https://test.pypi.org/manage/account/publishing/)
@@ -86,6 +88,26 @@ API tokens are unnecessary in workflows. TestPyPI uses
 [OIDC requirements](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
 
 ## Verification, contacts and rollback
+
+Production publication succeeded in
+[run 48009470093](https://github.com/kasimntale/UGData/actions/runs/48009470093),
+after owner approval of `pypi`. Both index files match the approved source
+`4a558fb3aad796ac1880943bd9c3a883a47f8a3b` and the exact approved digests:
+
+| File | SHA-256 |
+| --- | --- |
+| `ugdata-0.1.0-py3-none-any.whl` | `28f09bf2b6ec5fbf0840d6e7706e6ce08d13b6092e60ac35274bc0875f9f03c2` |
+| `ugdata-0.1.0.tar.gz` | `c6e9fef486dccb922f25d9357353245b28a40e3ed966a794ef6a459924f21046` |
+
+These immutable packages retain historical README publication wording. Updated
+repository/site documentation is separate and must not be uploaded as changed
+0.1.0 package content. The published
+[`v0.1.0` software release](https://github.com/kasimntale/UGData/releases/tag/v0.1.0)
+and its tag use the source commit above, independently of later documentation
+merges. The GitHub release attaches only the exact approved wheel and sdist and
+is separate from the immutable WDI data release. Documentation deployments use
+the protected manual Pages workflow. Future releases and deployments still need
+the applicable owner authorization and environment review.
 
 The Phase 7 report records exact source commits, hosted environments, distribution
 hashes and remaining approvals. Preserve compatible trusted wheels with historical
